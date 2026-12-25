@@ -1,164 +1,50 @@
-<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>LibroLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="LibroLab"><meta property="og:description" content="Ti aiuta a leggere qualche pagina al giorno e a ricordarla."><meta property="og:url" content="https://musca97.github.io/lab/LibroLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/LibroLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../comune/libro-192.png">
-<meta name="description" content="Il tuo scaffale: leggi di più e ricorda quello che leggi."><meta name="theme-color" content="#0f2a30"><link rel="icon" href="../comune/libro.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
 <style>
-:root{--fondo:#1d5158;--foglio:#f8fbfa;--ink:#132a2e;--mut:#48636a;--riga:#c2d6d5;--forte:#8a2035;--sulforte:#fff;--accento:#ffbe55;--testa:#0f2a30;--sutesta:#ffe6b5;--tit:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--r:8px;--largo:1000px;--legno:#a4602c}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#0b1820;--foglio:#172b34;--ink:#eef4f1;--mut:#a9c0c3;--riga:#32505a;--forte:#ffbe55;--sulforte:#231603;--testa:#061016;--legno:#6b3d1e}}
-body{color:#fff;font-size:18px;background:radial-gradient(ellipse 620px 420px at 80% 40px,rgba(255,190,85,.34),transparent 70%) no-repeat,var(--fondo)}
-#testa{border-bottom:3px solid var(--accento)}
-.foglio{color:var(--ink);box-shadow:0 10px 24px rgba(0,8,12,.3)}.foglio>h2:first-child{margin-top:0}.mut{color:#d3e7e6}.foglio .mut{color:var(--mut)}button.testo{color:inherit;min-width:44px}#toast{color:#fff}@media(prefers-color-scheme:dark){#toast{color:#0b1820}}
-.ripiano{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:4px;padding:0 14px;min-height:232px;margin-bottom:6px;background:repeating-linear-gradient(transparent 0 212px,var(--legno) 212px 225px,rgba(0,0,0,.45) 225px 228px,transparent 228px 232px)}
-.posto{height:232px;display:flex;align-items:flex-end;padding-bottom:20px}
-.dorso{position:relative;display:flex;align-items:center;justify-content:center;padding:16px 2px;border:0;border-radius:4px 4px 1px 1px;color:#ffedc2;font:700 1rem/1.15 var(--tit);background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.14) 22%,transparent 60%,rgba(0,0,0,.3)),var(--telo);box-shadow:3px 0 6px rgba(0,0,0,.35);overflow:hidden}
-.dorso::before,.dorso::after{content:"";position:absolute;left:0;right:0;height:5px;border-block:1.5px solid #e9bd62}.dorso::before{top:8px}.dorso::after{bottom:8px}
-.dorso span{writing-mode:vertical-rl;max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dorso:hover{transform:translateY(-6px)}
-.vuoto{align-self:center;color:#d3e7e6;margin:0;padding-bottom:12px}
-.testalibro{display:flex;gap:18px;align-items:flex-end;margin-bottom:14px}.testalibro>div:last-child{min-width:0}.testalibro .dorso{flex:none}
-.orologio{font:400 clamp(3rem,17vw,5rem)/1 var(--tit);text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
-.barra{height:16px;border-radius:8px}
-.nota{border-top:1px solid var(--riga);padding:12px 0 4px}.nota p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 4px}.nota.cit p.t{font:italic 1.2rem/1.45 var(--tit);border-left:4px solid var(--accento);padding-left:12px}
-.piede{display:flex;justify-content:space-between;align-items:center;gap:8px}.piede button{min-height:44px}
-.richiamo{border-top:6px solid var(--accento)}.richiamo .t{font:italic 1.3rem/1.45 var(--tit);white-space:pre-wrap;overflow-wrap:anywhere}
-.colori{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:14px 0;min-width:0}.colori legend{font-weight:600;padding:0 0 6px}.colori input[type=radio]{appearance:none;width:44px;height:44px;min-height:44px;border-radius:6px;background:var(--telo);border:2px solid var(--riga);cursor:pointer}.colori input[type=radio]:checked{border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #ffedc2}
-table{width:100%;border-collapse:collapse;table-layout:fixed}caption{text-align:left;font-weight:600;margin-bottom:8px}th{font-weight:400;text-align:left;padding:5px 0;font-size:.92rem}td{padding:5px 0}td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-td .col{height:30px;background:var(--forte);border-radius:0 4px 4px 0;min-width:2px}
-.solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-details summary{cursor:pointer;min-height:48px;padding:10px 0;font-weight:600;overflow-wrap:anywhere}
-.eroe{--ef:#c4502f;--ei:#fff3dc}.eroe .arte svg{overflow:visible}
-/* numeri grandi */
-.cifra{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin:0 0 10px;font-family:var(--tit);line-height:1}.cifra b{font-size:clamp(3.4rem,17vw,4.8rem);font-variant-numeric:lining-nums tabular-nums}.cifra span{font-size:1.25rem}.cifra em{margin-left:auto;font-style:normal;font-weight:700;font-size:1.8rem;color:var(--forte)}
-.duetto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}.tassello{border-radius:10px;padding:16px 14px;background:#ffbe55;color:#231603;min-width:0;font-weight:700;line-height:1.25}.tassello+.tassello{background:#8a2035;color:#fff}.tassello b{display:block;font:700 clamp(2.8rem,15vw,4.4rem)/1 var(--tit);font-variant-numeric:lining-nums;overflow-wrap:anywhere;margin-bottom:6px}
-.domanda{display:flex;gap:10px;align-items:center}.domanda i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accento);color:#231603;font:700 1.3rem var(--tit);font-style:normal}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
 'use strict';
-const TELI = [['#7d1f33', 'Bordeaux'], ['#1f4e8c', 'Blu'], ['#1d6045', 'Verde'], ['#8a3f12', 'Ruggine'], ['#59307a', 'Viola'], ['#0f5f6b', 'Petrolio'], ['#76590f', 'Senape'], ['#33384a', 'Ardesia']];
-const STATI = [['sto', 'Sto leggendo'], ['da', 'Da leggere'], ['letto', 'Letti']];
-const DOMANDE = [['Chi lo dice?', 'Il giornale, l\'autore, la persona citata.'], ['Da dove viene il dato?', 'Uno studio, un ufficio, un sondaggio: quale?'], ['Cosa manca?', 'Un numero di confronto, un\'altra voce, la data.'], ['Chi ci guadagna?', 'Se ci credo, a chi conviene?'], ['Dove lo confermo?', 'Una seconda fonte diversa, o quella originale.']];
-const gg = s => Date.UTC(+s.slice(0, 4), s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5, daGg = n => new Date(n * 864e5).toISOString().slice(0, 10);
-const dataOk = x => giornoOk(x) && x > '1899' && x < '2201' && daGg(gg(x)) === x ? x : '';
-const data = (s, o = { day: 'numeric', month: 'long', year: 'numeric' }) => new Date(gg(s) * 864e5).toLocaleDateString('it-IT', { timeZone: 'UTC', ...o });
-const impronta = s => [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)) % 9973, 7);
-const plur = (n, uno, tanti) => n.toLocaleString('it-IT') + ' ' + (n === 1 ? uno : tanti);
-/* ritmo vero: pagine lette negli ultimi 30 giorni, divise per i giorni passati (almeno 7) */
-function stima(b, adesso = oggi()) {
-  const resto = b.pagine - b.pag; if (resto <= 0) return { tipo: 'finito' };
-  const tutte = b.sessioni.filter(s => s.p > 0 && s.g <= adesso), s = tutte.filter(x => gg(adesso) - gg(x.g) < 30);
-  if (!s.length) return { tipo: tutte.length ? 'fermo' : 'zero' };
-  if (s.length < 3) return { tipo: 'poche', mancano: 3 - s.length };
-  const giorni = Math.max(7, gg(adesso) - Math.min(...s.map(x => gg(x.g))) + 1), ritmo = s.reduce((a, x) => a + x.p, 0) / giorni, n = Math.ceil(resto / ritmo);
-  return n > 3650 ? { tipo: 'lontano', ritmo } : { tipo: 'data', ritmo, giorni: n, data: daGg(gg(adesso) + n) };
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
 }
-function fraseStima(b) { const e = stima(b); return e.tipo === 'data' ? 'Al tuo ritmo (circa ' + e.ritmo.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' pagine al giorno) lo finisci verso il ' + data(e.data) + '. È una stima.' : e.tipo === 'poche' ? 'Ancora ' + plur(e.mancano, 'lettura', 'letture') + ' e ti dico quando lo finisci.' : e.tipo === 'zero' ? 'Dopo tre letture ti dico quando lo finisci.' : e.tipo === 'fermo' ? 'È fermo da un po\'. Riprendi quando vuoi: poi rifaccio il conto.' : e.tipo === 'lontano' ? 'A questo ritmo ci vorrà parecchio, ma va bene lo stesso.' : 'Sei all\'ultima pagina.'; }
-/* dati */
-const lista = x => Array.isArray(x) ? x : [], ogg = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
-const idOk = x => typeof x === 'string' && /^[a-z0-9]{1,30}$/i.test(x) ? x : nuovoId();
-function pulisciLibro(b) {
-  b = ogg(b); const pagine = intero(b.pagine, 1, 20000, 200);
-  return { id: idOk(b.id), titolo: testo(b.titolo, 120) || 'Senza titolo', autore: testo(b.autore, 80), pagine, pag: intero(b.pag, 0, pagine, 0), stato: STATI.some(s => s[0] === b.stato) ? b.stato : 'da', colore: intero(b.colore, 0, TELI.length - 1, 0), fine: dataOk(b.fine), tre: testo(b.tre, 1500), faccio: testo(b.faccio, 400), fatto: b.fatto === true,
-    sessioni: lista(b.sessioni).slice(-3000).filter(s => dataOk(ogg(s).g)).map(s => ({ g: s.g, min: intero(s.min, 0, 1440, 0), p: intero(s.p, 0, 20000, 0) })),
-    note: lista(b.note).slice(0, 2000).filter(n => testo(ogg(n).t, 2000)).map(n => ({ id: idOk(n.id), t: testo(n.t, 2000), p: intero(n.p, 0, 20000, 0), cit: n.cit === true, g: dataOk(n.g) || oggi(), r: { g: intero(ogg(n.r).g, 0, INTERVALLI.length, 0), quando: dataOk(ogg(n.r).quando) || oggi() } })) };
-}
-function pulisci(d) {
-  if (!d || typeof d !== 'object' || Array.isArray(d) || d.libri !== undefined && !Array.isArray(d.libri)) throw new Error('dati non validi');
-  const libri = lista(d.libri).slice(0, 2000).map(pulisciLibro), tm = ogg(d.timer);
-  return { libri, meta: intero(d.meta, 0, 500, 0), visto: dataOk(d.visto), timer: libri.some(b => b.id === tm.id) && Number.isFinite(tm.da) && tm.da > 0 ? { id: tm.id, da: tm.da, a: Number.isFinite(tm.a) && tm.a >= tm.da ? tm.a : 0 } : null,
-    notizie: lista(d.notizie).slice(0, 500).map(n => ({ id: idOk(ogg(n).id), g: dataOk(ogg(n).g) || oggi(), t: testo(ogg(n).t, 200), r: DOMANDE.map((_, i) => testo(lista(ogg(n).r)[i], 600)) })).filter(n => n.t) };
-}
-function markdown(b) {
-  const nota = n => n.p ? ' (p. ' + n.p + ')' : '', cit = b.note.filter(n => n.cit), note = b.note.filter(n => !n.cit), perPagina = (x, y) => x.p - y.p, righe = s => s.split(/\r?\n/);
-  return ['---', 'titolo: ' + JSON.stringify(b.titolo), 'autore: ' + JSON.stringify(b.autore), 'pagine: ' + b.pagine, b.fine ? 'finito: ' + b.fine : null, 'tags: [libro]', '---', '', '# ' + b.titolo.replace(/\s+/g, ' '), b.autore ? 'di ' + b.autore : null,
-    b.tre ? '\n## In tre frasi\n\n' + b.tre : null, b.faccio ? '\n## Cosa ne faccio\n\n- [' + (b.fatto ? 'x' : ' ') + '] ' + b.faccio.replace(/\s+/g, ' ') : null,
-    cit.length ? '\n## Citazioni\n\n' + cit.sort(perPagina).map(n => '> ' + righe(n.t).join('\n> ') + nota(n)).join('\n\n') : null,
-    note.length ? '\n## Note\n\n' + note.sort(perPagina).map(n => '- ' + righe(n.t).join('\n  ') + nota(n)).join('\n') : null, ''].filter(x => x !== null).join('\n');
-}
-/* schermate */
-function rifai() { const f = document.activeElement?.dataset?.f, y = scrollY; disegna(); scrollTo(0, y); if (f) document.querySelector('[data-f="' + f + '"]')?.focus({ preventScroll: true }); }
-const cambia = () => { salva(); rifai(); };
-function dorso(b, fn) {
-  const h = 150 + impronta(b.titolo) % 40, w = Math.round(Math.min(78, Math.max(44, 36 + b.pagine / 16))), st = 'height:' + h + 'px;width:' + w + 'px;--telo:' + TELI[b.colore][0];
-  const nome = b.titolo + (b.autore ? ', di ' + b.autore : '') + ', ' + b.pagine + ' pagine';
-  return fn ? bott(el('span', {}, b.titolo), fn, 'dorso', { style: st, 'aria-label': nome, title: nome }) : el('div', { c: 'dorso', style: st, 'aria-hidden': 'true' }, el('span', {}, b.titolo));
-}
-function richiamo() {
-  if (D.visto === oggi()) return null;
-  const x = D.libri.flatMap(b => b.note.map(n => [b, n])).filter(([, n]) => n.r.quando <= oggi()).sort((a, b) => a[1].r.quando.localeCompare(b[1].r.quando))[0]; if (!x) return null;
-  const [b, n] = x, dico = ok => { n.r = ok ? ripassa(n.r, true) : { g: 0, quando: piuGiorni(1) }; D.visto = oggi(); toast(ok ? 'Bene. La rivedrai più avanti.' : 'La rivedi domani.'); cambia(); };
-  return el('section', { c: 'foglio richiamo' }, el('h2', {}, 'Ti ricordi?'), el('p', { c: 't' }, n.t), el('p', { c: 'mut' }, b.titolo + (n.p ? ', pagina ' + n.p : '') + ' · scritta il ' + data(n.g)), el('div', { c: 'fila' }, bott('Sì, me la ricordo', () => dico(true), 'p'), bott('No, fammela rivedere', () => dico(false))));
-}
-/* due ripiani di libri inventati, sempre uguali */
-const SCAFFALE = (() => { const C = ['#143f46', '#f2c14e', '#7a1c33', '#e9ddc2', '#2c6e7a', '#e58a4a', '#3b2a4f', '#89a86a'], fila = (y, seme) => { let x = -40, s = ''; for (let i = 0; x < 640; i++) { const k = (i * 7 + seme) % 11, w = 24 + k * 2.6, h = 104 + (i * 13 + seme * 5) % 46, c = C[(i * 3 + seme) % 8], ch = c === '#e9ddc2' || c === '#f2c14e' ? '#7a1c33' : '#ffe6b5'; if ((i + seme) % 9 === 6) { s += '<g transform="rotate(11 ' + (x + 8) + ' ' + y + ')"><rect x="' + (x + 8) + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + c + '"/><path d="M' + (x + 8) + ' ' + (y - h + 18) + 'h' + w + 'm-' + w + ' ' + (h - 36) + 'h' + w + '" stroke="' + ch + '" stroke-width="3"/></g>'; x += w + 40; } else { s += '<rect x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + c + '"/><path d="M' + x + ' ' + (y - h + 14) + 'h' + w + 'm-' + w + ' 7h' + w + 'M' + x + ' ' + (y - 16) + 'h' + w + '" stroke="' + ch + '" stroke-width="2.6"/>' + (k > 4 ? '<path d="M' + (x + w / 2) + ' ' + (y - h + 36) + 'v' + (h - 72) + '" stroke="' + ch + '" stroke-width="5" stroke-linecap="round"/>' : ''); x += w + 2; } } return s + '<rect x="-60" y="' + y + '" width="2600" height="15" fill="#6e2814"/>'; }; return fila(182, 3) + fila(374, 8); })();
-function vScaffale(metti) {
-  if (!D.libri.length) return metti(eroe([el('h1', {}, 'Riempi il tuo scaffale'), el('p', {}, 'Metti il primo libro: quello che stai leggendo, o quello sul comodino.'), el('div', { c: 'fila' }, bott('Aggiungi un libro', () => vai('scheda'), 'p'))], disegno(SCAFFALE, '0 0 600 400')), el('div', { c: 'due tre' }, [['Leggi con il timer', 'Dieci minuti alla volta. Il conto delle pagine lo tiene l\'app.'], ['Tieni le frasi belle', 'Le scrivi una volta, e ogni tanto l\'app te le fa rivedere.'], ['Guarda i tuoi numeri', 'Libri finiti, pagine e giorni di lettura, settimana per settimana.']].map(([a, b]) => el('section', { c: 'foglio' }, el('h2', {}, a), el('p', {}, b)))));
-  metti(el('h1', {}, 'Il tuo scaffale'), el('div', { c: 'fila' }, bott('Aggiungi un libro', () => vai('scheda'), 'p')), richiamo(),
-    STATI.map(([k, n]) => { const l = D.libri.filter(b => b.stato === k); return [el('h2', {}, n + (l.length ? ' (' + l.length + ')' : '')), el('div', { c: 'ripiano' }, l.length ? l.map(b => el('div', { c: 'posto' }, dorso(b, () => vai('libro', b.id)))) : el('div', { c: 'posto' }, el('p', { c: 'vuoto' }, k === 'sto' ? 'Niente in lettura.' : k === 'da' ? 'Nessun libro in attesa.' : 'Qui arrivano i libri finiti.')))]; }));
-}
-function vScheda(metti, id) {
-  const b = D.libri.find(x => x.id === id), col = b ? b.colore : D.libri.length % TELI.length;
-  const c = (k, n, p) => [el('label', { for: k }, n), el('input', { id: k, ...p })];
-  const form = el('form', { c: 'foglio', novalidate: true, onsubmit: e => {
-    e.preventDefault(); const v = k => form.querySelector('#' + k), titolo = v('tit').value.trim(), pagine = Number(v('pp').value), pag = Number(v('pa').value || 0), stato = v('st').value;
-    if (!titolo) { toast('Scrivi il titolo.'); return v('tit').focus(); } if (!(Number.isInteger(pagine) && pagine >= 1 && pagine <= 20000)) { toast('Scrivi quante pagine ha.'); return v('pp').focus(); } if (stato !== 'letto' && !(Number.isInteger(pag) && pag >= 0 && pag <= pagine)) { toast('La pagina va da 0 a ' + pagine + '.'); return v('pa').focus(); }
-    const n = pulisciLibro({ ...(b || {}), titolo, autore: v('au').value.trim(), pagine, pag: stato === 'letto' ? pagine : pag, stato, colore: +form.querySelector('[name=col]:checked').value, fine: stato !== 'letto' ? '' : b?.stato === 'letto' ? b.fine : v('fn').checked ? '' : oggi() });
-    if (b) D.libri[D.libri.indexOf(b)] = n; else D.libri.push(n); if (salva()) vai('libro', n.id);
-  } }, c('tit', 'Titolo', { maxlength: 120, value: b?.titolo || '' }), c('au', 'Autore', { maxlength: 80, value: b?.autore || '' }), c('pp', 'Quante pagine ha?', { type: 'number', inputmode: 'numeric', min: 1, max: 20000, value: b?.pagine || '' }), c('pa', 'A che pagina sei?', { type: 'number', inputmode: 'numeric', min: 0, value: b?.pag || '' }),
-    el('label', { for: 'st' }, 'Dove lo metto?'), el('select', { id: 'st' }, STATI.map(([k, n]) => el('option', { value: k, selected: (b?.stato || 'sto') === k }, n))),
-    el('label', { c: 'riga', style: 'min-height:44px;margin-top:8px', hidden: b?.stato === 'letto' }, el('input', { type: 'checkbox', id: 'fn' }), 'Se è già letto: l\'ho finito prima di quest\'anno'),
-    el('fieldset', { c: 'colori' }, el('legend', {}, 'Colore della copertina'), TELI.map(([x, n], i) => el('input', { type: 'radio', name: 'col', value: i, checked: i === col, style: '--telo:' + x, 'aria-label': n }))),
-    el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p' }, b ? 'Salva' : 'Metti sullo scaffale'), bott('Annulla', () => b ? vai('libro', b.id) : vai('scaffale'), 'testo'), b ? bott('Elimina il libro', () => { if (!confirm('Elimino «' + b.titolo + '» con tutte le sue note?')) return; D.libri = D.libri.filter(x => x !== b); if (D.timer?.id === b.id) D.timer = null; salva(); vai('scaffale'); }, 'testo') : null));
-  metti(el('h1', {}, b ? 'Modifica il libro' : 'Un libro nuovo'), form);
-}
-let tic;
-function vLibro(metti, id) {
-  clearInterval(tic); const b = D.libri.find(x => x.id === id); if (!b) return vScaffale(metti);
-  const mio = D.timer?.id === b.id;
-  metti(el('div', { c: 'testalibro' }, dorso(b), el('div', {}, el('h1', {}, b.titolo), el('p', { style: 'margin:0;overflow-wrap:anywhere' }, b.autore), el('p', { c: 'mut', style: 'margin:0' }, STATI.find(s => s[0] === b.stato)[1] + (b.fine ? ' · finito il ' + data(b.fine) : '')))));
-  const avanti = el('section', { c: 'foglio' }, el('div', { c: 'barra', role: 'progressbar', 'aria-label': 'Pagine lette', 'aria-valuemin': 0, 'aria-valuemax': b.pagine, 'aria-valuenow': b.pag }, el('i', { style: 'width:' + b.pag / b.pagine * 100 + '%' })));
-  avanti.prepend(el('p', { c: 'cifra' }, el('span', {}, 'Pagina'), el('b', {}, b.pag), el('span', {}, 'di ' + b.pagine), el('em', {}, Math.floor(b.pag / b.pagine * 100) + '%')));
-  metti(avanti);
-  if (b.stato === 'letto') avanti.append(el('div', { c: 'fila' }, bott('Lo rileggo', () => { b.stato = 'sto'; b.pag = 0; b.fine = ''; cambia(); })));
-  else {
-    avanti.append(el('p', { c: 'mut' }, fraseStima(b)));
-    const registra = (pagina, min) => {
-      const p = Number(pagina); if (pagina === '' || !Number.isInteger(p) || p < 0 || p > b.pagine) return toast('La pagina va da 0 a ' + b.pagine + '.');
-      const lette = Math.max(0, p - b.pag); b.sessioni.push({ g: oggi(), min, p: lette }); b.pag = p; b.stato = 'sto'; if (mio) D.timer = null;
-      if (p === b.pagine && confirm('Sei all\'ultima pagina. Lo metto fra i letti?')) { b.stato = 'letto'; b.fine = oggi(); }
-      toast(lette ? 'Segnate ' + plur(lette, 'pagina', 'pagine') + '.' : 'Segnato.'); cambia();
-    };
-    const modulo = min => { const i = el('input', { id: 'arr', type: 'number', inputmode: 'numeric', min: 0, max: b.pagine, 'data-f': 'arr' }); return el('form', { novalidate: true, onsubmit: e => { e.preventDefault(); registra(i.value, min); } }, el('label', { for: 'arr' }, 'A che pagina sei arrivato?'), i, el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'salvapag' }, 'Salva la lettura'), mio ? bott('Riprendi', () => { D.timer.da += Date.now() - D.timer.a; D.timer.a = 0; cambia(); }) : null, mio ? bott('Non contarla', () => { D.timer = null; cambia(); }, 'testo') : null)); };
-    const box = el('section', { c: 'foglio' }, el('h2', {}, 'Leggi adesso'));
-    if (mio) {
-      const t = D.timer, sec = () => Math.max(0, Math.min(86400, Math.round(((t.a || Date.now()) - t.da) / 1000))), o = el('div', { c: 'orologio', role: 'timer' }, mmss(sec()));
-      box.append(o, t.a ? modulo(Math.min(1440, Math.round(sec() / 60))) : el('div', { c: 'fila', style: 'justify-content:center' }, bott('Ho finito di leggere', () => { t.a = Date.now(); cambia(); $('arr').focus(); }, 'p', { 'data-f': 'stop' })));
-      if (!t.a) { tic = setInterval(() => o.textContent = mmss(sec()), 1000); alCambio(() => clearInterval(tic)); }
-    } else box.append(el('div', { c: 'fila' }, bott('Avvia il tempo', () => { if (D.timer && !confirm('C\'è il tempo di un altro libro ancora acceso. Se parti adesso, quel tempo si perde. Va bene?')) return; D.timer = { id: b.id, da: Date.now(), a: 0 }; b.stato = 'sto'; cambia(); }, 'p', { 'data-f': 'stop' })), el('details', {}, el('summary', {}, 'Ho letto senza il tempo'), modulo(0)));
-    metti(box);
-  }
-  if (b.stato === 'letto' || b.pag === b.pagine) metti(el('section', { c: 'foglio' }, el('h2', {}, 'Cosa ti resta'), el('label', { for: 'tre' }, 'Il libro in tre frasi'), el('textarea', { id: 'tre', rows: 4, maxlength: 1500, value: b.tre, oninput: e => { b.tre = e.target.value; salva(); } }), el('label', { for: 'fa' }, 'Cosa ne faccio? Una sola azione'), el('input', { id: 'fa', maxlength: 400, value: b.faccio, placeholder: 'es. domani provo a…', oninput: e => { b.faccio = e.target.value; salva(); } }), el('label', { c: 'riga', style: 'min-height:44px' }, el('input', { type: 'checkbox', checked: b.fatto, onchange: e => { b.fatto = e.target.checked; salva(); } }), 'L\'ho fatta')));
-  const area = el('textarea', { id: 'nt', rows: 3, maxlength: 2000 }), pag = el('input', { id: 'np', type: 'number', inputmode: 'numeric', min: 0, max: b.pagine, value: b.pag || '' }), cit = el('input', { type: 'checkbox' });
-  metti(el('form', { c: 'foglio', novalidate: true, onsubmit: e => { e.preventDefault(); const t = area.value.trim(); if (!t) return area.focus(); b.note.push({ id: nuovoId(), t, p: intero(Number(pag.value), 0, b.pagine, 0), cit: cit.checked, g: oggi(), r: ripassa({ g: 0 }, true) }); toast('Salvata. Te la ripropongo domani.'); cambia(); } },
-    el('h2', {}, 'Scrivi una nota'), el('label', { for: 'nt' }, 'Cosa vuoi ricordare?'), area, el('label', { for: 'np' }, 'Pagina'), pag, el('label', { c: 'riga', style: 'min-height:44px' }, cit, 'È una citazione, copiata dal libro'), el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'nota' }, 'Salva la nota'))));
-  if (b.note.length) metti(el('section', { c: 'foglio' }, el('h2', {}, 'Le tue note (' + b.note.length + ')'), [...b.note].sort((x, y) => x.p - y.p).map(n => el('div', { c: 'nota' + (n.cit ? ' cit' : '') }, el('p', { c: 't' }, n.t), el('div', { c: 'piede' }, el('span', { c: 'mut' }, (n.cit ? 'Citazione' : 'Nota') + (n.p ? ' · pagina ' + n.p : '')), bott('Elimina', () => { if (!confirm('Elimino questa nota?')) return; b.note = b.note.filter(x => x !== n); cambia(); }, 'testo'))))));
-  metti(el('div', { c: 'fila' }, bott('Scarica le note per Obsidian', () => { scarica((b.titolo.replace(/[\\/:*?"<>|#^\[\]\x00-\x1f]+/g, ' ').trim().slice(0, 80) || 'libro') + '.md', markdown(b), 'text/markdown'); toast('File scaricato.'); }), bott('Modifica il libro', () => vai('scheda', b.id)), bott('Torna allo scaffale', () => vai('scaffale'), 'testo')));
-}
-/* pagine per settimana, da lunedì */
-function settimane(n = 8, adesso = oggi()) {
-  const lun = gg(adesso) - (new Date(gg(adesso) * 864e5).getUTCDay() + 6) % 7, v = Array.from({ length: n }, (_, i) => ({ da: daGg(lun - 7 * (n - 1 - i)), p: 0 }));
-  D.libri.forEach(b => b.sessioni.forEach(s => { const i = n - 1 - Math.ceil((lun - gg(s.g)) / 7); if (i >= 0 && i < n && s.g <= adesso) v[i].p += s.p; })); return v;
-}
-function vNumeri(metti) {
-  const v = settimane(), max = Math.max(1, ...v.map(x => x.p)), anno = oggi().slice(0, 4), letti = D.libri.filter(b => b.stato === 'letto' && b.fine.startsWith(anno)).length, min = D.libri.reduce((a, b) => a + b.sessioni.filter(s => s.g.startsWith(anno)).reduce((c, s) => c + s.min, 0), 0);
-  const i = el('input', { id: 'meta', type: 'number', inputmode: 'numeric', min: 0, max: 500, value: D.meta || '', 'data-f': 'meta', onchange: e => { D.meta = intero(Number(e.target.value), 0, 500, 0); cambia(); } });
-  const pagine = D.libri.reduce((a, b) => a + b.sessioni.filter(s => s.g.startsWith(anno)).reduce((c, s) => c + s.p, 0), 0), giorni = new Set(D.libri.flatMap(b => b.sessioni.filter(s => s.g.startsWith(anno)).map(s => s.g))).size;
-  metti(el('h1', {}, 'I tuoi numeri'), el('div', { c: 'duetto' }, el('div', { c: 'tassello' }, el('b', {}, pagine.toLocaleString('it-IT')), pagine === 1 ? 'pagina letta nel ' + anno : 'pagine lette nel ' + anno), el('div', { c: 'tassello' }, el('b', {}, giorni), giorni === 1 ? 'giorno di lettura' : 'giorni di lettura')), el('section', { c: 'foglio' }, el('h2', {}, 'Nel ' + anno), el('p', { c: 'cifra' }, el('b', {}, letti), el('span', {}, (letti === 1 ? 'libro letto' : 'libri letti') + (D.meta ? ' su ' + D.meta : ''))), D.meta ? el('div', { c: 'barra', 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.min(100, letti / D.meta * 100) + '%' })) : null, min ? el('p', { style: 'margin-top:10px' }, 'Tempo di lettura misurato: ' + (min < 60 ? plur(min, 'minuto', 'minuti') : plur(Math.round(min / 6) / 10, 'ora', 'ore')) + '.') : null, el('label', { for: 'meta' }, 'Quanti libri ti piacerebbe leggere quest\'anno?'), i, el('p', { c: 'mut', style: 'margin:8px 0 0' }, D.meta && letti >= D.meta ? 'Ce l\'hai fatta. Gli altri li leggi in più.' : 'È solo un\'idea di massima. Se salti qualche giorno non succede niente.')),
-    el('section', { c: 'foglio' }, el('table', {}, el('caption', {}, 'Pagine lette per settimana (dal lunedì)'), el('colgroup', {}, el('col', { style: 'width:5.2em' }), el('col'), el('col', { style: 'width:3.4em' })), el('thead', { c: 'solo' }, el('tr', {}, el('th', { scope: 'col' }, 'Settimana dal'), el('th', { scope: 'col' }, 'Grafico'), el('th', { scope: 'col' }, 'Pagine'))), el('tbody', {}, v.map(x => el('tr', {}, el('th', { scope: 'row' }, data(x.da, { day: 'numeric', month: 'short' })), el('td', {}, x.p ? el('div', { c: 'col', style: 'width:' + x.p / max * 100 + '%' }) : null), el('td', { c: 'n' }, x.p)))))));
-}
-function vNotizia(metti) {
-  const t = el('input', { id: 'nz', maxlength: 200, placeholder: 'Il titolo della notizia' }), r = DOMANDE.map((_, i) => el('textarea', { id: 'd' + i, rows: 2, maxlength: 600 }));
-  metti(el('h1', {}, 'Leggi una notizia'), el('p', {}, 'Fatti queste cinque domande prima di crederci o di mandarla a qualcuno. Se non sai rispondere scrivi «non lo so», va bene anche quello.'),
-    el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); if (!t.value.trim()) { toast('Scrivi il titolo della notizia.'); return t.focus(); } D.notizie.unshift({ id: nuovoId(), g: oggi(), t: t.value.trim(), r: r.map(x => x.value.trim()) }); if (salva()) { toast('Salvata.'); vai('notizia'); } } }, el('label', { for: 'nz', style: 'margin-top:0' }, 'Quale notizia?'), t, DOMANDE.map(([q, a], i) => [el('label', { for: 'd' + i, c: 'domanda' }, el('i', { 'aria-hidden': 'true' }, i + 1), q), el('div', { c: 'mut', style: 'margin-bottom:6px' }, a), r[i]]), el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p' }, 'Salva le risposte'))),
-    D.notizie.length ? el('section', { c: 'foglio' }, el('h2', {}, 'Notizie già guardate'), D.notizie.map(n => el('details', { c: 'nota' }, el('summary', {}, n.t), el('p', { c: 'mut' }, data(n.g)), DOMANDE.map(([q], i) => [el('h3', {}, q), el('p', {}, n.r[i] || '—')]), bott('Elimina', () => { if (!confirm('Elimino questa notizia?')) return; D.notizie = D.notizie.filter(x => x !== n); cambia(); }, 'testo')))) : null);
-}
-lab({ nome: 'LibroLab', chiave: 'librolab.v1', pulisci, viste: [['scaffale', 'Scaffale', vScaffale], ['numeri', 'Numeri', vNumeri], ['notizia', 'Notizie', vNotizia], ['libro', '', vLibro], ['scheda', '', vScheda]] });
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
 </script></body></html>

@@ -1,40 +1,50 @@
 <!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tecniche di memoria</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Allena la memoria"><meta property="og:description" content="Alleni la memoria con tecniche vere e giochi."><meta property="og:url" content="https://musca97.github.io/lab/MemoryLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/MemoryLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="Corso interattivo sulle tecniche di memoria: si impara facendo. Funziona senza internet e senza account.">
-<meta name="author" content="Antonio">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#2440c4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10152e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icona.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icona-192.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata" id="testata">
-  <a class="marchio" href="#percorso"><img src="icona.svg" alt="" width="40" height="40"><span>Tecniche di memoria</span></a>
-  <nav aria-label="Menu" id="menu">
-    <a href="#percorso">Percorso</a>
-    <a href="#ripasso">Ripasso<span class="bollo" id="bollo" hidden></span></a>
-    <a href="#altro">Altro</a>
-  </nav>
-</header>
-<div id="avvisi"></div>
-<main id="contenuto" tabindex="-1">
-  <noscript><p>Per usare questo corso bisogna attivare JavaScript nel browser.</p></noscript>
-</main>
-<p id="annunci" class="solo-voce" aria-live="polite"></p>
-<script src="lezioni.js"></script>
-<script src="dati.js"></script>
-<script src="giochi.js"></script>
-<script src="corsi.js"></script>
-<script src="app.js"></script>
-<script>/* prezzi, prova gratuita e account stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu','conto','conto-lab','info'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='MemoryLab';s.dataset.chiavi='tecnichememoria.v1';document.head.append(s)})</script>
-</body>
-</html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
+'use strict';
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
+}
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
+</script></body></html>

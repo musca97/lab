@@ -1,321 +1,50 @@
-<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RimaLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="RimaLab"><meta property="og:description" content="Scrivi testi, le rime si colorano da sole e ti alleni nel freestyle."><meta property="og:url" content="https://musca97.github.io/lab/RimaLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/RimaLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../comune/rima-192.png">
-<meta name="description" content="Scrivi testi, vedi le rime a colori e allena il freestyle."><meta name="theme-color" content="#fbe88a"><link rel="icon" href="../comune/rima.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
 <style>
-:root{--fondo:#fbe88a;--foglio:#fff6c4;--ink:#1d2340;--mut:#5b5638;--riga:#a9bfd0;--forte:#1d2340;--sulforte:#fbe88a;--accento:#d8343a;--testa:#1d2340;--sutesta:#fbe88a;--largo:1040px;--tit:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif;--r:4px;--r0:#ffb3d1;--r1:#a7e3b1;--r2:#ffc27a;--r3:#a9d2ff;--r4:#d6baff;--r5:#ff9f8f}
-@media(prefers-color-scheme:dark){:root{--fondo:#1b2036;--foglio:#262d49;--ink:#f7efc9;--mut:#b9b594;--riga:#3d4a6d;--forte:#fbe88a;--sulforte:#1d2340;--testa:#121629;--r0:#8d2f5b;--r1:#23683a;--r2:#8a5312;--r3:#275a95;--r4:#5f3f99;--r5:#94372a}}
-body{background:linear-gradient(90deg,transparent 0 max(8px,calc(50vw - 462px)),#d8343a 0 calc(max(8px,calc(50vw - 462px)) + 1.5px),transparent 0),var(--fondo)}
-h1,h2{font-weight:400;letter-spacing:.01em}#marchio{font-weight:400;font-size:1.6rem}
-.scritto{display:block;font-size:1.12rem;line-height:34px;min-height:272px;padding:0 10px;border:0;border-radius:4px;background:repeating-linear-gradient(var(--foglio) 0 33px,var(--riga) 33px 34px) local}
-.titolo{font:400 2rem var(--tit);border:0;border-bottom:3px solid var(--accento);border-radius:0;background:none;padding:4px;margin-bottom:12px}
-.foglio-scrivi{align-items:start}
-.sotto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.sotto .p{font:400 1.25rem var(--tit);padding-inline:8px}
-.parti{margin:10px 0;gap:7px}.parti span{width:100%}.parti button{flex:1;min-height:44px;padding:6px 8px}
-.versi{background:var(--foglio);border-radius:4px;padding:0 10px}.verso{display:grid;grid-template-columns:2.6rem minmax(0,1fr);min-height:34px;line-height:33px;border-bottom:1px solid var(--riga);overflow-wrap:anywhere}.verso:last-child{border:0}.verso i{font:400 1.25rem/33px var(--tit);color:var(--accento);font-variant-numeric:tabular-nums}.verso mark{color:inherit;padding:2px 3px;border-radius:3px}
-@media(prefers-color-scheme:dark){.verso i{color:#ff9d8c}}
-.guida{padding:16px 0}.guida p{margin:0 0 8px}.guida mark,.coppia mark{color:inherit;border-radius:4px;padding:0 3px;background:var(--r0)}
-.fam{display:flex;flex-wrap:wrap;gap:8px}.fam button{min-height:44px;padding:6px 14px;border:0;font-weight:600}
-.trovate{background:var(--forte);color:var(--sulforte);border-radius:4px;padding:4px 14px 16px;margin:12px 0}.trovate h2,.trovate h3{color:inherit}.trovate h2{margin-top:12px;overflow-wrap:anywhere}.trovate .fam button{background:var(--sulforte);color:var(--forte)}.trovate :focus-visible{outline-color:var(--sulforte)}
-.cerca{font:400 2.2rem var(--tit);min-height:68px;border:3px solid var(--ink)}
-.quante{display:flex;align-items:baseline;gap:12px;margin:18px 0 10px}.quante b{font:400 4.2rem/1 var(--tit)}.quante span{font-size:1.15rem;min-width:0;overflow-wrap:anywhere}
-.risultati .fam button{background:var(--r0);color:var(--ink);font-size:1.1rem}.risultati .simili button{background:var(--r3)}
-.coppia{background:var(--foglio);border-radius:4px;padding:18px 16px;margin:18px 0;font:400 clamp(2.6rem,13vw,4.4rem)/1.35 var(--tit)}.coppia mark:last-child{background:var(--r0)}.coppia p{font:600 1rem/1.4 system-ui,sans-serif;margin:8px 0 0}
-.foglietto{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--riga);border-radius:0;background:none;padding:14px 4px;font-weight:400}.foglietto b{font:400 1.45rem var(--tit)}
-.pista{text-align:center;padding:16px 12px 22px;background:var(--forte);color:var(--sulforte);border-radius:4px;margin:12px 0;min-height:280px;display:flex;flex-direction:column;gap:10px}.pista strong{font:400 clamp(3rem,16vw,6.4rem)/1.05 var(--tit);overflow-wrap:anywhere;margin:auto 0 0}.pista>.sotto-pista{margin-bottom:auto;font-size:1.15rem}
-.led{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.led i{font:400 1.6rem/52px var(--tit);font-style:normal;border:2px solid;border-radius:4px}.led .on{background:#d8343a;border-color:#d8343a;color:#fff}
-.via{width:100%;min-height:68px;font:400 1.9rem var(--tit)}
-.numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--forte);color:var(--sulforte);border-radius:4px;padding:14px 6px;text-align:center;margin:0 0 14px}.numeri b{display:block;font:400 clamp(2.4rem,11vw,3.6rem)/1.1 var(--tit)}
-.record{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-block:2px solid var(--ink);margin:14px 0;padding:4px 0}.record b{font:400 2.6rem var(--tit)}
-.eroe{--ef:#fbe050;--ei:#1d2340}.eroe h1{font-size:clamp(2.9rem,12.5vw,5.6rem);line-height:.95}
-.prova{background:#fffdf0;color:#1d2340;box-shadow:0 24px 40px -14px rgba(60,45,0,.5);transform:rotate(-2.5deg);padding:26px 12px 26px 48px;margin:6px 2px -12px;position:relative;font:600 clamp(.8rem,3.75vw,1.3rem)/2.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;background-image:linear-gradient(90deg,transparent 38px,#e2504f 38px 40px,transparent 40px)}.prova div{white-space:nowrap}
-.prova mark{color:inherit;padding:2px 7px;border-radius:5px}.prova .a{background:#ffb3d1}.prova .b{background:#a7e3b1}@media(min-width:820px){.prova{margin:0 0 -26px;padding-block:44px 60px}}
-.quaderno{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.quaderno .foglietto{border:0;background:var(--foglio);border-top:8px solid var(--accento);border-radius:3px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
-.gruppo{margin:10px 0}.gruppo>span{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
-.trovate .fam button{overflow-wrap:anywhere}
-.verso.lungo i{background:var(--accento);color:#fff;text-align:center;align-self:start;border-radius:3px}
-details.cassetto{background:var(--foglio);border-radius:4px;padding:0 14px;margin:12px 0}details.cassetto>summary{font:400 1.3rem var(--tit);cursor:pointer;min-height:48px}details.cassetto[open]{padding-bottom:12px}
-.blocco,.vers{border-top:1px solid var(--riga);padding:10px 0;overflow-wrap:anywhere}.blocco b,.vers b{font:400 1.2rem var(--tit)}.blocco .fila,.vers .fila{margin:6px 0 0;gap:6px}.blocco button,.vers button{min-height:44px;padding:6px 12px}
-.basi{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.basi button{flex:1 1 90px;min-height:48px;padding:6px 8px}.basi button.on{background:var(--forte);color:var(--sulforte)}
-.pista .poi{font-size:1.1rem;margin-bottom:auto}.pista strong.verso-lungo{font-size:clamp(1.5rem,6.5vw,2.8rem)}
-audio{width:100%}.duenomi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
-.turno{font:400 clamp(2rem,10vw,3.4rem)/1.1 var(--tit);margin:8px 0;overflow-wrap:anywhere}
-.dette{display:flex;flex-wrap:wrap;gap:8px}.dette button{min-height:48px}.dette button[aria-pressed="true"],.voti button[aria-pressed="true"]{background:var(--accento);border-color:var(--accento);color:#fff}
-.voti{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.voti button{font:400 1.6rem var(--tit);padding:0}
-.invito{background:var(--forte);color:var(--sulforte);border-radius:4px;padding:16px;margin:14px 0}.invito h2{margin:0 0 6px;color:inherit}.invito button{background:var(--sulforte);color:var(--forte);border-color:var(--sulforte)}.invito :focus-visible{outline-color:var(--sulforte)}
-.incastri button{background:var(--foglio);font-size:1.1rem;min-height:48px;border:0;font-weight:600}
-#stampa{display:none}@media print{body{background:#fff!important;color:#000}body>*:not(#stampa){display:none!important}#stampa{display:block;font:13pt/1.8 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}#stampa h1{font:700 22pt Georgia,serif}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script src="../comune/parole.js"></script><script>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
 'use strict';
-const VOC = /[aeiouàèéìíòóùú]/i, pulita = w => w.toLowerCase().replace(/[^a-zàèéìíòóùú]/g, '');
-/* nuclei di vocali: «i» e «u» deboli si uniscono alla vocale accanto; a, e, o vicine restano separate */
-function nuclei(w) {
-  const n = []; let i = 0; w = w.replace(/iao$/, 'ia').replace(/qu/g, 'qv').replace(/gu(?=[aeiouàèéìòù])/g, 'gv');
-  while (i < w.length) { if (!VOC.test(w[i])) { i++; continue; } let j = i, forte = /[^iu]/.test(w[i]); while (j + 1 < w.length && VOC.test(w[j + 1])) { const f = /[^iu]/.test(w[j + 1]); if (forte && f) break; if (f) forte = true; j++; } n.push([i, j]); i = j + 1; }
-  return n;
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
 }
-// «via, mio, poesia»: l'accento cade sulla i. In «storia, faccia, voglia» no: la i è debole.
-const IO = new Set('io mio dio rio zio addio oblio brusio pendio fruscio ronzio mormorio leggio restio desio'.split(' ')), DEBOLE = /(?:or|ar|mat|mis|ser|cc|gg|sc|gl|bb|nz|av|ov|iv|iz|az|ez|st|ang|onn|and|rc|ac|ic|uc|hi|qui|[^l]ali|ili)(?:er)?i[ae]$/;
-const suI = w => /i[ae]$/.test(w) ? (nuclei(w).length === 1 || w === 'euforia' || !DEBOLE.test(w)) && w.slice(-2) : IO.has(w) && 'io';
-const conta = w => nuclei(w).length + (nuclei(w).length && suI(w) ? 1 : 0);
-function sillabeVerso(r) { let n = 0, finiva = false; r.split(/\s+/).map(pulita).filter(Boolean).forEach(w => { const h = w.replace(/^h/, ''), k = conta(w); n += k; if (finiva && VOC.test(h[0] || '') && k) n--; finiva = VOC.test(w[w.length - 1]); }); return n; }
-function rima(w) {
-  w = pulita(w); const n = nuclei(w); if (!n.length) return w; if (suI(w)) return suI(w);
-  const s = x => x.replace(/[àèéìíòóùú]/g, c => 'aeeiioouu'['àèéìíòóùú'.indexOf(c)]);
-  if (/[àèéìíòóùú]$/.test(w) || n.length === 1) return "'" + s(w.slice(-1));
-  const [a, b] = n[n.length - 2]; return s(w.slice(b > a && /[iu]/.test(w[a]) ? a + 1 : a));
-}
-const assonanza = w => rima(w).replace(/[^aeiou]/g, ''), ultima = r => { const p = r.trim().split(/\s+/).filter(x => pulita(x)); return p.length ? p[p.length - 1] : ''; };
-const parte = x => /^\s*\[[^\]]*\]\s*$/.test(x), SUNO = { strofa: 'Verse', ritornello: 'Chorus', ponte: 'Bridge', inizio: 'Intro', finale: 'Outro' }; // le parti: [Strofa], [Ritornello]…
-function colori(testo) { const r = testo.split('\n'), k = r.map(x => parte(x) ? '' : rima(ultima(x))), usate = {}; let c = 0; return r.map((x, i) => { const vicino = k[i] && k.some((q, j) => j !== i && q === k[i] && pulita(ultima(r[j])) !== pulita(ultima(x)) && Math.abs(j - i) <= 6); if (!vicino) return { x, c: -1 }; if (!(k[i] in usate)) usate[k[i]] = c++ % 6; return { x, c: usate[k[i]] }; }); }
-/* parole in più rispetto all'elenco comune: solo piane e tronche, così l'accento viene giusto */
-const NOMI = `asfalto palazzo quartiere cortile portone lampione marciapiede binario stazione vagone biglietto valigia mattone cemento balcone ringhiera tetto muretto piazza panchina motorino casello benzina semaforo incrocio traffico rumore silenzio mattino tramonto orizzonte nuvola temporale lampo tuono neve nebbia brina estate autunno gennaio febbraio aprile agosto dicembre domani domenica giornata nottata serata risveglio ricordo pensiero segreto promessa bugia sorriso sguardo abbraccio carezza parola lettera messaggio telefono schermo quaderno penna inchiostro foglio pagina rima strofa barra palco microfono cassa battito ritmo disco traccia voce fiato gola petto spalla ginocchio tasca giacca cappuccio scarpa catena anello orologio moneta stipendio lavoro fatica mestiere padrone operaio dottore scrittore pittore cantante amico nemico fratello sorella nonno nonna padre madre bambino ragazzo ragazza gente famiglia quartetto coraggio paura rabbia orgoglio invidia vergogna fiducia destino fortuna sconfitta medaglia corona castello prigione finestrino specchio bicchiere bottiglia caffè tabacco fumo fiamma cenere scintilla ferro argento diamante pietra sasso sabbia scoglio spiaggia porto nave marinaio collina montagna campagna paese confine frontiera mappa viaggio ritorno partenza arrivo sentiero cammino passo corsa salto volo caduta salita discesa ferita cerotto veleno rimedio miele sale pane vino frutto radice foglia ramo giardino rosa spina gabbiano cavallo leone lupo serpente corvo falena formica cicala`.split(' ');
-const VERBI = `amare parlare ballare sognare cantare restare lottare volare pagare pensare tornare guardare bruciare mollare tremare gridare giurare mentire sentire partire dormire finire salire capire morire soffrire aprire sparire uscire cadere vedere sapere volere tenere temere godere restituire contare mancare toccare cercare trovare portare lasciare chiamare aspettare camminare saltare scappare giocare sbagliare imparare cambiare mangiare suonare rappare respirare ricordare scordare provare rischiare spaccare passare fermare sperare`.split(' ');
-const ALTRE = `bella brutta nuova vecchia chiara scura vuota piena stanca sola persa presa accesa spenta aperta chiusa rotta sporca pulita calda fredda dolce amara lenta veloce grande piccolo forte debole ricco povero furbo matto sordo muto cieco nudo crudo maturo acerbo leale sleale fatale mortale banale vivace capace audace rapace felice radice cornice vernice amici antichi domani lontani mattoni portoni lampioni canzoni stagioni ragazzi palazzi pazzi razzi mazzi spazzi occhiali giornali segnali regali ideali animali finali uguali rivali fondamenta polmoni talloni leoni campioni milioni perdoni carboni melodia periferia ferrovia autostrada contrada risata partita serata nottata giornata sparata girata grida sfida guida fila pila villa spilla scintilla tranquilla collina mattina vetrina benzina cucina vicina regina rovina spina rapina`.split(' ');
-const IMPARATE = [...new Set(PAROLE.concat(NOMI, VERBI, ALTRE))];
-/* suono «parente»: b e p, d e t, l e r… contano come la stessa consonante, le doppie come una */
-const parente = k => k.replace(/b/g, 'p').replace(/d/g, 't').replace(/[gkq]/g, 'c').replace(/v/g, 'f').replace(/z/g, 's').replace(/r/g, 'l').replace(/n/g, 'm').replace(/h/g, '').replace(/(.)\1+/g, '$1');
-function trova(w) {
-  const k = rima(w), a = assonanza(w), q = parente(k), io = pulita(w), tutte = [...new Set(IMPARATE.concat((D.testi || []).flatMap(t => t.x.split(/\s+/).map(pulita).filter(x => x.length > 2))))].filter(x => x !== io);
-  const rime = [], quasi = [], asso = [];
-  for (const x of tutte) { const r = rima(x); if (r === k) rime.push(x); else if (a.length > 1 && assonanza(x) === a) (parente(r) === q ? quasi : asso).push(x); }
-  return { rime, quasi, asso };
-}
-const gruppi = (lista, scegli) => [...new Set(lista.map(conta))].sort((a, b) => a - b).map(n => el('div', { c: 'gruppo' }, el('span', {}, n === 1 ? '1 sillaba' : n + ' sillabe'), el('div', { c: 'fam' }, lista.filter(x => conta(x) === n).slice(0, 30).map(scegli))));
-const TIPI = [['rime', 'Rime perfette', 'Finiscono con lo stesso suono.'], ['quasi', 'Quasi rime', 'Cambia di poco una consonante, cantando passano.'], ['asso', 'Assonanze', 'Hanno le stesse vocali in fondo.']];
-
-/* ---- struttura: parti, schema delle rime ---- */
-function blocchi(x) {
-  const r = x.split('\n'), segni = r.some(parte), b = []; let ora = null;
-  for (const riga of r) {
-    if (parte(riga)) { ora = { testa: riga.trim(), r: [] }; b.push(ora); }
-    else if (!segni && !riga.trim()) ora = null;
-    else if (ora) ora.r.push(riga);
-    else if (riga.trim()) { ora = { testa: '', r: [riga] }; b.push(ora); }
-  }
-  b.forEach(v => { while (v.r.length && !v.r[v.r.length - 1].trim()) v.r.pop(); while (v.r.length && !v.r[0].trim()) v.r.shift(); });
-  return b;
-}
-const unisciBlocchi = b => b.map(v => [v.testa, ...v.r].filter((x, i) => i || x).join('\n')).join('\n\n');
-const NOMI_SCHEMA = { AA: 'rima baciata', AABB: 'rima baciata', ABAB: 'rima alternata', ABBA: 'rima incrociata', AAAA: 'una rima sola', ABCB: 'rimano il secondo e il quarto' };
-function schema(righe) {
-  const k = righe.filter(x => ultima(x)).map(x => rima(ultima(x))), out = [];
-  for (let i = 0; i < k.length; i += 4) {
-    const g = k.slice(i, i + 4), viste = []; const s = g.map(x => { let j = viste.indexOf(x); if (j < 0) j = viste.push(x) - 1; return 'ABCD'[j]; }).join('');
-    if (g.length > 1) out.push(s + (NOMI_SCHEMA[s] ? ' (' + NOMI_SCHEMA[s] + ')' : new Set(g).size === g.length ? ' (senza rima)' : ''));
-  }
-  return out.join(', ');
-}
-function stampa(titolo, t) {
-  $('stampa')?.remove(); document.body.append(el('div', { id: 'stampa' }, el('h1', {}, titolo), el('div', {}, t))); window.print();
-}
-addEventListener('afterprint', () => $('stampa')?.remove());
-const nuovoTesto = (n, x) => { const t = { id: nuovoId(), n: n || '', x: x || '', q: Date.now(), vers: [] }; D.testi.unshift(t); salva(); return t; };
-
-function vTesti(metti) { metti(eroe([el('h1', {}, D.testi.length ? 'I tuoi testi' : 'Scrivi la prima strofa'), el('p', {}, 'Le rime si colorano da sole mentre scrivi, e accanto a ogni verso vedi quante sillabe ha.'), el('div', { c: 'fila' }, bott('Nuovo testo', () => vai('testo', nuovoTesto().id), 'p'), bott('Sfida a turni', () => vai('sfida')), bott('Trova l\'incastro', () => vai('incastro')))], el('div', { c: 'prova', 'aria-hidden': 'true' }, [['Scendo le scale con le scarpe in ', 'mano', 'a'], ['la notte è corta, il bar è ancora ', 'acceso', 'b'], ['ti chiamo piano, parli da ', 'lontano', 'a'], ['dico di no, ma già mi sono ', 'arreso', 'b']].map(([x, r, c]) => el('div', {}, x, el('mark', { c }, r))))), el('div', { c: 'quaderno' }, D.testi.map(t => bott([el('b', {}, t.n || (t.x.split('\n').find(r => r.trim() && !parte(r)) || '').slice(0, 40) || 'Senza titolo'), el('div', { c: 'mut' }, t.x.split('\n').filter(r => r.trim() && !parte(r)).length + ' versi · ' + new Date(t.q).toLocaleDateString('it-IT'))], () => vai('testo', t.id), 'foglietto'))), D.testi.length ? null : [el('h2', {}, 'Non sai da dove partire?'), el('div', { c: 'quaderno' }, [['Una persona', 'Scrivile quello che non le hai detto.'], ['Un posto', 'La strada di casa, il bar, la stazione.'], ['Una notte', 'Dove eri, chi c\'era, com\'è finita.']].map(([n, x]) => bott([el('b', {}, n), el('div', { c: 'mut' }, x)], () => vai('testo', nuovoTesto(n).id), 'foglietto')))]); }
-function vTesto(metti, id) {
-  const t = D.testi.find(x => x.id === id); if (!t) return vTesti(metti);
-  const versi = el('div', { c: 'versi' }), struttura = el('div'), versioni = el('div'), sommario = el('summary'), nota = el('p', { c: 'mut' }), sug = el('div', { 'aria-live': 'polite' });
-  const vedi = () => { const c = colori(t.x); parti(); if (!t.x.trim()) { nota.textContent = ''; return versi.replaceChildren(el('div', { c: 'guida' }, el('p', {}, 'Scrivi due versi che finiscono in rima. Qui si colorano da soli.'), el('p', {}, 'con le scarpe in ', el('mark', {}, 'mano')), el('p', {}, 'parli da ', el('mark', {}, 'lontano')))); } const lunghe = c.filter(v => v.x.trim() && !parte(v.x)).map(v => sillabeVerso(v.x)).sort((a, b) => a - b), media = lunghe.length > 2 ? lunghe[Math.floor((lunghe.length - 1) / 2)] : 0; versi.replaceChildren(...c.map(({ x, c }) => { const u = ultima(x), k = u ? x.lastIndexOf(u) : -1; const n = x.trim() && !parte(x) ? sillabeVerso(x) : '', troppo = n && media && n > media + 3; return el('div', { c: 'verso' + (troppo ? ' lungo' : '') }, el('i', troppo ? { title: 'Verso molto più lungo degli altri' } : {}, n), c < 0 ? el(parte(x) ? 'b' : 'span', {}, x) : el('span', {}, x.slice(0, k), el('mark', { style: 'background:var(--r' + c + ')' }, u), x.slice(k + u.length))); })); const s = c.filter(v => v.x.trim() && !parte(v.x)).map(v => sillabeVerso(v.x)), m = Math.max(...s, 0), q = Math.min(...s, 99); const lunghi = c.map((v, i) => v.x.trim() && !parte(v.x) && media && sillabeVerso(v.x) > media + 3 ? c.slice(0, i + 1).filter(z => z.x.trim() && !parte(z.x)).length : 0).filter(Boolean); nota.textContent = s.length > 1 ? (lunghi.length ? (lunghi.length === 1 ? 'Il verso ' + lunghi[0] + ' è molto più lungo' : 'I versi ' + lunghi.join(', ') + ' sono molto più lunghi') + ' degli altri (numero in rosso): prova ad accorciare.' : m - q > 6 ? 'Il verso più lungo ha ' + m + ' sillabe, il più corto ' + q + ': provali sul tempo.' : 'I versi sono lunghi più o meno uguali, quindi vanno bene sul tempo.') + ' Le sillabe le conta il programma, quindi può sbagliare di poco.' : ''; };
-  const riscrivi = x => { if (x.length > 20000) return toast('Il testo diventerebbe troppo lungo.'); t.x = area.value = x; t.q = Date.now(); salva(); vedi(); };
-  const parti = () => {
-    const b = blocchi(t.x), muovi = (i, j) => { const c = [...b]; [c[i], c[j]] = [c[j], c[i]]; riscrivi(unisciBlocchi(c)); };
-    struttura.replaceChildren(...(b.length ? b.map((v, i) => { const nome = v.testa ? v.testa.replace(/[\[\]]/g, '') : 'Parte ' + (i + 1), s = schema(v.r), quanti = v.r.filter(x => x.trim()).length; return el('div', { c: 'blocco' }, el('b', {}, nome), el('div', {}, quanti + (quanti === 1 ? ' verso' : ' versi') + (s ? ' · schema ' + s : '')), el('div', { c: 'mut' }, (v.r[0] || '').slice(0, 60)),
-      el('div', { c: 'fila' }, bott('Su', () => muovi(i, i - 1), '', { disabled: i === 0, 'aria-label': 'Sposta su ' + nome }), bott('Giù', () => muovi(i, i + 1), '', { disabled: i === b.length - 1, 'aria-label': 'Sposta giù ' + nome }), bott('Duplica', () => riscrivi(unisciBlocchi([...b.slice(0, i + 1), v, ...b.slice(i + 1)])), '', { 'aria-label': 'Duplica ' + nome }))); })
-      : [el('p', { c: 'mut' }, 'Quando scrivi, qui vedi le parti della canzone. Lascia una riga vuota tra una e l\'altra, oppure usa i pulsanti Strofa e Ritornello, poi le sposti o le duplichi.')]));
-  };
-  const elencoVersioni = () => {
-    sommario.textContent = 'Versioni salvate (' + t.vers.length + ')';
-    versioni.replaceChildren(...(t.vers.length ? t.vers.map(v => el('div', { c: 'vers' }, el('b', {}, new Date(v.q).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })), el('div', { c: 'mut' }, (v.x.split('\n').find(r => r.trim() && !parte(r)) || '').slice(0, 60)),
-      el('div', { c: 'fila' }, bott('Torna a questa', () => { if (!confirm('Rimetto il testo com\'era. Quello di adesso lo salvo tra le versioni.')) return; const x = v.x; conserva(); riscrivi(x); elencoVersioni(); toast('Testo rimesso com\'era.'); }), bott('Butta via', () => { if (!confirm('Butto via questa versione?')) return; t.vers = t.vers.filter(z => z !== v); salva(); elencoVersioni(); }, 'testo'))))
-      : [el('p', { c: 'mut' }, 'Prima di cambiare tanto, premi «Salva com\'è adesso». Se poi preferivi prima, torni indietro da qui.')]));
-  };
-  const conserva = () => { if (!t.x.trim() || t.vers[0]?.x === t.x) return false; t.vers.unshift({ id: nuovoId(), q: Date.now(), x: t.x }); t.vers.length = Math.min(t.vers.length, 15); salva(); return true; };
-  const suggerisci = () => { const r = area.value.slice(0, area.selectionStart).split('\n').filter(x => !parte(x) && ultima(x)), w = ultima(r[r.length - 1] || ''); if (!w) return toast('Scrivi prima una parola.'); const z = trova(w), scegli = p => bott(p, () => metti1(p)); sug.replaceChildren(el('div', { c: 'trovate' }, el('h2', {}, 'Rime con «' + pulita(w) + '»'), el('p', {}, 'Tocca una parola e va nel verso, dove hai il cursore.'), TIPI.map(([k, n]) => z[k].length ? [el('h3', {}, n), gruppi(z[k], scegli)] : null), z.rime.length + z.quasi.length + z.asso.length ? null : el('p', {}, 'Non trovo rime per questa parola.'), el('div', { c: 'fam' }, bott('Chiudi le rime', () => sug.replaceChildren())))); sug.scrollIntoView({ block: 'nearest' }); };
-  const metti1 = p => { const a = area.selectionStart; area.setRangeText((a && !/\s/.test(area.value[a - 1]) ? ' ' : '') + p, a, area.selectionEnd, 'end'); area.oninput(); area.focus(); };
-  const metti2 = p => { const v = area.value, a = v.lastIndexOf('\n', area.selectionStart - 1) + 1; area.setRangeText((a && v[a - 2] !== '\n' ? '\n' : '') + '[' + p + ']\n', a, a, 'end'); area.oninput(); area.focus(); };
-  const copia = async (x, m) => { try { await navigator.clipboard.writeText(x); toast(m); } catch { area.select(); toast('Premi Ctrl e C per copiare.'); } }, perSuno = () => t.x.split('\n').map(r => parte(r) ? r.replace(/\[\s*([a-zàèéìòù]+)/i, (z, p) => '[' + (SUNO[p.toLowerCase()] || p)) : r).join('\n').trim();
-  const area = el('textarea', { id: 'scr', c: 'scritto', maxlength: 20000, spellcheck: 'true', value: t.x, placeholder: 'Scrivi qui, un verso per riga', oninput: () => { t.x = area.value; t.q = Date.now(); salva(); vedi(); } });
-  metti(el('input', { c: 'titolo', 'aria-label': 'Titolo', placeholder: 'Titolo', maxlength: 80, value: t.n, oninput: e => { t.n = e.target.value; salva(); } }), el('div', { c: 'due foglio-scrivi' }, el('div', {}, el('label', { for: 'scr', style: 'margin-top:0' }, 'Testo'), area, el('div', { c: 'sotto' }, bott('Trovami una rima', suggerisci, 'p'), bott('Provalo sul beat', () => vai('beat', t.id)), bott('Trova l\'incastro', () => vai('incastro', t.id)), bott('Salva com\'è adesso', () => { toast(conserva() ? 'Versione salvata.' : t.x.trim() ? 'Questa versione è già salvata.' : 'Il testo è ancora vuoto.'); elencoVersioni(); })), sug, el('div', { c: 'fila parti', role: 'group', 'aria-label': 'Parti della canzone' }, el('span', { c: 'mut' }, 'Inserisci:'), ['Strofa', 'Ritornello', 'Ponte', 'Finale'].map(p => bott(p, () => metti2(p))))), el('div', {}, el('label', { style: 'margin-top:0' }, 'Rime e sillabe'), versi, nota, el('details', { c: 'cassetto' }, el('summary', {}, 'Struttura e schema delle rime'), struttura), el('details', { c: 'cassetto' }, sommario, versioni), el('div', { c: 'fila' }, bott('Copia', () => copia(t.x, 'Testo copiato.')), bott('Copia per Suno', () => /\S/.test(t.x) ? copia(perSuno(), 'Copiato con le parti in inglese, come le vuole Suno.') : toast('Il testo è ancora vuoto.')), bott('Scarica il testo', () => { if (!t.x.trim()) return toast('Il testo è ancora vuoto.'); scarica((t.n.replace(/[^a-z0-9àèéìòù ]/gi, '').trim() || 'testo') + '.txt', (t.n ? t.n + '\n\n' : '') + t.x, 'text/plain;charset=utf-8'); toast('Testo scaricato.'); }), bott('Stampa', () => t.x.trim() ? stampa(t.n || 'Senza titolo', t.x) : toast('Il testo è ancora vuoto.')), bott('Elimina', () => { if (!confirm('Elimino questo testo?')) return; D.testi = D.testi.filter(x => x !== t); salva(); vai('testi'); }, 'testo'))))); vedi(); elencoVersioni();
-}
-function vRime(metti) {
-  const r = el('div', { 'aria-live': 'polite', c: 'risultati' });
-  const esempio = () => el('div', { c: 'coppia' }, el('div', {}, 'cu', el('mark', {}, 'ore')), el('div', {}, 'rum', el('mark', {}, 'ore')), el('p', {}, 'Fanno rima perché finiscono con lo stesso suono.'));
-  const scegli = p => bott(p, () => { i.value = p; i.oninput(); scrollTo(0, 0); });
-  const i = el('input', { id: 'w', c: 'cerca', maxlength: 40, placeholder: 'es. cuore', autocapitalize: 'none', oninput: () => { const w = i.value.trim(); if (pulita(w).length < 2) return r.replaceChildren(esempio()); const z = trova(w); r.replaceChildren(el('div', { c: 'quante' }, el('b', {}, z.rime.length), el('span', {}, (z.rime.length === 1 ? 'rima con «' : 'rime con «') + pulita(w) + '»')), ...TIPI.map(([k, n, x]) => z[k].length ? el('div', { c: k === 'rime' ? '' : 'simili' }, el('h2', {}, n), el('p', { c: 'mut' }, x), gruppi(z[k], scegli)) : '')); } });
-  r.append(esempio());
-  metti(el('h1', {}, 'Con cosa fa rima?'), el('label', { for: 'w' }, 'Una parola'), i, r, el('div', { c: 'invito' }, el('h2', {}, 'Trova l\'incastro'), el('p', {}, 'Scrivi due parole e cerco altri pezzi che finiscono con gli stessi suoni, per più sillabe.'), bott('Cerca un incastro', () => vai('incastro'))), el('p', { c: 'mut', style: 'margin-top:20px' }, 'Cerca fra ' + IMPARATE.length + ' parole più quelle che usi nei tuoi testi. L\'accento lo indovina: con parole come «tavolo» può sbagliare.'));
-}
-/* ---- incastri: stesse vocali per più sillabe ---- */
-const piatta = c => c.replace(/[àèéìíòóùú]/g, v => 'aeeiioouu'['àèéìíòóùú'.indexOf(v)]);
-function vocali(frase) {
-  return frase.split(/\s+/).map(pulita).filter(Boolean).map(w => {
-    const v = nuclei(w).map(([a, b]) => { const g = piatta(w.slice(a, b + 1)); return (g.match(/[aeo]/) || [g.slice(-1)])[0]; });
-    if (suI(w) && v.length) v.splice(v.length - 1, 1, 'i', piatta(w.slice(-1)));
-    return v.join('');
-  }).join('');
-}
-const PEZZI = `mille volte|a mani vuote|sotto il sole|senza nome|fino in fondo|ancora un giorno|tutta la notte|in mezzo al mare|dietro le porte|a testa alta|a muso duro|col fiato corto|in piena corsa|senza rimorsi|faccia a faccia|passo dopo passo|giorno per giorno|a denti stretti|fuori dal coro|in fondo al cuore|lontano da casa|fuori di testa|a piedi nudi|a occhi chiusi|nel buio pesto|chiuso in gabbia|piove sul tetto|fumo negli occhi|sale sulla pelle|vento in faccia|soldi in tasca|chiavi di casa|voglia di fuga|cuore di pietra|nervi d'acciaio|sogni nel cassetto|ali di cera|notte fonda|luna piena|strada persa|porta chiusa|voce rotta|testa calda|sangue freddo|mano tesa|fiato sospeso|tempo perso|posto fisso|conto in rosso|treno in corsa|vetro rotto|muro a muro|vita dura|vado avanti|resto in piedi|cambio strada|torno a casa|guardo fuori|parlo piano|chiedo scusa|stringo i denti|faccio tardi|perdo il treno|apro gli occhi|chiudo il conto|rompo il ghiaccio|terra bruciata|aria pesante|gente per bene|tempo di guerra|resto da solo|porto nel cuore|voglio di meglio|sotto la pioggia|sopra le nuvole|dentro la testa|contro nessuno|prima del buio|dopo la festa|senza paura|fino a domani|come una volta|mani nel fuoco|pane e coraggio|notte d\'estate|strade di notte|fame di vita|giro di boa|colpo di testa|punto e a capo`.split('|');
-function incastri(frase) {
-  const v = vocali(frase), parole = frase.split(/\s+/).map(pulita).filter(Boolean), ultimaP = parole[parole.length - 1] || '';
-  if (v.length < 2) return { v, lista: [] };
-  const a = assonanza(ultimaP), cand = [...PEZZI];
-  for (const n of NOMI) { cand.push('senza ' + n); if (/a$/.test(n)) cand.push('come una ' + n); else if (/o$/.test(n)) cand.push((/^(z|gn|ps|s[^aeiou])/.test(n) ? 'come uno ' : 'come un ') + n); }
-  for (const n of VERBI) for (const p of ['per', 'non', 'senza', 'voglio', 'devo']) cand.push(p + ' ' + n);
-  cand.push(...IMPARATE);
-  const visti = {}, lista = [];
-  for (const c of cand) {
-    const w = c.split(/[\s']+/).map(pulita).filter(Boolean), fine = w[w.length - 1];
-    if (!fine || parole.includes(fine) || assonanza(fine) !== a) continue;
-    const u = vocali(c.replace(/'/g, ' ')); let n = 0; while (n < u.length && n < v.length && u[u.length - 1 - n] === v[v.length - 1 - n]) n++;
-    if (n < 2) continue;
-    const perfetta = rima(fine) === rima(ultimaP), pronto = PEZZI.includes(c);
-    lista.push({ c, n, p: n * 10 + (perfetta ? 5 : 0) + (pronto ? 3 : 0) + (w.length === 1 ? 1 : 0), fine });
-  }
-  lista.sort((x, y) => y.p - x.p);
-  return { v, lista: lista.filter(x => { const k = x.fine + (x.c.includes(' ') ? '+' : ''); visti[k] = (visti[k] || 0) + 1; return visti[k] <= 2; }).slice(0, 48) };
-}
-function vIncastro(metti, id) {
-  const t = D.testi.find(x => x.id === id), r = el('div', { 'aria-live': 'polite' });
-  const usa = async c => {
-    if (t) { const x = t.x.replace(/[ \t]+$/, ''); if ((x + ' ' + c).length > 20000) return toast('Il testo è pieno.'); t.x = !x || x.endsWith('\n') ? x + c : x + '\n' + c; t.q = Date.now(); salva(); return toast('Aggiunto in fondo al testo: «' + c + '».'); }
-    try { await navigator.clipboard.writeText(c); toast('Copiato: «' + c + '».'); } catch { toast('Non riesco a copiare: scrivilo a mano.'); }
-  };
-  const cerca = () => {
-    const f = i.value.trim(); const z = incastri(f);
-    if (z.v.length < 2) return r.replaceChildren(el('div', { c: 'coppia' }, el('div', {}, 'notte ', el('mark', {}, 'fonda')), el('div', {}, 'botte ', el('mark', {}, 'tonda')), el('p', {}, 'Qui le vocali sono le stesse dall\'inizio alla fine: o, e, o, a.')));
-    const misure = [...new Set(z.lista.map(x => x.n))].sort((a, b) => b - a);
-    r.replaceChildren(el('p', {}, 'I tuoi suoni: ', el('b', {}, z.v.split('').join(' · '))), ...(misure.length ? misure.map(n => el('div', { c: 'incastri' }, el('h2', {}, n + ' suoni uguali'), el('div', { c: 'fam' }, z.lista.filter(x => x.n === n).map(x => bott(x.c, () => usa(x.c)))))) : [el('p', {}, 'Non ho trovato incastri. Prova a cambiare l\'ultima parola.')]));
-  };
-  const ult = t ? (t.x.split('\n').filter(x => x.trim() && !parte(x)).pop() || '').trim().split(/\s+/).slice(-2).join(' ') : '';
-  const i = el('input', { id: 'inc', c: 'cerca', maxlength: 60, placeholder: 'es. notte fonda', autocapitalize: 'none', value: ult, oninput: cerca });
-  cerca();
-  metti(el('h1', {}, 'Trova l\'incastro'), el('p', {}, t ? 'Tocca un risultato e lo aggiungo in fondo al tuo testo.' : 'Tocca un risultato per copiarlo.'), el('label', { for: 'inc' }, 'Una parola o due'), i, r, el('p', { c: 'mut' }, 'Il programma guarda le vocali, non il senso: scegli quelli che ti dicono qualcosa.'), t ? el('div', { c: 'fila' }, bott('Torna al testo', () => vai('testo', t.id), 'p')) : null);
-}
-/* basi: cassa, rullante, charleston e basso fatti al momento, senza file. I numeri sono i sedicesimi della battuta. */
-const PARI = [0, 2, 4, 6, 8, 10, 12, 14];
-const STILI = {
-  boom: { n: 'Boom bap', bpm: 85, k: [0, 7, 10], s: [4, 12], h: PARI, b: {}, sw: 0 },
-  trap: { n: 'Trap', bpm: 140, k: [0, 6, 11], s: [8], h: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], roll: [13, 15], b: { 0: 41, 6: 41, 11: 49 }, lungo: .5, sw: 0 },
-  drill: { n: 'Drill', bpm: 142, k: [0, 3, 10], s: [8, 15], h: [0, 3, 6, 8, 11, 14], b: { 0: 46, 3: 55, 10: 39 }, lungo: .4, sw: 0 },
-  lofi: { n: 'Lo-fi', bpm: 74, k: [0, 8, 10], s: [4, 12], h: PARI, b: {}, accordi: [[220, 262, 330], [175, 220, 262], [196, 247, 294], [165, 208, 247]], sw: .3, piano: .6 },
-  reggaeton: { n: 'Reggaeton', bpm: 95, k: [0, 4, 8, 12], s: [3, 6, 11, 14], h: [2, 6, 10, 14], b: { 0: 55, 6: 55, 8: 65, 14: 49 }, lungo: .18, sw: 0 }
-};
-/* suona lo stile scelto e chiama quarto(numero) a ogni battito. Restituisce la funzione che ferma tutto. */
-function suona(stile, velocita, quarto) {
-  const c = audio(), S = STILI[stile] || STILI.boom, uscita = c.createGain(); uscita.gain.value = .9; uscita.connect(c.destination);
-  const rumore = c.createBuffer(1, c.sampleRate * .3, c.sampleRate), d = rumore.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  const nota = (t, f0, f1, giu, forza, dura, tipo = 'sine') => { const o = c.createOscillator(), v = c.createGain(); o.type = tipo; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + giu); v.gain.setValueAtTime(.001, t); v.gain.exponentialRampToValueAtTime(forza, t + .008); v.gain.exponentialRampToValueAtTime(.001, t + dura); o.connect(v).connect(uscita); o.start(t); o.stop(t + dura + .02); };
-  const fruscio = (t, taglio, forza, dura) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = rumore; f.type = 'highpass'; f.frequency.value = taglio; v.gain.setValueAtTime(forza, t); v.gain.exponentialRampToValueAtTime(.001, t + dura); s.connect(f).connect(v).connect(uscita); s.start(t); s.stop(t + dura + .02); };
-  let passo = 0, prossimo = c.currentTime + .08, vivo = true; const pronti = [], soft = S.piano || 1;
-  const giro = () => {
-    while (prossimo < c.currentTime + .12) {
-      const s = passo % 16, sedicesimo = 60 / velocita() / 4, t = prossimo + (s % 4 === 2 ? sedicesimo * S.sw : 0);
-      if (S.k.includes(s)) nota(t, 130, 42, .14, .9 * soft, .32);
-      if (S.s.includes(s)) fruscio(t, 1300, .42 * soft, .17);
-      if (S.h.includes(s)) fruscio(t, 7000, .12 * soft, .045);
-      if (S.roll?.includes(s)) fruscio(t + sedicesimo / 2, 7000, .09, .035);
-      if (S.b[s]) nota(t, S.b[s] * 1.5, S.b[s], .05, .5, S.lungo || .3, 'triangle');
-      if (S.accordi && s === 0) S.accordi[(passo / 16) % S.accordi.length].forEach(f => nota(t, f, f, 0, .09, sedicesimo * 14, 'triangle'));
-      if (s % 4 === 0) { const q = passo / 4; pronti.push(setTimeout(() => vivo && quarto(q), Math.max(0, (prossimo - c.currentTime) * 1000))); if (pronti.length > 8) pronti.shift(); }
-      passo++; prossimo += sedicesimo;
-    }
-  };
-  const timer = setInterval(giro, 30); giro();
-  return () => { vivo = false; clearInterval(timer); pronti.forEach(clearTimeout); try { uscita.disconnect(); } catch { } };
-}
-const luci = () => el('div', { c: 'led', 'aria-hidden': 'true' }, [1, 2, 3, 4].map(x => el('i', {}, x)));
-const accendi = (led, q) => [...led.children].forEach((x, i) => x.classList.toggle('on', i === q % 4));
-/* scelta della base e della velocità, usata in Freestyle e nella Sfida */
-function sceltaBase(cambiata) {
-  const out = el('output', {}, D.bpm + ' battiti'), vel = el('input', { id: 'bpm', type: 'range', min: 60, max: 150, value: D.bpm, oninput: e => { D.bpm = +e.target.value; out.textContent = D.bpm + ' battiti'; salva(); } });
-  const tasti = Object.entries(STILI).map(([k, v]) => bott(v.n, () => { D.base = k; D.bpm = v.bpm; vel.value = v.bpm; out.textContent = v.bpm + ' battiti'; salva(); tasti.forEach(x => { x.classList.toggle('on', x.dataset.k === k); x.setAttribute('aria-pressed', x.dataset.k === k); }); cambiata?.(); }, D.base === k ? 'on' : '', { 'data-k': k, 'aria-pressed': D.base === k }));
-  return el('div', {}, el('label', {}, 'La base'), el('div', { c: 'basi', role: 'group', 'aria-label': 'La base' }, tasti), el('label', { for: 'bpm' }, 'Velocità: ', out), vel);
-}
-function vBeat(metti, id) {
-  const testo = D.testi.find(t => t.id === id), versi = testo ? testo.x.split('\n').filter(r => r.trim() && !parte(r)) : null; let ferma1 = null, inizio = 0, n = 0, parola = '', registra = false, mic = null, url = '', turno = 0, vivo = true;
-  const g = el('strong', { 'aria-live': 'off' }, testo ? 'Pronto?' : 'Freestyle'), sotto = el('div', { c: 'sotto-pista' }, testo ? testo.n || 'Il tuo testo' : 'Ogni parola va chiusa in rima'), led = luci(), rec = el('b', {}, mmss(D.record)), nastro = el('div', { 'aria-live': 'polite' });
-  const quarto = q => { accendi(led, q); if (q < 4) { g.textContent = 4 - q; return; } const b = q - 4; if (testo) { if (b % 4 === 0) { g.classList.add('verso-lungo'); g.textContent = versi[(b / 4) % versi.length]; sotto.textContent = 'Verso ' + ((b / 4) % versi.length + 1) + ' di ' + versi.length; } } else if (b % (D.ogni * 4) === 0) { parola = caso(PAROLE.filter(p => p.length > 3 && p !== parola)); g.textContent = parola; n++; sotto.textContent = D.aiuto ? trova(parola).rime.slice(0, 5).join(' · ') : D.ogni === 1 ? 'Una battuta, poi cambia' : D.ogni === 2 ? 'Due battute, poi cambia' : 'Quattro battute, poi cambia'; } };
-  const chiudiMic = () => { if (!mic) return; const m = mic; mic = null; try { m.stop(); } catch { } m.stream.getTracks().forEach(x => x.stop()); };
-  const ferma = () => { turno++; if (!ferma1) return; ferma1(); ferma1 = null; via.textContent = 'Via'; via.disabled = false; chiudiMic(); const s = Math.round((Date.now() - inizio) / 1000); if (!testo && s > 10) { D.record = Math.max(D.record, s); rec.textContent = mmss(D.record); salva(); sotto.textContent = 'Hai retto ' + mmss(s) + ' con ' + n + ' parole. Record: ' + mmss(D.record); g.textContent = 'Bella'; } };
-  alCambio(() => { vivo = false; ferma(); if (url) URL.revokeObjectURL(url); });
-  const accendiMic = async mio => {
-    try {
-      const flusso = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!vivo || mio !== turno) return flusso.getTracks().forEach(x => x.stop());
-      const m = new MediaRecorder(flusso), pezzi = [];
-      m.ondataavailable = e => e.data.size && pezzi.push(e.data);
-      m.onstop = () => { if (!vivo || !pezzi.length) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(pezzi, { type: m.mimeType })); nastro.replaceChildren(el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Riascoltati'), el('audio', { controls: true, src: url }), el('p', { c: 'mut' }, 'La registrazione sta solo in memoria: se cambi schermata o registri di nuovo, si cancella.'))); };
-      m.start(1000); mic = m;
-    } catch { if (vivo && mio === turno) toast('Il microfono non è partito. Vai avanti senza registrare.'); }
-  };
-  const via = bott('Via', async () => { if (ferma1) return ferma(); const mio = ++turno; if (registra) { via.disabled = true; await accendiMic(mio); via.disabled = false; if (!vivo || mio !== turno) return; } n = 0; inizio = Date.now(); g.classList.remove('verso-lungo'); ferma1 = suona(D.base, () => D.bpm, quarto); via.textContent = 'Ferma'; }, 'p via');
-  if (testo && !versi.length) { metti(el('p', {}, 'Questo testo è ancora vuoto.'), bott('Torna', () => vai('testo', id), 'p')); return; }
-  const puoi = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-  metti(el('h1', {}, testo ? 'Sul tempo' : 'Allena il freestyle'), el('div', { c: 'pista' }, led, g, sotto), via, nastro,
-    puoi ? el('label', { c: 'riga' }, el('input', { type: 'checkbox', onchange: e => registra = e.target.checked }), 'Registra la mia voce') : el('p', { c: 'mut' }, 'Qui il microfono non si può usare, quindi non posso registrarti.'),
-    puoi ? el('p', { c: 'mut' }, 'La registrazione resta in memoria e non viene mandata a nessuno. Con le cuffie viene più pulita.') : null,
-    testo ? el('div', { c: 'fila' }, bott('Torna al testo', () => vai('testo', id), 'testo')) : [el('label', { c: 'riga' }, el('input', { type: 'checkbox', checked: D.aiuto, onchange: e => { D.aiuto = e.target.checked; salva(); } }), 'Suggeriscimi le rime'), el('label', { for: 'ogni' }, 'La parola cambia ogni'), el('select', { id: 'ogni', onchange: e => { D.ogni = +e.target.value; salva(); } }, [[1, '1 battuta (difficile)'], [2, '2 battute'], [4, '4 battute']].map(([v, x]) => el('option', { value: v, selected: D.ogni === v }, x))), el('div', { c: 'record' }, el('span', {}, 'Il tuo record senza fermarti'), rec)],
-    sceltaBase(() => { if (ferma1) { ferma1(); ferma1 = suona(D.base, () => D.bpm, quarto); } }),
-    el('p', { c: 'mut' }, 'Per iniziare va bene il Boom bap tra 75 e 85. Se ti blocchi, ripeti l\'ultima parola e riparti.'));
-}
-/* ---- sfida a turni: due persone, un telefono ---- */
-function parolePerSfida(quante, usate) {
-  const coppie = [], fam = mescola(FAMIGLIE.filter(f => f.filter(p => p.length > 3).length > 1));
-  for (const f of fam) { if (coppie.length >= quante) break; const due = mescola(f.filter(p => p.length > 3 && !usate.has(p))).slice(0, 2); if (due.length === 2) { coppie.push(...due); due.forEach(p => usate.add(p)); } }
-  return coppie.slice(0, quante);
-}
-function vSfida(metti) {
-  const box = el('div'); let ferma1 = null, gara = null;
-  const basta = () => { if (ferma1) ferma1(); ferma1 = null; }; alCambio(basta);
-  const mostra = (...x) => { box.replaceChildren(...x.flat(3).filter(Boolean)); scrollTo(0, 0); };
-  const prepara = () => {
-    basta();
-    const nome = (id, k, x) => el('div', {}, el('label', { for: id }, x), el('input', { id, maxlength: 20, value: D[k], placeholder: k === 'sa' ? 'es. Marta' : 'es. Leo', oninput: e => { D[k] = e.target.value; salva(); } }));
-    const scelta = (id, k, x, voci) => el('div', {}, el('label', { for: id }, x), el('select', { id, onchange: e => { D[k] = +e.target.value; salva(); } }, voci.map(([v, n]) => el('option', { value: v, selected: D[k] === v }, n))));
-    mostra(el('p', {}, 'Siete in due con un telefono. Ognuno rappa sulla base e in ogni battuta deve infilare la parola che compare. Poi l\'altro dice quali hai detto e ti dà un voto.'),
-      el('div', { c: 'duenomi' }, nome('sa', 'sa', 'Chi inizia'), nome('sb', 'sb', 'Chi sfida')),
-      el('div', { c: 'duenomi' }, scelta('turni', 'turni', 'Turni a testa', [[1, '1'], [2, '2'], [3, '3']]), scelta('barre', 'barre', 'Battute per turno', [[4, '4 (corto)'], [8, '8']])),
-      sceltaBase(), el('div', { c: 'fila' }, bott('Comincia la sfida', () => { gara = { nomi: [D.sa.trim() || 'Primo', D.sb.trim() || 'Secondo'], punti: [0, 0], t: 0, usate: new Set() }; passa(); }, 'p via')),
-      D.sfide.length ? [el('h2', {}, 'Le ultime sfide'), ...D.sfide.slice(0, 5).map(s => el('div', { c: 'blocco' }, el('b', {}, s.a + ' ' + s.pa + ' a ' + s.pb + ' ' + s.b), el('div', { c: 'mut' }, new Date(s.q).toLocaleDateString('it-IT'))))] : el('p', { c: 'mut' }, 'Le sfide finite restano scritte qui, con il punteggio.'));
-  };
-  const passa = () => {
-    basta(); const chi = gara.t % 2;
-    mostra(el('div', { c: 'pista' }, el('div', {}, 'Turno ' + (gara.t + 1) + ' di ' + D.turni * 2), el('strong', {}, 'Passa il telefono a ' + gara.nomi[chi]), el('div', { c: 'sotto-pista' }, 'Quando sei pronto premi Via. Hai quattro battiti per prendere il tempo.')),
-      el('div', { c: 'fila' }, bott('Via', () => gioca(), 'p via')), el('div', { c: 'fila' }, bott('Lascia la sfida', prepara, 'testo')));
-  };
-  const gioca = () => {
-    const parole = parolePerSfida(D.barre, gara.usate), led = luci(), g = el('strong', {}, '4'), sotto = el('div', {}, gara.nomi[gara.t % 2] + ', preparati'), poi = el('div', { c: 'poi' }, 'La prima parola: ' + parole[0]);
-    mostra(el('div', { c: 'pista' }, led, sotto, g, poi), el('div', { c: 'fila' }, bott('Ferma e rifai', () => { basta(); passa(); }, 'testo')));
-    ferma1 = suona(D.base, () => D.bpm, q => {
-      accendi(led, q); if (q < 4) { g.textContent = 4 - q; return; }
-      const b = Math.floor((q - 4) / 4);
-      if (b >= parole.length) { basta(); return vota(parole); }
-      g.textContent = parole[b]; sotto.textContent = 'Battuta ' + (b + 1) + ' di ' + parole.length; poi.textContent = b + 1 < parole.length ? 'Poi: ' + parole[b + 1] : 'Ultima, chiudi bene';
-    });
-  };
-  const vota = parole => {
-    const chi = gara.t % 2, altro = gara.nomi[1 - chi], dette = new Set(); let voto = 0;
-    const avanti = bott('Segna i punti', () => { gara.punti[chi] += dette.size + voto; gara.t++; gara.t < D.turni * 2 ? passa() : fine(); }, 'p via', { disabled: true });
-    const stelle = [1, 2, 3, 4, 5].map(v => bott(v, () => { voto = v; avanti.disabled = false; stelle.forEach((x, i) => x.setAttribute('aria-pressed', i === v - 1)); }, '', { 'aria-pressed': 'false', 'aria-label': 'Voto ' + v }));
-    mostra(el('div', { c: 'turno' }, 'Giudica ' + altro), el('p', {}, 'Tocca le parole che ' + gara.nomi[chi] + ' ha detto davvero. Valgono un punto l\'una.'),
-      el('div', { c: 'dette' }, parole.map(p => bott(p, e => { dette.has(p) ? dette.delete(p) : dette.add(p); e.currentTarget.setAttribute('aria-pressed', dette.has(p)); }, '', { 'aria-pressed': 'false' }))),
-      el('h2', {}, 'Come è andato il turno?'), el('p', { c: 'mut' }, 'Da 1 a 5, sono altri punti. Se c\'è qualcuno che ascolta, fate votare lui.'), el('div', { c: 'voti' }, stelle), el('div', { c: 'fila' }, avanti));
-  };
-  const fine = () => {
-    const [a, b] = gara.punti, [na, nb] = gara.nomi;
-    D.sfide.unshift({ id: nuovoId(), q: Date.now(), a: na, b: nb, pa: a, pb: b }); D.sfide.length = Math.min(D.sfide.length, 30); salva();
-    mostra(el('div', { c: 'pista' }, el('div', {}, 'Fine della sfida'), el('strong', {}, a === b ? 'Pari!' : 'Vince ' + (a > b ? na : nb)), el('div', { c: 'sotto-pista' }, na + ' ' + a + ' punti · ' + nb + ' ' + b + ' punti')),
-      el('div', { c: 'fila' }, bott('Rivincita', () => { gara = { nomi: [nb, na], punti: [0, 0], t: 0, usate: new Set() }; passa(); }, 'p'), bott('Cambia nomi o base', prepara)));
-  };
-  prepara();
-  metti(el('h1', {}, 'Sfida a turni'), box);
-}
-const elenco = x => Array.isArray(x) ? x.filter(v => v && typeof v === 'object') : [];
-const tempoOk = q => Number.isFinite(q) ? q : Date.now();
-lab({ nome: 'RimaLab', chiave: 'rimalab.v1', pulisci: d => ({ testi: elenco(d.testi).filter(t => typeof t.x === 'string').slice(0, 500).map(t => ({ id: testo(t.id, 40) || nuovoId(), n: testo(t.n, 80), x: testo(t.x, 20000), q: tempoOk(t.q), vers: elenco(t.vers).filter(v => typeof v.x === 'string').slice(0, 15).map(v => ({ id: testo(v.id, 40) || nuovoId(), q: tempoOk(v.q), x: testo(v.x, 20000) })) })), bpm: intero(d.bpm, 60, 150, 82), aiuto: d.aiuto !== false, record: intero(d.record, 0, 86400, 0),
-  base: Object.keys(STILI).includes(d.base) ? d.base : 'boom', ogni: [1, 2, 4].includes(d.ogni) ? d.ogni : 4, sa: testo(d.sa, 20), sb: testo(d.sb, 20), turni: intero(d.turni, 1, 3, 2), barre: d.barre === 8 ? 8 : 4,
-  sfide: elenco(d.sfide).slice(0, 30).map(s => ({ id: testo(s.id, 40) || nuovoId(), q: tempoOk(s.q), a: testo(s.a, 20), b: testo(s.b, 20), pa: intero(s.pa, 0, 99, 0), pb: intero(s.pb, 0, 99, 0) })) }), viste: [['testi', 'Testi', vTesti], ['rime', 'Rime', vRime], ['beat', 'Freestyle', vBeat], ['sfida', 'Sfida', vSfida], ['testo', '', vTesto], ['incastro', '', vIncastro]],
-  altro: metti => { const versi = D.testi.reduce((n, t) => n + t.x.split('\n').filter(r => r.trim() && !parte(r)).length, 0), scheda = el('div', { c: 'numeri' }, [[D.testi.length, D.testi.length === 1 ? 'testo' : 'testi'], [versi, versi === 1 ? 'verso' : 'versi'], [mmss(D.record), 'record freestyle']].map(([n, x]) => el('div', {}, el('b', {}, n), x))); metti(scheda); } });
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
 </script></body></html>

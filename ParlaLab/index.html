@@ -1,322 +1,50 @@
-<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ParlaLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="ParlaLab"><meta property="og:description" content="Ti alleni a casa a parlare davanti agli altri."><meta property="og:url" content="https://musca97.github.io/lab/ParlaLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/ParlaLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../comune/parla-192.png">
-<meta name="description" content="Allenati a parlare in pubblico, un gradino alla volta."><meta name="theme-color" content="#4a1226"><link rel="icon" href="../comune/parla.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
 <style>
-:root{--fondo:#5b162f;--foglio:#6d2039;--ink:#fff3e2;--mut:#e3bdb4;--riga:#8d3f55;--forte:#ffd27a;--sulforte:#3a0c1d;--accento:#ffd27a;--testa:#3a0c1d;--sutesta:#ffe9c7;--tit:"Rockwell","Roboto Slab","Bitstream Charter",Georgia,serif;--r:10px;--largo:1040px}
-body{background:repeating-linear-gradient(90deg,#4a1226 0 22px,#5b162f 34px,#651a35 46px,#5b162f 58px,#4a1226 80px)}
-main{background:var(--fondo);min-height:calc(100vh - 54px);box-shadow:0 0 60px 30px var(--fondo)}
-.si{color:#a8e6bd}.no{color:#ffc0a8}
-.palco{position:relative;display:grid;place-items:center;text-align:center;min-height:310px;margin:8px 0 14px;padding:24px 14px;background:radial-gradient(ellipse 58% 78% at 50% 56%,rgba(255,222,150,.42),rgba(255,222,150,.1) 60%,transparent 74%)}
-.palco strong{font:700 clamp(1.5rem,6.5vw,2.5rem)/1.2 var(--tit);max-width:18ch;overflow-wrap:anywhere}.tempo{font:700 clamp(3.4rem,17vw,6rem)/1 var(--tit);font-variant-numeric:tabular-nums;color:var(--forte)}
-.scala{list-style:none;margin:0;padding:0}.scala li{margin:0 0 6px}.scala button{width:100%;text-align:left;display:grid;grid-template-columns:2.1rem 1fr auto;gap:10px;align-items:center;background:none;border-color:var(--riga);font-weight:500}.scala b{font:700 1.3rem var(--tit);color:var(--forte)}.scala .ora{background:#7d2943;border-color:var(--forte)}.scala .chiusa{opacity:.62}
-.livello{height:14px;background:#3a0c1d;border-radius:7px;overflow:hidden;width:min(320px,80vw);margin:12px auto}.livello i{display:block;height:100%;width:0;background:var(--forte)}
-.voto{display:flex;gap:4px;margin:6px 0 14px}.voto button{flex:1;padding:0;min-width:0;min-height:44px;background:none}.voto .on{background:var(--forte);color:var(--sulforte);border-color:var(--forte)}
-#toast{background:#fff3e2;color:#3a0c1d}input,textarea,select{background:#4a1226}audio{width:100%;margin:10px 0}
-.eroe{--ef:#2b0814;--ei:#fff3e2}.eroe button.p{background:#ffd27a;border-color:#ffd27a;color:#3a0c1d}
-@media(min-width:760px){.scala{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}.scala li{margin:0}.scala button{min-height:64px}}
-/* schermate interne */
-#m:focus-visible{outline:0}
-.stretta{max-width:680px;margin:0 auto}.stretta .fila>button.p,.stretta>button.p,.stretta div>button.p{min-height:58px;font-size:1.15rem}.stretta>.fila>button.p{flex:1}
-.stretta>p{font-size:1.15rem}
-.palco{background-color:#2b0814;border-radius:16px;border-top:16px solid #a8324f;border-bottom:16px solid #7a4a2c}
-.stretta .livello{height:22px;border-radius:11px}
-.voto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.voto button{min-height:52px;font:700 1.3rem var(--tit)}@media(min-width:560px){.voto{grid-template-columns:repeat(10,minmax(0,1fr))}}
-.gradini{display:flex;align-items:flex-end;gap:3px;height:34px;margin:0 0 6px}.gradini i{flex:1;background:#8d3f55;border-radius:2px}.gradini i.su{background:#ffd27a}.gradini i.qui{background:#ef6b4a}
-.quale{font:700 1.2rem var(--tit);color:var(--forte);margin:0 0 6px}
-.numeri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.numeri div{background:var(--foglio);border-radius:var(--r);padding:12px;text-align:center}.numeri b{display:block;font:700 2.6rem/1.1 var(--tit);color:var(--forte)}
-.pezzo{background:var(--foglio);border-radius:var(--r);padding:4px 14px 14px;margin:0 0 12px}.pezzo label{font:700 1.15rem var(--tit);color:var(--forte)}
-main:has(#ric)>h1{grid-column:1/-1}@media(min-width:760px){main:has(#ric){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start;align-items:start}main:has(#ric)>p.mut,main:has(#ric)>[role=alert]{grid-column:1/-1}}
-/* menu con tante voci: sul telefono va su due righe */
-@media(max-width:700px){#testa{padding:0 10px}#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0}#nav button{padding:0 2px;min-height:44px;font-size:.96rem}}
-.invito{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--foglio);border:2px solid var(--forte);border-radius:14px;padding:16px 18px;margin:0 0 20px}.invito>div{flex:1 1 230px}.invito h2{margin:0 0 4px;font-size:1.6rem}.invito p{margin:0}
-.schede{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}.schede button{text-align:left;background:var(--foglio);border-color:var(--riga);padding:14px}.schede b{display:block;font:700 1.2rem var(--tit);color:var(--forte)}.schede span{display:block;font-weight:500;font-size:.95rem}
-.pezzo>.mut{margin:0 0 6px}
-.tavolo .biglietto{background:#fff3e2;color:#3a0c1d;border-radius:14px;padding:20px;min-height:260px;overflow-wrap:anywhere}.biglietto .quale{color:#8d2440}.detto-b{font:700 clamp(1.4rem,5.5vw,2.2rem)/1.35 var(--tit);white-space:pre-wrap;margin:0;max-width:none}
-.intero{position:fixed;inset:0;z-index:15;background:#2b0814;padding:14px;display:flex;flex-direction:column;overflow:auto}.intero .biglietto{flex:1}.intero .rotolo{flex:1;height:auto;min-height:0}
-.rotolo{height:58vh;min-height:260px;overflow-y:auto;background:#1d0510;border-radius:14px;padding:40% 16px 60%;font-family:var(--tit);line-height:1.45;overflow-wrap:anywhere}.rotolo p{max-width:none;margin:0 0 1em;white-space:pre-wrap}
-.gobbo:not(.intero) .rotolo{padding-block:120px 240px}
-.stampa{display:none}
-.tocca{width:100%;min-height:130px;font-size:1.4rem!important;touch-action:none;user-select:none;-webkit-user-select:none}.tocca.giu{filter:brightness(.8);transform:scale(.98)}
-.grafico{margin:0 0 14px}.grafico svg{display:block;width:100%;height:auto}.grafico figcaption{display:flex;gap:18px}.grafico figcaption span{display:flex;align-items:center;gap:7px}.cerchio-g{width:14px;height:14px;border-radius:50%;border:4px solid #ff9d7a}.quadro-g{width:13px;height:13px;background:#ffd27a}
-.voce{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--riga);padding:10px 0}.voce>div{min-width:0;overflow-wrap:anywhere}.voce span{display:block}
-.platea{background:#2b0814;border-radius:16px;overflow:hidden;margin:8px 0;border-bottom:14px solid #7a4a2c}.platea svg{display:block;width:100%;height:auto}
-.pers .su,.pers .testa{transition:transform .5s;transform-box:fill-box;transform-origin:50% 100%}.pers .chiusi,.pers .sbad,.pers .tel,.pers .dubbio{display:none}
-.pers[data-m=contento] .bocca{d:path("M-10 -3q10 12 20 0")}
-.pers[data-m=sporge] .su{transform:translateY(10px) scale(1.16)}.pers[data-m=sporge] .dubbio{display:inline}
-.pers[data-m=annuisce] .testa{transform:translateY(8px);animation:annuisci .8s 3}.pers[data-m=annuisce] .occhi{display:none}.pers[data-m=annuisce] .chiusi{display:inline}
-.pers[data-m=telefono] .tel{display:inline}.pers[data-m=telefono] .testa{transform:translateY(9px) rotate(14deg)}.pers[data-m=telefono] .occhi circle{transform:translateY(5px)}.pers[data-m=telefono] .bocca{d:path("M-6 2h12")}
-.pers[data-m=sbadiglia] .sbad{display:inline}.pers[data-m=sbadiglia] .bocca,.pers[data-m=sbadiglia] .occhi{display:none}.pers[data-m=sbadiglia] .chiusi{display:inline}.pers[data-m=sbadiglia] .testa{transform:rotate(-12deg)}
-@keyframes annuisci{50%{transform:translateY(-3px)}}
-.chi{display:flex;justify-content:space-between;gap:10px;font:700 1.2rem var(--tit);margin:0}.chi b{color:var(--forte);font-variant-numeric:tabular-nums}
-.stato{font:700 1.15rem var(--tit);min-height:2.8em;text-align:center;margin:6px auto}
-.avviso{background:#fff3e2;color:#3a0c1d;border-radius:12px;padding:10px 14px}.avviso p{margin:0;font-weight:700}.avviso button{margin-top:8px;background:#3a0c1d;color:#fff3e2}
-.numeri{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.numeri b{font-size:2.1rem;overflow-wrap:anywhere}
-summary{cursor:pointer;font-weight:700}
-@media print{body{background:#fff!important;color:#000}#testa,#toast,.stretta,.piu{display:none!important}main{background:none;box-shadow:none;padding:0;min-height:0}.stampa{display:block}.stampa div{border:1.5px dashed #000;padding:8mm;margin:0 0 6mm;min-height:80mm;break-inside:avoid}.stampa b{font-size:14pt}.stampa p{font:18pt/1.4 var(--tit);white-space:pre-wrap;max-width:none}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
 'use strict';
-const SCALA = [['Leggi ad alta voce', 'Una pagina qualsiasi, da solo, in piedi.', 60], ['Racconta la tua giornata al muro', 'Un minuto senza fermarti, anche se dici cose a caso.', 60], ['Registrati e riascoltati', 'La propria voce registrata sembra strana a tutti. Poi ci si abitua.', 60], ['Guardati allo specchio', 'Parla di una cosa che ti piace guardandoti negli occhi.', 90], ['Manda un vocale vero', 'Un minuto a un amico, senza cancellare e rifare.', 60], ['Spiega qualcosa a una persona', 'Una cosa che sai fare, a chi non la conosce.', 120], ['Fai una domanda in un posto pubblico', 'In un negozio o a una riunione, a voce alta.', 0], ['Racconta un fatto a tre persone', 'A tavola o fra amici: inizio, problema, fine.', 120], ['Presenta la tua idea in due minuti', 'A qualcuno che può dirti di no.', 120], ['Parla davanti a un gruppo', 'Dieci persone o più. Sei arrivato in cima.', 180]];
-const TEMI = ['Il lavoro che volevo fare da bambino', 'Una cosa che tutti amano e io no', 'Il miglior pasto della mia vita', 'Se potessi cambiare una regola del mio paese', 'Un oggetto che non butterei mai', 'Come convincerei qualcuno a venire dove vivo', 'La volta che ho sbagliato strada', 'Un consiglio che non ho ascoltato', 'Spiega internet a tuo nonno', 'Vendi questa sedia', 'Una paura che mi è passata', 'Cosa farei con un giorno in più a settimana', 'Il lavoro più difficile del mondo', 'Una persona che mi ha insegnato qualcosa', 'Meglio il mare o la montagna, e perché', 'La cosa più inutile che ho comprato', 'Difendi il lunedì', 'Un film da rifare diverso', 'Perché vale la pena alzarsi presto (o no)', 'La mia idea in parole semplici'];
-const FORME = [['Racconto', ['Dov\'ero e quando', 'Cosa è andato storto', 'Come è finita', 'Cosa mi ha lasciato']], ['Opinione', ['Io penso che…', 'Perché', 'Un esempio vero', 'Quindi…']], ['Proposta', ['Il problema che hai', 'Come lo risolvo', 'Una prova che funziona', 'Cosa ti chiedo di fare adesso']]];
-const voto = (nome, fn) => { let r; const d = el('div', {}, el('p', { style: 'margin:0' }, nome), r = el('div', { c: 'voto', role: 'group', 'aria-label': nome }, Array.from({ length: 10 }, (_, i) => bott(i + 1, e => { [...r.children].forEach(b => { b.classList.toggle('on', b === e.target); b.setAttribute('aria-pressed', b === e.target); }); fn(i + 1); })))); return d; };
-const palcoscenico = su => { const g = i => 400 - (i + 1) * 25, x = i => 14 + i * 44, q = Math.min(su, 9), px = q === 9 ? 452 : x(q) + 22, py = g(q); return disegno('<path d="M520 -20 392 150h216z" fill="#ffd27a" opacity=".2"/><path d="M520 -20 440 150h136z" fill="#ffe9b8" opacity=".28"/><path d="M500 0h40l10 26h-60z" fill="#8d3f55"/>' + Array.from({ length: 10 }, (_, i) => '<rect x="' + x(i) + '" y="' + g(i) + '" width="' + (i === 9 ? 2400 : 45) + '" height="' + (430 - g(i)) + '" fill="' + (i < su ? '#ffd27a' : i % 2 ? '#7d2440' : '#92304f') + '"/>').join('') + '<path d="M540 150V74" stroke="#fff3e2" stroke-width="5"/><path d="M518 150h44" stroke="#fff3e2" stroke-width="7" stroke-linecap="round"/><rect x="527" y="34" width="26" height="44" rx="13" fill="#fff3e2"/><path d="M527 50h26M527 60h26" stroke="#2b0814" stroke-width="2.5"/><g transform="translate(' + px + ' ' + py + ')"><path d="M-9 0v-26M9 0v-26" stroke="#1d0510" stroke-width="9" stroke-linecap="round"/><rect x="-17" y="-66" width="34" height="46" rx="15" fill="#ef6b4a"/><path d="M14 -56 34 -74" stroke="#ef6b4a" stroke-width="10" stroke-linecap="round"/><circle cy="-82" r="14" fill="#fff3e2"/></g>', '0 0 600 400'); };
-function vScala(metti) {
-  const su = D.scala.length, u = D.scala[su - 1];
-  metti(eroe([el('h1', {}, su >= SCALA.length ? 'Sei in cima' : su ? 'Gradino ' + (su + 1) + ' di 10' : 'Dieci gradini fino al palco'), el('p', {}, 'Si comincia da una cosa piccola e si sale parlando. Prima di ogni gradino segni quanta paura hai, e dopo la segni di nuovo.'), su < SCALA.length ? el('div', { c: 'fila' }, bott(su ? 'Sali: ' + SCALA[su][0] : 'Sali il primo gradino', () => vai('gradino', su), 'p')) : null], palcoscenico(su)), el('section', { c: 'invito' }, el('div', {}, el('h2', {}, 'Il pubblico'), el('p', {}, 'Parli, e la sala reagisce alla tua voce.')), bott('Parla davanti a loro', () => vai('pubblico'), 'p')),
-    u && el('p', { c: 'foglio' }, 'Ultima volta: paura ' + u[0] + ' prima, ' + u[1] + ' dopo.' + (u[1] < u[0] ? ' È andata meglio di come pensavi.' : ' Rifallo un altro giorno: di solito la seconda volta è più facile.')),
-    el('ol', { c: 'scala' }, SCALA.map(([t, , s], i) => el('li', {}, bott([el('b', {}, i < su ? '✓' : i + 1), el('span', {}, t), el('span', { c: 'mut' }, i < su ? D.scala[i][0] + ' → ' + D.scala[i][1] : s ? mmss(s) : '')], () => i <= su ? vai('gradino', i) : toast('Prima fai il gradino ' + (su + 1) + '.'), i === su ? 'ora' : i > su ? 'chiusa' : '')))));
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
 }
-function vGradino(metti, i) {
-  const [t, d, s] = SCALA[i]; let prima = 0, dopo = 0; const fine = el('div', { hidden: true }, voto('E adesso, quanta paura hai?', x => dopo = x), bott('Segna il gradino', () => { if (!prima || !dopo) return toast('Scegli i due numeri, prima e dopo.'); D.scala[i] = [prima, dopo]; nelDiario('Gradino ' + (i + 1) + ': ' + t, prima, dopo, i); toast('Gradino fatto.'); vai('scala'); }, 'p'));
-  const palco = el('div', { c: 'palco' }, el('strong', {}, t));
-  metti(el('div', { c: 'stretta' }, bott('← La scala', () => vai('scala'), 'testo'), el('div', { c: 'gradini', 'aria-hidden': 'true' }, SCALA.map((_, k) => el('i', { c: k === i ? 'qui' : k < D.scala.length ? 'su' : '', style: 'height:' + (k + 1) * 10 + '%' }))), el('p', { c: 'quale' }, 'Gradino ' + (i + 1) + ' di 10'), palco, el('p', {}, d), i === 2 ? registratore() : null, voto('Prima di iniziare: quanta paura hai, da 1 a 10?', x => prima = x), el('div', { c: 'fila' }, bott(s ? 'Inizia, ' + mmss(s) : 'L\'ho fatto', () => { if (!prima) return toast('Prima scegli un numero.'); if (!s) { fine.hidden = false; return; } conto(palco, s, () => { fine.hidden = false; palco.replaceChildren(el('strong', {}, 'Fatto. Adesso riprendi fiato.')); }); }, 'p'), bott('L\'ho già fatto da solo', () => { fine.hidden = false; }, 'testo')), fine));
-}
-function conto(palco, sec, fine) { const t = el('div', { c: 'tempo', role: 'timer' }, mmss(sec)), f = Date.now() + sec * 1000; palco.replaceChildren(t); const k = setInterval(() => { const r = (f - Date.now()) / 1000; t.textContent = mmss(r); if (r <= 0) { clearInterval(k); fine(); } }, 200); alCambio(() => clearInterval(k)); return () => { clearInterval(k); return sec - (f - Date.now()) / 1000; }; }
-function vPalestra(metti) {
-  let tema = caso(TEMI), dur = 60, reg = null, flusso = null, stop = null; const palco = el('div', { c: 'palco' }, el('strong', {}, tema)), dopo = el('div'), com = el('div', { c: 'fila' }), micro = el('input', { type: 'checkbox', id: 'mic' });
-  const chiudi = () => { try { if (reg?.state === 'recording') reg.stop(); } catch { } flusso?.getTracks().forEach(t => t.stop()); flusso = null; }; alCambio(chiudi);
-  const pronti = () => com.replaceChildren(bott('Parla', via, 'p'), bott('Un altro tema', () => { tema = caso(TEMI.filter(x => x !== tema)); palco.replaceChildren(el('strong', {}, tema)); dopo.textContent = ''; }));
-  const via = async () => {
-    dopo.textContent = ''; const pezzi = [], qui = vistaOra;
-    if (micro.checked) try { flusso = await navigator.mediaDevices.getUserMedia({ audio: true }); if (qui !== vistaOra) return chiudi(); reg = new MediaRecorder(flusso); reg.ondataavailable = e => pezzi.push(e.data); reg.onstop = () => { const u = URL.createObjectURL(new Blob(pezzi, { type: reg.mimeType })); dopo.prepend(el('h2', {}, 'Riascoltati'), el('audio', { controls: true, src: u }), el('p', { c: 'mut' }, 'La registrazione sparisce quando esci da questa pagina: non viene salvata né inviata.')); alCambio(() => URL.revokeObjectURL(u)); }; } catch { flusso = null; toast('Microfono non disponibile: vai pure senza registrare.'); }
-    com.replaceChildren(bott('Inizio adesso', () => { stop(); parla(); }, 'p')); stop = conto(palco, 15, parla); palco.prepend(el('strong', {}, tema)); palco.append(el('span', { c: 'mut' }, 'Pensa solo alla prima frase e all\'ultima.'));
-  };
-  const parla = () => {
-    if (flusso) { reg.start(); const c = audio(), a = c.createAnalyser(), dati = new Uint8Array(256); c.createMediaStreamSource(flusso).connect(a); const bar = el('i'), liv = el('div', { c: 'livello', 'aria-hidden': 'true' }, bar); setTimeout(() => palco.append(liv)); const k = setInterval(() => { a.getByteTimeDomainData(dati); bar.style.width = Math.min(100, Math.max(...dati.map(x => Math.abs(x - 128))) * 1.6) + '%'; }, 80); alCambio(() => clearInterval(k)); }
-    const finito = s => { chiudi(); D.volte.push([oggi(), Math.round(s)]); D.volte = D.volte.slice(-1000); salva(); palco.replaceChildren(el('strong', {}, s >= dur - 1 ? 'Ce l\'hai fatta.' : 'Hai parlato ' + Math.round(s) + ' secondi.')); dopo.append(el('h2', {}, 'Una sola cosa per la prossima volta'), el('div', { c: 'fila' }, ['Partire più deciso', 'Meno «ehm»: fai silenzio', 'Più lento', 'Chiudere con una frase forte'].map(x => bott(x, () => { D.meta = x; salva(); toast('Te lo ricordo la prossima volta.'); })))); pronti(); };
-    stop = conto(palco, dur, () => finito(dur)); com.replaceChildren(bott('Ho finito', () => finito(stop()), 'p'));
-  };
-  const minuti = D.volte.reduce((s, x) => s + x[1], 0) / 60;
-  metti(el('div', { c: 'stretta' }, el('h1', {}, 'Un tema, un minuto'), D.meta && el('p', { c: 'foglio' }, 'L\'ultima volta hai scelto: ', el('b', {}, D.meta.toLowerCase()), '.'), palco, com, el('div', { c: 'fila' }, el('label', { c: 'riga', style: 'margin:0' }, micro, 'Registrami, così mi riascolto'), el('select', { 'aria-label': 'Quanto dura', style: 'width:auto', onchange: e => dur = +e.target.value }, [[30, '30 secondi'], [60, '1 minuto'], [120, '2 minuti'], [180, '3 minuti']].map(([v, t]) => el('option', { value: v, selected: v === dur }, t)))), dopo, D.volte.length ? el('div', { c: 'numeri' }, el('div', {}, el('b', {}, D.volte.length), D.volte.length === 1 ? 'discorso fatto' : 'discorsi fatti'), el('div', {}, el('b', {}, String(Math.round(minuti * 10) / 10).replace('.', ',')), 'minuti a parlare')) : null, el('h2', {}, 'Giochi contro gli «ehm»'), el('div', { c: 'schede' }, GIOCHI.map(([g, n, come]) => bott([el('b', {}, n), el('span', {}, record(g) || come)], () => vai('gioco', g)))))); pronti();
-}
-function vLibero(metti) {
-  const f = FORME[D.forma], out = el('p', { c: 'mut' }), conta = () => { const n = D.testi.slice(0, 4).join(' ').split(/\s+/).filter(Boolean).length; out.textContent = n ? n + ' parole, circa ' + mmss(n / 130 * 60) + ' parlando con calma.' : 'Scrivi poche parole in ogni riquadro, tanto non devi impararlo a memoria.'; };
-  metti(el('div', { c: 'stretta' }, bott('← I discorsi', () => vai('discorso'), 'testo'), el('h1', {}, 'Schema libero'), el('p', {}, 'Il discorso ha quattro parti. Per ognuna scrivi due appunti, poi raccontala con parole tue.'), el('div', { c: 'fila' }, FORME.map(([n], i) => bott(n, () => { D.forma = i; salva(); disegna(); }, i === D.forma ? 'p' : ''))), f[1].map((t, i) => el('div', { c: 'pezzo' }, el('label', { for: 'p' + i }, i + 1 + '. ' + t), el('textarea', { id: 'p' + i, rows: 2, maxlength: 2000, value: D.testi[i], oninput: e => { D.testi[i] = e.target.value; salva(); conta(); } }))), out, el('div', { c: 'fila' }, bott('Provalo', () => vai('prova'), 'p'), bott('Biglietti', () => vai('biglietti', 'libero')), bott('Gobbo', () => vai('gobbo', 'libero')), bott('Svuota', () => { if (!confirm('Cancello i quattro appunti?')) return; D.testi = ['', '', '', '']; salva(); disegna(); }, 'testo')))); conta();
-}
-function vProva(metti) { let i = 0, t0 = Date.now(); const p = el('div', { c: 'palco' }), v = D.testi.map((t, k) => [FORME[D.forma][1][k], t.trim()]).filter(x => x[1]); if (!v.length) { metti(el('p', {}, 'Prima scrivi almeno un riquadro.'), bott('Torna', () => vai('libero'), 'p')); return; }
-  const m = () => p.replaceChildren(el('div', {}, el('p', { c: 'quale', style: 'margin:0 auto 10px' }, (i + 1) + ' di ' + v.length + ': ' + v[i][0]), el('strong', { style: 'white-space:pre-wrap;display:block;margin:auto' }, v[i][1]))); metti(el('div', { c: 'stretta' }, p, el('div', { c: 'fila' }, bott('Avanti', () => { if (++i < v.length) return m(); p.replaceChildren(el('strong', {}, 'Finito in ' + mmss((Date.now() - t0) / 1000))); }, 'p'), bott('Torna agli appunti', () => vai('libero'), 'testo')))); m(); }
-const riempi = (n, ...x) => n.replaceChildren(...x.flat().filter(Boolean));
-const parole = t => t.split(/\s+/).filter(Boolean).length;
-/* circa 130 parole al minuto, più due secondi di respiro fra una parte e l'altra */
-const stima = testi => { const pieni = testi.filter(t => t.trim()); return pieni.length ? parole(pieni.join(' ')) / 130 * 60 + (pieni.length - 1) * 2 : 0; };
-const dataBreve = g => g.split('-').reverse().slice(0, 2).join('/');
-/* scalette pronte: [titolo della parte, cosa metterci, esempio] */
-const SCHEMI = [
-  { id: 'presentarsi', nome: 'Presentarsi', quando: 'Primo giorno, un corso, una riunione con gente nuova.', parti: [['Chi sei', 'Nome e una cosa per ricordarti.', 'Sono Anna, abito qui da due anni e faccio la fornaia.'], ['Che cosa fai', 'In parole che capirebbe un bambino.', 'La mattina presto preparo il pane per mezzo quartiere.'], ['Perché sei qui', 'Che cosa ti aspetti da questo incontro.', 'Sono venuta perché voglio imparare a fare i conti del negozio.'], ['Come chiudi', 'Un invito a parlarti dopo.', 'Se vi va di fare due chiacchiere, dopo sono al tavolo in fondo.']] },
-  { id: 'brindisi', nome: 'Brindisi', quando: 'Compleanni, matrimoni, pensionamenti.', parti: [['Chi sei per loro', 'Molti non ti conoscono.', 'Per chi non mi conosce, sono il cugino di Luca.'], ['Un ricordo', 'Un fatto solo, con un posto e un momento.', 'Da piccoli ci siamo persi in campeggio e lui ha tirato fuori due panini.'], ['Che cosa dice di lui', 'Collega il ricordo a oggi.', 'È sempre stato così, arriva preparato e pensa anche a te.'], ['Alza il bicchiere', 'Una frase corta, poi tutti bevono.', 'A Luca, e ai panini di scorta. Salute!']] },
-  { id: 'progetto', nome: 'Esporre un progetto', quando: 'Al lavoro, a scuola, a un\'associazione.', parti: [['Il problema', 'Quello che oggi non va.', 'Ogni lunedì perdiamo un\'ora a cercare chi fa cosa.'], ['La tua idea', 'Una frase sola.', 'Propongo una lavagna con i turni vicino all\'ingresso.'], ['Come funziona', 'Due o tre passi.', 'Il venerdì si scrive, il lunedì si guarda, chi cambia cancella.'], ['Quanto costa', 'Soldi, tempo, persone.', 'Trenta euro di lavagna e dieci minuti a settimana.'], ['Che cosa chiedi', 'Una decisione precisa.', 'Vi chiedo di provarla per un mese.']] },
-  { id: 'aumento', nome: 'Chiedere un aumento', quando: 'Un colloquio con chi decide lo stipendio.', parti: [['Apri il discorso', 'Di\' subito di cosa vuoi parlare.', 'Vorrei parlare del mio stipendio.'], ['Che cosa hai fatto', 'Due fatti, con i numeri se li hai.', 'Da un anno seguo anche il magazzino e ho formato due persone nuove.'], ['La cifra', 'Dilla una volta, poi stai zitto.', 'Chiedo centocinquanta euro in più al mese.'], ['Ascolta la risposta', 'Che cosa chiedi se dice «adesso no».', 'Che cosa le serve per dirmi di sì fra tre mesi?']] },
-  { id: 'no', nome: 'Dire di no', quando: 'Un favore, un turno in più, un invito che non vuoi.', parti: [['Ringrazia', 'Breve, senza esagerare.', 'Grazie di aver pensato a me.'], ['Il no', 'Chiaro e subito, senza «forse».', 'Questa volta non posso.'], ['Un motivo, se vuoi', 'Uno solo. Non sei obbligato.', 'Sabato l\'ho promesso ai miei.'], ['Un\'alternativa', 'Solo se la pensi davvero.', 'Se ti va bene, posso darti una mano giovedì sera.']] },
-  { id: 'storia', nome: 'Raccontare una storia', quando: 'A cena, a un corso, per far capire un\'idea.', parti: [['Dove e quando', 'Metti chi ascolta nel posto.', 'Agosto, stazione di Bologna, quaranta gradi.'], ['Che cosa volevi', 'Il tuo obiettivo quel giorno.', 'Dovevo solo prendere il treno delle tre.'], ['Il guaio', 'La parte che tiene svegli.', 'Il treno era già partito, con dentro la mia valigia.'], ['Come è finita', 'Poche parole.', 'Un signore mai visto l\'ha portata giù alla fermata dopo.'], ['Perché lo racconti', 'Una frase e basta.', 'Da allora, se posso dare una mano a uno in stazione, la do.']] }];
-const schema = id => SCHEMI.find(s => s.id === id);
-/* un discorso pronto da leggere: 'libero' sono gli appunti dello schema libero */
-function leggiDiscorso(rif) {
-  if (rif === 'libero') return { titolo: FORME[D.forma][0], parti: FORME[D.forma][1].map((t, k) => [t, D.testi[k].trim()]).filter(x => x[1]) };
-  const d = D.discorsi.find(x => x.id === rif); if (!d) return null; const s = schema(d.tipo);
-  return { titolo: d.titolo || s.nome, parti: s.parti.map((p, k) => [p[0], (d.testi[k] || '').trim()]).filter(x => x[1]) };
-}
-const elencoDiscorsi = () => [D.testi.some(t => t.trim()) ? 'libero' : null, ...D.discorsi.map(d => d.id).reverse()].filter(Boolean);
-const niente = metti => metti(el('div', { c: 'stretta' }, el('p', {}, 'Qui non c\'è ancora niente da leggere. Prima scrivi almeno una parte del discorso.'), bott('Vai ai discorsi', () => vai('discorso'), 'p')));
-function schermoIntero(n) { const via = () => { n.classList.remove('intero'); document.removeEventListener('fullscreenchange', cambio); }, cambio = () => { if (!document.fullscreenElement) via(); }; if (n.classList.contains('intero')) { if (document.fullscreenElement) document.exitFullscreen(); via(); return; } n.classList.add('intero'); document.addEventListener('fullscreenchange', cambio); n.requestFullscreen?.().catch(() => { }); }
-const lasciaSchermo = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); };
-/* registrazione da riascoltare subito: resta in memoria e sparisce quando si cambia schermata */
-function registratore() {
-  const box = el('div', { c: 'foglio registra' }), msg = el('p', { c: 'mut', role: 'status' }), dove = el('div'); let reg = null, flusso = null, url = '', via = false;
-  const b = bott('Registra la voce', async () => {
-    if (reg?.state === 'recording') return reg.stop(); b.disabled = true;
-    try {
-      flusso = await navigator.mediaDevices.getUserMedia({ audio: true }); if (via) return flusso.getTracks().forEach(t => t.stop());
-      const pezzi = []; reg = new MediaRecorder(flusso); reg.ondataavailable = e => pezzi.push(e.data);
-      reg.onstop = () => { flusso.getTracks().forEach(t => t.stop()); if (via) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(pezzi, { type: reg.mimeType })); riempi(dove, el('audio', { controls: true, src: url })); b.textContent = 'Registra di nuovo'; msg.textContent = 'Riascoltati.'; };
-      reg.start(); b.textContent = 'Ferma la registrazione'; msg.textContent = 'Sto registrando…';
-    } catch { flusso?.getTracks().forEach(t => t.stop()); msg.textContent = 'Il microfono non c\'è o non è permesso. Puoi provare lo stesso, senza registrare.'; }
-    b.disabled = false;
-  });
-  alCambio(() => { via = true; try { if (reg?.state === 'recording') reg.stop(); } catch { } flusso?.getTracks().forEach(t => t.stop()); if (url) URL.revokeObjectURL(url); });
-  box.append(el('p', {}, 'La registrazione resta solo nella memoria di questa pagina. Non viene salvata né mandata, e quando esci sparisce.'), el('div', { c: 'fila' }, b), msg, dove);
-  return box;
-}
-function vDiscorso(metti) {
-  const miei = D.discorsi.slice().reverse(), libero = D.testi.some(t => t.trim());
-  metti(el('div', { c: 'stretta' }, el('h1', {}, 'Prepara un discorso'), el('p', {}, 'Scegli una scaletta, scrivi due appunti per parte e poi usali come biglietti, come gobbo o davanti al pubblico.'),
-    el('h2', {}, 'Scalette pronte'), el('div', { c: 'schede' }, SCHEMI.map(s => bott([el('b', {}, s.nome), el('span', {}, s.quando)], () => vai('scrivi', { tipo: s.id }))), bott([el('b', {}, 'Schema libero'), el('span', {}, libero ? 'Hai degli appunti qui.' : 'Racconto, opinione o proposta.')], () => vai('libero'))),
-    el('h2', {}, 'I tuoi discorsi'), miei.length ? miei.map(d => el('div', { c: 'foglio' }, el('b', {}, d.titolo || schema(d.tipo).nome), el('p', { c: 'mut' }, schema(d.tipo).nome + ', circa ' + mmss(stima(d.testi))), el('div', { c: 'fila' }, bott('Apri', () => vai('scrivi', { tipo: d.tipo, id: d.id }), 'p'), bott('Togli', () => { if (!confirm('Cancello questo discorso?')) return; D.discorsi = D.discorsi.filter(x => x !== d); salva(); disegna(); }, 'testo'))))
-      : el('p', { c: 'mut' }, 'Ancora nessuno. Per esempio puoi aprire «Brindisi» e scrivere il ricordo che racconteresti al compleanno di un amico.')));
-}
-function vScrivi(metti, a) {
-  const s = schema(a?.tipo) || SCHEMI[0]; let d = D.discorsi.find(x => x.id === a?.id) || null;
-  const tempo = el('p', { c: 'quale', role: 'status' }), conta = () => { const t = d ? stima(d.testi) : 0; tempo.textContent = t ? 'Tempo stimato: circa ' + mmss(t) : 'Di solito questo discorso dura uno o due minuti.'; };
-  /* il discorso nasce alla prima lettera scritta */
-  const mio = () => { if (d && D.discorsi.includes(d)) return d; if (D.discorsi.length >= 60) { toast('Hai già 60 discorsi: togline qualcuno.'); return null; } d = { id: 'd-' + nuovoId(), tipo: s.id, titolo: titolo.value.slice(0, 80), testi: s.parti.map(() => ''), g: oggi() }; D.discorsi.push(d); a.id = d.id; return d; };
-  const titolo = el('input', { id: 'titolo', maxlength: 80, value: d?.titolo || '', placeholder: s.nome, oninput: () => { const x = mio(); if (x) { x.titolo = titolo.value; salva(); } } });
-  const aree = s.parti.map(([t, aiuto, es], i) => el('textarea', { id: 'q' + i, rows: 3, maxlength: 2000, value: d?.testi[i] || '', placeholder: 'es. ' + es, oninput: e => { const x = mio(); if (!x) return; x.testi[i] = e.target.value; salva(); conta(); } }));
-  const usa = dove => () => { if (!d || !d.testi.some(t => t.trim())) return toast('Prima scrivi almeno una parte.'); dove === 'pubblico' ? vai('pubblico', d.id) : vai(dove, d.id); };
-  metti(el('div', { c: 'stretta' }, bott('← I discorsi', () => vai('discorso'), 'testo'), el('h1', {}, s.nome), el('p', {}, s.quando), el('label', { for: 'titolo' }, 'Un nome per ritrovarlo'), titolo,
-    s.parti.map(([t, aiuto], i) => el('div', { c: 'pezzo' }, el('label', { for: 'q' + i }, i + 1 + '. ' + t), el('p', { c: 'mut' }, aiuto), aree[i])), tempo,
-    el('div', { c: 'fila' }, bott('Biglietti', usa('biglietti'), 'p'), bott('Gobbo', usa('gobbo')), bott('Davanti al pubblico', usa('pubblico'))),
-    bott('Riempi i riquadri vuoti con l\'esempio', () => { const x = mio(); if (!x) return; s.parti.forEach((p, i) => { if (!x.testi[i].trim()) aree[i].value = x.testi[i] = p[2]; }); salva(); conta(); }, 'testo'))); conta();
-}
-function vBiglietti(metti, rif) {
-  const x = leggiDiscorso(rif); if (!x || !x.parti.length) return niente(metti);
-  let i = 0; const n = x.parti.length, carta = el('div', { c: 'biglietto', 'aria-live': 'polite' }), tavolo = el('div', { c: 'tavolo' });
-  const m = () => { riempi(carta, el('p', { c: 'quale' }, (i + 1) + ' di ' + n + ': ' + x.parti[i][0]), el('p', { c: 'detto-b' }, x.parti[i][1])); prima.disabled = !i; dopo.disabled = i === n - 1; };
-  const prima = bott('Indietro', () => { i--; m(); }), dopo = bott('Avanti', () => { i++; m(); }, 'p'), grande = bott('A schermo intero', () => { schermoIntero(tavolo); grande.textContent = tavolo.classList.contains('intero') ? 'Chiudi lo schermo intero' : 'A schermo intero'; });
-  document.addEventListener('fullscreenchange', sync); function sync() { setTimeout(() => grande.textContent = tavolo.classList.contains('intero') ? 'Chiudi lo schermo intero' : 'A schermo intero'); } alCambio(() => { document.removeEventListener('fullscreenchange', sync); lasciaSchermo(); });
-  tavolo.append(carta, el('div', { c: 'fila' }, prima, dopo, grande));
-  metti(el('div', { c: 'stretta' }, bott('← I discorsi', () => vai('discorso'), 'testo'), el('h1', {}, x.titolo), el('p', {}, 'Tienili in mano mentre parli. Circa ' + mmss(stima(x.parti.map(p => p[1]))) + ' in tutto.'), tavolo,
-    el('div', { c: 'fila' }, bott('Stampa i biglietti', () => print()), bott('Gobbo', () => vai('gobbo', rif)), bott('Davanti al pubblico', () => vai('pubblico', rif))), registratore()),
-    el('div', { c: 'stampa' }, x.parti.map(([t, testo], k) => el('div', {}, el('b', {}, (k + 1) + ' di ' + n + ': ' + t), el('p', {}, testo))))); m();
-}
-function vGobbo(metti, rif) {
-  const x = leggiDiscorso(rif); if (!x || !x.parti.length) return niente(metti);
-  let va = 0, pos = 0, ultimo = 0, conta = 0;
-  const testo = el('div', { c: 'rotolo', tabindex: '0', role: 'region', 'aria-label': 'Testo che scorre' }, x.parti.map(p => el('p', {}, p[1]))), schermo = el('div', { c: 'gobbo' }), stato = el('p', { c: 'mut', role: 'status' });
-  const b = bott('Fai partire', () => va || conta ? ferma() : parti(), 'p');
-  const misura = () => testo.style.fontSize = D.gDim + 'px';
-  const ferma = () => { cancelAnimationFrame(va); clearInterval(conta); va = conta = 0; b.textContent = 'Riparti'; stato.textContent = 'In pausa. Puoi anche scorrere col dito.'; };
-  const passo = t => { const dt = Math.min(.1, (t - ultimo) / 1000); ultimo = t; if (Math.abs(testo.scrollTop - pos) > 3) pos = testo.scrollTop; pos += dt * D.gVel * D.gDim * .22; testo.scrollTop = pos; if (testo.scrollTop + testo.clientHeight >= testo.scrollHeight - 2) { ferma(); b.textContent = 'Fai partire'; stato.textContent = 'Fine del testo.'; return; } va = requestAnimationFrame(passo); };
-  const parti = () => { if (testo.scrollTop + testo.clientHeight >= testo.scrollHeight - 2) testo.scrollTop = 0; let s = 3; b.textContent = 'Ferma'; stato.textContent = 'Parte fra 3…'; conta = setInterval(() => { if (--s) return stato.textContent = 'Parte fra ' + s + '…'; clearInterval(conta); conta = 0; stato.textContent = 'Scorre.'; pos = testo.scrollTop; ultimo = performance.now(); va = requestAnimationFrame(passo); }, 700); };
-  const cursore = (id, nome, k, min, max) => el('div', {}, el('label', { for: id }, nome), el('input', { id, type: 'range', min, max, value: D[k], oninput: e => { D[k] = +e.target.value; misura(); salva(); } }));
-  alCambio(() => { cancelAnimationFrame(va); clearInterval(conta); lasciaSchermo(); });
-  schermo.append(testo, el('div', { c: 'fila' }, b, bott('Da capo', () => { ferma(); testo.scrollTop = 0; b.textContent = 'Fai partire'; stato.textContent = ''; }), bott('Schermo intero', () => schermoIntero(schermo))), stato);
-  metti(el('div', { c: 'stretta' }, bott('← I discorsi', () => vai('discorso'), 'testo'), el('h1', {}, 'Gobbo: ' + x.titolo), schermo, el('div', { c: 'due' }, cursore('gvel', 'Velocità', 'gVel', 1, 10), cursore('gdim', 'Grandezza delle lettere', 'gDim', 22, 72)), registratore())); misura();
-}
-/* giochi contro gli «ehm»: il conto lo tieni tu (o un amico) con un tocco */
-const GIOCHI = [['zero', 'Senza «ehm»', 'Parla finché non te ne scappa uno. Conta quanto resisti.', 0], ['conta', 'Conta gli «ehm»', 'Parla un minuto. Tocca il pulsante a ogni «ehm», o fallo toccare a chi ti ascolta.', 60], ['parola', 'La parola vietata', 'Parla un minuto senza dire la parola che esce. Se ti scappa, tocca.', 60]];
-const VIETATE = ['allora', 'tipo', 'cioè', 'praticamente', 'insomma', 'diciamo', 'cosa', 'quindi'];
-function record(g) { const v = D.ehm.filter(x => x.gioco === g); return !v.length ? '' : g === 'zero' ? 'Il tuo record è ' + mmss(Math.max(...v.map(x => x.sec))) + '.' : 'L\'ultima volta ' + v[v.length - 1].n + ', la migliore ' + Math.min(...v.map(x => x.n)) + '.'; }
-function vGioco(metti, id) {
-  const [g, nome, come, dura] = GIOCHI.find(x => x[0] === id) || GIOCHI[0], tema = caso(TEMI), vietata = g === 'parola' ? caso(VIETATE) : '', box = el('div'); let k = 0; alCambio(() => clearInterval(k));
-  const pronto = () => riempi(box, el('div', { c: 'palco' }, el('div', {}, el('strong', {}, tema), vietata ? el('p', { c: 'quale' }, 'Parola vietata: «' + vietata + '»') : null)), el('p', {}, come), el('p', { c: 'mut' }, record(g)), el('div', { c: 'fila' }, bott('Via', via, 'p'), bott('Un altro tema', () => disegna())));
-  const via = () => {
-    let n = 0; const t0 = Date.now(), t = el('div', { c: 'tempo', role: 'timer' }, mmss(dura)), quanti = el('p', { c: 'quale', role: 'status' }, g === 'zero' ? tema : '0 volte');
-    const fine = () => { clearInterval(k); const sec = Math.min(dura || 3600, Math.round((Date.now() - t0) / 1000)); D.ehm.push({ id: 'e-' + nuovoId(), g: oggi(), gioco: g, sec, n }); D.ehm = D.ehm.slice(-300); salva(); riempi(box, el('div', { c: 'palco' }, el('strong', {}, g === 'zero' ? 'Hai resistito ' + mmss(sec) : n ? n + (n === 1 ? ' volta' : ' volte') : 'Neanche una volta')), el('p', { c: 'mut' }, record(g)), el('div', { c: 'fila' }, bott('Ancora', () => disegna(), 'p'), bott('Torna in palestra', () => vai('palestra')))); };
-    const tocco = () => { if (g === 'zero') return fine(); n++; quanti.textContent = n + (n === 1 ? ' volta' : ' volte'); navigator.vibrate?.(40); };
-    riempi(box, el('div', { c: 'palco' }, el('div', {}, t, quanti, vietata ? el('p', {}, 'Non dire «' + vietata + '»') : null)), bott(g === 'zero' ? 'Mi è scappato un «ehm»' : g === 'conta' ? '«Ehm»: tocca qui' : 'L\'ho detta: tocca qui', tocco, 'p tocca'), el('div', { c: 'fila' }, bott(g === 'zero' ? 'Mi fermo qui, senza «ehm»' : 'Ho finito', fine)));
-    k = setInterval(() => { const s = (Date.now() - t0) / 1000; t.textContent = mmss(dura ? dura - s : Math.floor(s)); if (dura && s >= dura) fine(); }, 200);
-  };
-  metti(el('div', { c: 'stretta' }, bott('← La palestra', () => vai('palestra'), 'testo'), el('h1', {}, nome), box)); pronto();
-}
-/* diario: quanta paura prima e dopo, e il suo grafico */
-function vociDiario() { const vecchi = D.scala.map((x, i) => ({ cosa: 'Gradino ' + (i + 1), prima: x[0], dopo: x[1], gr: i, g: '' })).filter(v => !D.diario.some(d => d.gr === v.gr)); return vecchi.concat(D.diario); }
-function grafico(voci) {
-  const v = voci.slice(-12), y = n => 200 - (n - 1) * 20, passo = 540 / Math.max(v.length, 1);
-  let m = [1, 4, 7, 10].map(n => '<path d="M40 ' + y(n) + 'H592" stroke="currentColor" opacity=".2"/><text x="28" y="' + (y(n) + 7) + '" text-anchor="end" font-size="21" fill="currentColor">' + n + '</text>').join('');
-  v.forEach((d, i) => { const x = 46 + passo * i + passo / 2; m += '<path d="M' + x + ' ' + y(d.prima) + 'V' + y(d.dopo) + '" stroke="currentColor" stroke-width="3" opacity=".55"/><circle cx="' + x + '" cy="' + y(d.prima) + '" r="10" fill="none" stroke="#ff9d7a" stroke-width="5"/><rect x="' + (x - 7) + '" y="' + (y(d.dopo) - 7) + '" width="14" height="14" fill="#ffd27a"/><text x="' + x + '" y="232" text-anchor="middle" font-size="22" fill="currentColor">' + (d.g ? dataBreve(d.g) : 'G' + (d.gr + 1)) + '</text>'; });
-  const f = el('figure', { c: 'grafico' }); f.append(disegno(m, '0 0 600 240', 'linee', ''), el('figcaption', {}, el('span', {}, el('i', { c: 'cerchio-g' }), 'prima'), el('span', {}, el('i', { c: 'quadro-g' }), 'dopo')));
-  f.firstChild.setAttribute('role', 'img'); f.firstChild.removeAttribute('aria-hidden'); f.firstChild.setAttribute('aria-label', 'Paura da 1 a 10. ' + v.map(d => d.cosa + ': ' + d.prima + ' prima, ' + d.dopo + ' dopo').join('. ')); return f;
-}
-function vDiario(metti) {
-  let prima = 0, dopo = 0; const voci = vociDiario(), cosa = el('input', { id: 'cosa', maxlength: 80, placeholder: 'es. Ho parlato alla riunione di condominio' });
-  metti(el('div', { c: 'stretta' }, el('h1', {}, 'Diario della paura'), el('p', {}, 'Segni quanta paura hai da 1 a 10, prima e dopo. Qui finiscono i gradini, le prove col pubblico e quello che aggiungi tu.'),
-    voci.length ? grafico(voci) : el('div', { c: 'foglio' }, el('p', { c: 'mut' }, 'Il grafico qui sotto è un esempio con numeri inventati. Il tuo comparirà al primo segno.'), grafico([{ cosa: 'Esempio', prima: 8, dopo: 6, g: '', gr: 0 }, { cosa: 'Esempio', prima: 7, dopo: 4, g: '', gr: 1 }, { cosa: 'Esempio', prima: 6, dopo: 4, g: '', gr: 2 }])),
-    el('details', { c: 'foglio' }, el('summary', {}, 'Aggiungi una volta in cui hai parlato'), el('label', { for: 'cosa' }, 'Che cosa hai fatto'), cosa, voto('Quanta paura avevi prima?', n => prima = n), voto('E dopo?', n => dopo = n), bott('Segna nel diario', () => { if (!cosa.value.trim() || !prima || !dopo) return toast('Scrivi che cosa hai fatto e scegli i due numeri.'); nelDiario(cosa.value.trim(), prima, dopo); toast('Segnato.'); disegna(); }, 'p')),
-    voci.slice().reverse().slice(0, 40).map(d => el('div', { c: 'voce' }, el('div', {}, el('b', {}, d.cosa), el('span', { c: 'mut' }, (d.g ? d.g.split('-').reverse().join('/') + ', ' : '') + 'paura ' + d.prima + ' prima, ' + d.dopo + ' dopo')), d.id && bott('Togli', () => { if (!confirm('Tolgo questa riga dal diario?')) return; D.diario = D.diario.filter(x => x.id !== d.id); salva(); disegna(); }, 'testo', { 'aria-label': 'Togli: ' + d.cosa })))));
-}
-function nelDiario(cosa, prima, dopo, gr) { const v = { id: 'p-' + nuovoId(), g: oggi(), cosa: cosa.slice(0, 80), prima, dopo }; if (gr !== undefined) v.gr = gr; D.diario.push(v); D.diario = D.diario.slice(-500); salva(); }
-/* Il pubblico: persone disegnate che reagiscono al volume della voce. Si ascolta solo quanto è forte: niente viene registrato né mandato. */
-const SALE = [['Fra amici', 'Tre persone sul divano.'], ['Riunione', 'Cinque persone intorno a un tavolo.'], ['Sala piena', 'Tre file di sedie, tutte occupate.']];
-const DOMANDE = [['Ma quando è successo?', 'E tu che cosa hai fatto?', 'Aspetta, chi c\'era con te?'], ['Puoi fare un esempio?', 'Quanto ci costa?', 'Chi se ne occupa?'], ['Può ripetere l\'ultima cosa?', 'Perché dovrebbe interessarci?', 'Che cosa dobbiamo fare, alla fine?']];
-const DISTURBI = ['Squilla un telefono.', 'Qualcuno tossisce forte.', 'Entra una persona in ritardo.', 'Al piano di sopra battono col martello.', 'Cade una penna.', 'Due si dicono qualcosa all\'orecchio.'];
-const UMORI = { ascolta: 'Ti ascoltano.', contento: 'Ti seguono volentieri.', sporge: 'Si sporgono: parla un po\' più forte.', annuisce: 'Bella pausa: annuiscono.', telefono: 'Silenzio lungo: qualcuno guarda il telefono.', sbadiglia: 'Parli da un po\' senza fermarti: qualcuno sbadiglia.' };
-/* il cervello della sala, senza disegni: a ogni istante riceve la durata e il volume (da 0 a 1) e dice che faccia fanno */
-function sala(soglia, piano, forte) {
-  const s = { t: 0, parlato: 0, muto: 0, tratto: 0, lungo: 0, basso: 0, pause: 0, vol: 0, voce: 0 };
-  s.passo = (dt, liv) => {
-    s.t += dt;
-    if (liv > soglia) { if (s.muto >= .8 && s.parlato >= 2) s.pause++; s.muto = 0; s.parlato += dt; s.tratto += dt; s.lungo = Math.max(s.lungo, s.tratto); s.vol += liv * dt; s.voce = liv; s.basso = liv < piano ? s.basso + dt : Math.max(0, s.basso - dt * 3); }
-    else { s.muto += dt; if (s.muto >= .8) { s.tratto = 0; s.basso = 0; } }
-    if (s.muto >= 6) return 'telefono';
-    if (s.muto >= .8 && s.muto < 3.5 && s.parlato >= 3) return 'annuisce';
-    if (s.basso >= 2) return 'sporge';
-    if (s.tratto >= 25) return 'sbadiglia';
-    return s.tratto >= 5 ? 'contento' : 'ascolta';
-  };
-  s.volume = () => { if (!s.parlato) return 0; const m = s.vol / s.parlato; return m < piano ? 1 : m > forte ? 3 : 2; };
-  return s;
-}
-const VOLUMI = ['non misurata', 'bassa', 'giusta', 'forte'];
-function platea(quale) {
-  const PELLE = ['#f2c9a0', '#c98e63', '#8d5a3b', '#f6d7b8'], VESTI = ['#ef6b4a', '#4f9d8f', '#d9a43b', '#7c6fc4', '#4d7fc1', '#b65b86'];
-  const persona = (x, y, s, i) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pers" data-m="ascolta"><g class="su"><path d="M-30 70V34q0-24 30-24t30 24v36z" fill="' + VESTI[i % 6] + '"/><g class="testa"><circle cy="-13" r="23" fill="' + PELLE[i % 4] + '"/><path d="M-23 -16q2-22 23-21t23 21q-12-12-23-10t-23 10z" fill="' + ['#2a140c', '#5a3418', '#d9b36a', '#777'][(i * 3) % 4] + '"/><g class="occhi" fill="#1d0510"><circle cx="-8" cy="-13" r="3"/><circle cx="8" cy="-13" r="3"/></g><path class="chiusi" d="M-12 -13q4 4 8 0M4 -13q4 4 8 0" fill="none" stroke="#1d0510" stroke-width="2.5"/><path class="bocca" d="M-7 -1q7 5 14 0" fill="none" stroke="#1d0510" stroke-width="2.5" stroke-linecap="round"/><ellipse class="sbad" cy="1" rx="6" ry="8" fill="#1d0510"/></g><g class="tel"><rect x="-13" y="20" width="26" height="38" rx="5" fill="#111" stroke="#fff3e2" stroke-width="2"/><rect x="-9" y="25" width="18" height="26" fill="#9fd4ff"/><circle cx="-14" cy="48" r="7" fill="' + PELLE[i % 4] + '"/><circle cx="14" cy="48" r="7" fill="' + PELLE[i % 4] + '"/></g><text class="dubbio" x="22" y="-28" font-size="34" font-weight="700" fill="#ffd27a">?</text></g></g></g>';
-  let m = '';
-  if (quale === 0) m = '<rect x="40" y="150" width="520" height="130" rx="36" fill="#7d2943"/>' + [150, 300, 450].map((x, i) => persona(x, 170, 1.55, i + 1)).join('') + '<rect x="24" y="255" width="552" height="62" rx="24" fill="#9a3a57"/>';
-  else if (quale === 1) m = [[80, 215, 1.35], [180, 150, 1.1], [300, 135, 1.05], [420, 150, 1.1], [520, 215, 1.35]].map(([x, y, s], i) => persona(x, y, s, i)).join('') + '<ellipse cx="300" cy="300" rx="235" ry="70" fill="#7a4a2c"/><path d="M230 270h60l8 26h-76zM350 280h44l6 22h-56z" fill="#fff3e2"/>';
-  else m = [[9, 95, .62], [8, 165, .78], [7, 250, .98]].map(([n, y, s], r) => Array.from({ length: n }, (_, i) => persona(Math.round(600 / n * (i + .5)), y, s, i + r * 2)).join('')).join('');
-  const box = el('div', { c: 'platea' }); box.append(disegno(m, '0 0 600 340')); return box;
-}
-/* a chi tocca la faccia nuova: uno che guarda il telefono basta, gli altri sbadigli o sporgenze sono di più */
-function facce(box, umore) {
-  const p = [...box.querySelectorAll('.pers')], quanti = { telefono: Math.ceil(p.length / 6), sbadiglia: Math.ceil(p.length / 5), annuisce: Math.ceil(p.length * .7), sporge: Math.ceil(p.length * .75) }[umore] ?? p.length, scelti = new Set(mescola(p).slice(0, quanti));
-  p.forEach(x => x.dataset.m = scelti.has(x) ? umore : 'ascolta'); box.dataset.umore = umore;
-}
-function vPubblico(metti, rif) {
-  let quale = 1, prima = 0, di_che = typeof rif === 'string' ? rif : '', flusso = null, ctx = null, timer = 0, via = false; const tema = caso(TEMI), box = el('div', { c: 'stretta' });
-  const chiudi = () => { clearInterval(timer); flusso?.getTracks().forEach(t => t.stop()); flusso = null; ctx?.close?.().catch(() => { }); ctx = null; };
-  alCambio(() => { via = true; chiudi(); }); metti(box);
-  const scegli = avviso => {
-    const lista = elencoDiscorsi().filter(r => leggiDiscorso(r)?.parti.length);
-    riempi(box, el('h1', {}, 'Il pubblico'), el('p', {}, 'Parli ad alta voce e loro reagiscono. Se parli piano si sporgono, se fai una pausa annuiscono, se ti blocchi a lungo qualcuno prende il telefono.'), platea(quale),
-      el('div', { c: 'fila', role: 'group', 'aria-label': 'Quale sala' }, SALE.map(([n], i) => bott(n, () => { quale = i; scegli(); }, i === quale ? 'p' : '', { 'aria-pressed': i === quale }))), el('p', { c: 'mut' }, SALE[quale][1]),
-      el('label', { for: 'diche' }, 'Di che cosa parli'), el('select', { id: 'diche', onchange: e => di_che = e.target.value }, el('option', { value: '' }, 'A sorpresa: ' + tema), lista.map(r => el('option', { value: r, selected: r === di_che }, leggiDiscorso(r).titolo))),
-      voto('Quanta paura hai adesso, da 1 a 10? (se vuoi segnarlo nel diario)', n => prima = n),
-      avviso ? el('p', { c: 'no', role: 'alert' }, avviso) : null,
-      el('div', { c: 'fila' }, bott('Comincia col microfono', conMicrofono, 'p'), bott('Senza microfono', () => scena(null))),
-      el('p', { c: 'mut' }, 'Del microfono uso solo il volume, per muovere il pubblico. Non registro e non mando niente.'));
-    const attivo = [...box.querySelectorAll('.voto button')]; if (prima) attivo[prima - 1].classList.add('on');
-  };
-  const conMicrofono = async () => {
-    try {
-      /* il contesto audio va aperto subito, finché vale il tocco sul pulsante */
-      ctx?.close?.().catch(() => { }); ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.();
-      flusso = await navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: false, noiseSuppression: false, echoCancellation: false } }); if (via) return chiudi();
-      const a = ctx.createAnalyser(); a.fftSize = 1024; const dati = new Uint8Array(a.fftSize); ctx.createMediaStreamSource(flusso).connect(a);
-      const leggi = () => { a.getByteTimeDomainData(dati); let q = 0; for (const v of dati) q += ((v - 128) / 128) ** 2; return Math.sqrt(q / dati.length); };
-      riempi(box, el('h1', {}, 'Un momento di silenzio'), el('p', { role: 'status' }, 'Ascolto il rumore della stanza per due secondi.'), platea(quale));
-      const rumori = []; timer = setInterval(() => { rumori.push(leggi()); if (rumori.length < 20) return; clearInterval(timer); rumori.sort((x, y) => x - y); scena(leggi, Math.min(.08, Math.max(.015, rumori[10] * 2.5))); }, 100);
-    } catch { chiudi(); if (!via) scegli('Il microfono non c\'è o non è permesso. Puoi usare «Senza microfono».'); }
-  };
-  function scena(leggi, soglia = .03) {
-    const mente = sala(soglia, Math.max(soglia * 2, .04), .22), p = platea(quale), tempo = el('b', { role: 'timer' }, '0:00'), stato = el('p', { c: 'stato', role: 'status' }, leggi ? 'Comincia quando vuoi.' : 'Tieni premuto il pulsante mentre parli.'), avviso = el('div', { c: 'avviso', role: 'alert', hidden: true }), bar = el('i'), conta = { disturbi: 0, domande: 0 };
-    let premuto = false, prec = performance.now(), umore = 'ascolta', prossimo = 15 + Math.random() * 10, scade = 0, turno = Math.floor(Math.random() * 2);
-    const tieni = bott('Tieni premuto mentre parli', null, 'p tocca');
-    const giu = e => { e.preventDefault(); premuto = true; tieni.classList.add('giu'); }, su = () => { premuto = false; tieni.classList.remove('giu'); };
-    tieni.onpointerdown = giu; tieni.onpointerup = tieni.onpointercancel = tieni.onpointerleave = tieni.onblur = su; tieni.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') giu(e); }; tieni.onkeyup = su; tieni.oncontextmenu = e => e.preventDefault();
-    const note = di_che && leggiDiscorso(di_che);
-    riempi(box, el('p', { c: 'chi' }, el('span', {}, SALE[quale][0]), tempo), el('p', { c: 'quale' }, note ? note.titolo : tema), avviso, p, stato, leggi ? el('div', { c: 'livello', 'aria-hidden': 'true' }, bar) : tieni, note ? el('details', { c: 'foglio' }, el('summary', {}, 'I tuoi appunti'), note.parti.map(([t, x]) => el('p', {}, el('b', {}, t + ': '), x))) : null, el('div', { c: 'fila' }, bott('Ho finito', () => fine(mente, leggi, conta), 'p'), bott('Lascia perdere', () => { chiudi(); scegli(); }, 'testo')));
-    const chiudiAvviso = () => { avviso.hidden = true; scade = 0; };
-    const disturbo = () => {
-      const domanda = turno++ % 2 === 1; avviso.hidden = false;
-      if (domanda) { conta.domande++; riempi(avviso, el('p', {}, 'Una domanda: «' + caso(DOMANDE[quale]) + '»'), bott('Ho risposto', chiudiAvviso)); scade = mente.t + 25; }
-      else { conta.disturbi++; riempi(avviso, el('p', {}, caso(DISTURBI) + ' Tu vai avanti.')); scade = mente.t + 5; }
-    };
-    clearInterval(timer); timer = setInterval(() => {
-      const ora = performance.now(), dt = Math.min(.3, (ora - prec) / 1000); prec = ora;
-      const liv = leggi ? leggi() : premuto ? .1 : 0, u = mente.passo(dt, liv);
-      if (leggi) bar.style.width = Math.min(100, liv * 450) + '%';
-      tempo.textContent = mmss(Math.floor(mente.t));
-      if (u !== umore && mente.parlato > .5) { umore = u; facce(p, u); stato.textContent = UMORI[u]; }
-      if (scade && mente.t >= scade) chiudiAvviso();
-      if (!scade && mente.t >= prossimo && mente.parlato > 5) { disturbo(); prossimo = mente.t + 25 + Math.random() * 15; }
-    }, 100);
-    scrollTo(0, 0);
-  }
-  function fine(mente, leggi, conta) {
-    chiudi(); if (mente.parlato < 2) { scegli('Hai parlato meno di due secondi, quindi non segno niente. Riprova quando vuoi.'); return; }
-    const vol = leggi ? mente.volume() : 0; D.pub.push({ id: 'u-' + nuovoId(), g: oggi(), sala: quale, sec: Math.round(mente.t), pause: mente.pause, vol }); D.pub = D.pub.slice(-300); salva();
-    let dopo = 0; const applauso = platea(quale); facce(applauso, 'contento');
-    const frasi = [vol === 1 ? 'La voce è stata bassa. La prossima volta parla alla persona in fondo.' : vol === 2 ? 'La voce si sentiva bene.' : vol === 3 ? 'Voce forte. In una stanza piccola puoi anche abbassarla un po\'.' : 'Senza microfono il volume non lo so misurare.', mente.pause ? 'Ti sei fermato ' + (mente.pause === 1 ? 'una volta' : mente.pause + ' volte') + ' per respirare.' : 'Non hai fatto pause. Prova a fermarti un secondo alla fine di un pensiero.', 'Il tratto più lungo senza fermarti è durato ' + mmss(mente.lungo) + '.', conta.domande || conta.disturbi ? 'Domande: ' + conta.domande + '. Interruzioni: ' + conta.disturbi + '.' : null];
-    const simili = D.pub.slice(0, -1).filter(x => x.sala === quale);
-    riempi(box, el('h1', {}, 'Hai finito'), applauso, el('div', { c: 'numeri' }, el('div', {}, el('b', {}, mmss(mente.t)), 'di intervento'), el('div', {}, el('b', {}, mente.pause), mente.pause === 1 ? 'pausa' : 'pause'), el('div', {}, el('b', {}, VOLUMI[vol]), 'voce media')), frasi.filter(Boolean).map(t => el('p', {}, t)), simili.length ? el('p', { c: 'mut' }, 'L\'ultima volta in questa sala sei durato ' + mmss(simili[simili.length - 1].sec) + '.') : null,
-      prima ? [voto('E adesso, quanta paura hai?', n => dopo = n), bott('Segna nel diario', e => { if (!dopo) return toast('Scegli un numero.'); nelDiario('Il pubblico: ' + SALE[quale][0].toLowerCase(), prima, dopo); e.target.disabled = true; toast('Segnato nel diario.'); }, 'p')] : null,
-      el('div', { c: 'fila' }, bott('Un altro giro', () => { prima = 0; scegli(); }, prima ? '' : 'p'), bott('Apri il diario', () => vai('diario'))));
-    scrollTo(0, 0);
-  }
-  scegli();
-}
-/* elenchi salvati: oggetti con un codice di testo diverso per ognuno */
-const righe = (l, max, fn) => { const visti = new Set(), out = []; for (const x of Array.isArray(l) ? l : []) { if (!x || !/^[a-z]-[a-z0-9]{3,30}$/.test(x.id) || visti.has(x.id)) continue; const v = fn(x); if (v) { visti.add(x.id); out.push(v); } } return out.slice(-max); };
-lab({ nome: 'ParlaLab', chiave: 'parlalab.v1', pulisci: d => { const s = []; for (const x of Array.isArray(d.scala) ? d.scala.slice(0, 10) : []) { if (!Array.isArray(x) || !intero(x[0], 1, 10, 0) || !intero(x[1], 1, 10, 0)) break; s.push([x[0], x[1]]); } return { scala: s, volte: (Array.isArray(d.volte) ? d.volte : []).filter(x => Array.isArray(x) && giornoOk(x[0]) && intero(x[1], 0, 3600, -1) >= 0).slice(-1000).map(x => [x[0], x[1]]), meta: testo(d.meta, 80), forma: intero(d.forma, 0, 2, 0), testi: [0, 1, 2, 3].map(i => testo(d.testi?.[i], 2000)), discorsi: righe(d.discorsi, 60, x => { const s = schema(x.tipo); return s && { id: x.id, tipo: s.id, titolo: testo(x.titolo, 80), testi: s.parti.map((_, i) => testo(x.testi?.[i], 2000)), g: giornoOk(x.g) }; }), diario: righe(d.diario, 500, x => { if (!intero(x.prima, 1, 10, 0) || !intero(x.dopo, 1, 10, 0)) return null; const v = { id: x.id, g: giornoOk(x.g), cosa: testo(x.cosa, 80), prima: x.prima, dopo: x.dopo }; if (intero(x.gr, 0, 9, -1) >= 0) v.gr = x.gr; return v; }), pub: righe(d.pub, 300, x => ({ id: x.id, g: giornoOk(x.g), sala: intero(x.sala, 0, 2, 0), sec: intero(x.sec, 0, 36000, 0), pause: intero(x.pause, 0, 10000, 0), vol: intero(x.vol, 0, 3, 0) })), ehm: righe(d.ehm, 300, x => ['zero', 'conta', 'parola'].includes(x.gioco) && { id: x.id, g: giornoOk(x.g), gioco: x.gioco, sec: intero(x.sec, 0, 3600, 0), n: intero(x.n, 0, 10000, 0) }), gVel: intero(d.gVel, 1, 10, 4), gDim: intero(d.gDim, 22, 72, 36) }; }, viste: [['scala', 'Scala', vScala], ['pubblico', 'Pubblico', vPubblico], ['palestra', 'Palestra', vPalestra], ['discorso', 'Discorso', vDiscorso], ['diario', 'Diario', vDiario], ['gradino', '', vGradino], ['prova', '', vProva], ['libero', '', vLibero], ['scrivi', '', vScrivi], ['biglietti', '', vBiglietti], ['gobbo', '', vGobbo], ['gioco', '', vGioco]] });
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
 </script></body></html>

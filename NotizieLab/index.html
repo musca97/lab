@@ -1,350 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>NotizieLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="NotizieLab"><meta property="og:description" content="Le notizie che ti interessano, in un giornale che finisce."><meta property="og:url" content="https://musca97.github.io/lab/NotizieLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/NotizieLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../comune/notizie-192.png">
-<meta name="description" content="Le notizie che ti interessano, in un giornale che finisce."><meta name="theme-color" content="#bf310f"><link rel="icon" href="../comune/notizie.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
 <style>
-:root{--fondo:#f2eddf;--foglio:#faf6ea;--ink:#191510;--mut:#5d564a;--riga:#c9c0aa;--forte:#bf310f;--sulforte:#fff;--accento:#bf310f;--testa:#f2eddf;--sutesta:#191510;--tit:Georgia,"Times New Roman",serif;--r:0px;--largo:1040px}
-@media(prefers-color-scheme:dark){:root{--fondo:#171512;--foglio:#201d18;--ink:#efe8d8;--mut:#b3ab99;--riga:#453f33;--forte:#ff7a52;--sulforte:#1a0c06;--accento:#ff7a52;--testa:#171512;--sutesta:#efe8d8}}
-html.grandi{font-size:19px}html.grandi body{font-size:1.15rem}
-body{font-family:Georgia,"Times New Roman",serif}
-#testa{border-bottom:3px double var(--ink)}#marchio{font:italic 700 1.55rem var(--tit)}
-button,.b,input,select,textarea{font-family:system-ui,"Segoe UI",sans-serif}
-.eroe{--ef:#bf310f;--ei:#fff6e6}.eroe h1{font-style:italic;letter-spacing:-.02em}@media(max-width:400px){.eroe h1{font-size:2.5rem}}
-.data{font:700 .8rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-block:1px solid currentColor;padding:5px 0;margin:0 0 14px}
-.stato{font:.9rem system-ui,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 14px}.stato button{min-height:44px}
-.avviso{border-block:3px solid var(--forte);padding:10px 0;margin:0 0 18px}.avviso p{margin:0 0 6px}
-.testata-g{text-align:center;border-bottom:3px double var(--ink);margin:0 0 4px;padding-bottom:8px}.testata-g h1{font-style:italic;font-size:clamp(2.1rem,10vw,4.4rem);margin:0}
-.sotto{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font:.82rem system-ui,sans-serif;border-bottom:1px solid var(--ink);padding:4px 0;margin:0 0 16px}
-.giornale{column-count:1;column-gap:30px;column-rule:1px solid var(--riga)}@media(min-width:700px){.giornale{column-count:2}}@media(min-width:1000px){.giornale{column-count:3}}
-.pezzo{break-inside:avoid;border-bottom:1px solid var(--riga);padding:0 0 12px;margin:0 0 16px;overflow-wrap:anywhere}
-.pezzo h2,.pezzo h3{font:700 1.3rem/1.2 var(--tit);margin:2px 0 6px}.pezzo a{text-decoration:none}.pezzo a:hover{text-decoration:underline}
-.pezzo p{margin:0 0 6px}.fonte{font:700 .76rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--forte)}.fonte span{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0}
-.pezzo.letta h2,.pezzo.letta h3,.pezzo.letta p:not(.fonte){color:var(--mut)}
-.pezzo .azioni{display:flex;flex-wrap:wrap;gap:0 16px}.azioni button{border:0;background:none;padding:0;min-height:44px;font-size:.88rem;text-decoration:underline;font-weight:600}
-.prima{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:20px}.prima h2{font-size:clamp(1.8rem,7vw,3.2rem);line-height:1.08;text-wrap:balance}.prima p:not(.fonte){font-size:1.15rem}
-.elenco-g{column-count:1;max-width:720px;margin:auto}.elenco-g .pezzo p:not(.fonte){display:none}
-.titoli{border-block:3px solid var(--ink);padding:12px 0;margin:6px 0 22px}.titoli h2{margin:0 0 10px;font-size:1.45rem;font-style:italic}
-.tre-t{display:grid;gap:12px}@media(min-width:700px){.tre-t{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.tre-t>div+div{border-left:1px solid var(--riga);padding-left:22px}}
-.tre-t a{display:block;font-size:1.15rem;line-height:1.3;font-weight:700;text-decoration:none;overflow-wrap:anywhere;padding:4px 0 8px}
-.fuori{border:2px dashed var(--forte);padding:14px 14px 0;margin:6px 0 22px}.fuori>h2{margin:0 0 8px;font-style:italic;font-size:1.3rem}.fuori .pezzo{border:0;margin:0}
-.fine{text-align:center;border-top:3px double var(--ink);padding:22px 0 0;margin-top:14px}.fine h2{font:italic 700 clamp(2rem,9vw,3rem)/1.1 var(--tit);margin:0 0 8px}.fine p{margin:0 auto 8px}.fine .fila{justify-content:center}
-.temi{display:flex;flex-wrap:wrap;gap:0;margin:0 0 14px;border-block:1px solid var(--ink)}.temi button{border:0;background:none;min-height:46px;padding:6px 11px}.temi button[aria-pressed=true]{background:var(--ink);color:var(--fondo)}
-.voce{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--riga);padding:4px 0}.voce label{display:flex;gap:10px;align-items:center;flex:1;margin:0;min-height:48px;min-width:0;overflow-wrap:anywhere}.voce button{min-width:48px;padding:6px}
-.parole{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.parole button{font-weight:600;overflow-wrap:anywhere;max-width:100%}
-.aggiungi{display:flex;gap:8px}.aggiungi input{flex:1}
-details{border-bottom:1px solid var(--riga)}summary{cursor:pointer;font-weight:700;min-height:48px;padding-block:12px}
-.blocco{border-top:3px solid var(--ink);padding-top:2px;margin:0 0 26px}
-.si-no{display:flex;gap:12px;align-items:center;min-height:48px;margin:4px 0;font-weight:400}
-@media(max-width:380px){#nav button{font-size:.84rem!important;padding:0 2px!important}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
 'use strict';
-/* Le notizie vengono da altri: non ci si fida. Tutto passa da pulisciNotizia, va in pagina come testo
-   e i collegamenti sono solo http o https. */
-const TEMI = [['italia', 'Italia'], ['mondo', 'Mondo'], ['economia', 'Economia'], ['tecnologia', 'Tecnologia'], ['scienza', 'Scienza'], ['sport', 'Sport'], ['cultura', 'Cultura'], ['salute', 'Salute'], ['ambiente', 'Ambiente'], ['giochi', 'Giochi'], ['regioni', 'Regioni']];
-const NOME_TEMA = Object.fromEntries(TEMI), ACCESI = ['italia', 'mondo', 'economia', 'tecnologia', 'scienza', 'sport', 'cultura'];
-const BASE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'dati/' : 'https://raw.githubusercontent.com/musca97/lab/notizie/';
-const KC = 'notizielab.notizie', MAX_FILE = 2000000, ORA = 3600;
-const lista = x => Array.isArray(x) ? x : [], ogg = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
-function indirizzo(x) { if (typeof x !== 'string' || x.length > 600) return ''; try { const u = new URL(x); return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : ''; } catch { return ''; } }
-const senzaDoppi = (l, k = 'id') => { const visti = new Set(); return l.filter(x => x && !visti.has(x[k]) && visti.add(x[k])); };
-
-function pulisciNotizia(x) {
-  x = ogg(x); const n = { id: testo(x.id, 60), t: testo(x.t, 200), r: testo(x.r, 200), l: indirizzo(x.l), f: testo(x.f, 60), n: testo(x.n, 60), tm: NOME_TEMA[x.tm] ? x.tm : 'italia', lg: x.lg === 'en' ? 'en' : 'it', q: Number.isFinite(x.q) && x.q > 0 ? Math.floor(x.q) : 0 };
-  return n.id && n.t && n.l ? n : null;
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
 }
-function pulisciPezzo(x) {
-  const n = pulisciNotizia(x); if (!n) return null;
-  n.altre = lista(x.altre).slice(0, 6).map(a => ({ n: testo(a?.n, 60), t: testo(a?.t, 200), l: indirizzo(a?.l) })).filter(a => a.n && a.t && a.l); n.perche = testo(x.perche, 40); return n;
-}
-const parole = x => senzaDoppi(lista(x).map(p => ({ id: testo(p?.id, 40), p: testo(p?.p, 30).trim() })).filter(p => p.id && p.p)).slice(0, 40);
-function pulisci(d) {
-  d = ogg(d); const ed = ogg(d.edizione);
-  const temi = senzaDoppi(lista(d.temi).filter(t => NOME_TEMA[t?.id]).map(t => ({ id: t.id, on: !!t.on })));
-  for (const [id] of TEMI) if (!temi.some(t => t.id === id)) temi.push({ id, on: ACCESI.includes(id) });
-  const voci = senzaDoppi(lista(ed.voci).slice(0, 30).map(pulisciPezzo));
-  return {
-    temi, spente: [...new Set(lista(d.spente).filter(s => typeof s === 'string' && /^[\w-]{1,40}$/.test(s)))].slice(0, 200),
-    segui: parole(d.segui), nascondi: parole(d.nascondi), citta: testo(d.citta, 30), squadra: testo(d.squadra, 30),
-    quante: intero(d.quante, 5, 30, 10), grandi: d.grandi === true, forma: d.forma === 'elenco' ? 'elenco' : 'giornale', calma: d.calma === true, inglese: d.inglese === true,
-    miei: senzaDoppi(lista(d.miei).map(m => ({ id: testo(m?.id, 30), nome: testo(m?.nome, 40).trim(), url: indirizzo(m?.url), tema: NOME_TEMA[m?.tema] ? m.tema : 'italia' })).filter(m => m.id && m.nome && m.url.startsWith('https:'))).slice(0, 5),
-    salvate: senzaDoppi(lista(d.salvate).slice(0, 200).map(x => { const n = pulisciNotizia(x); return n && { ...n, quando: Number.isFinite(x.quando) ? x.quando : 0 }; })),
-    lette: senzaDoppi(lista(d.lette).map(x => ({ id: testo(x?.id, 60), g: giornoOk(x?.g) })).filter(x => x.id)).slice(-800),
-    edizione: giornoOk(ed.g) && voci.length ? { g: ed.g, firma: testo(ed.firma, 2000), voci, fuori: pulisciPezzo(ed.fuori) } : null
-  };
-}
-
-/* ---------- prendere le notizie ---------- */
-const N = { voci: [], mie: [], fonti: [], aggiornato: 0, stato: 'carico', guasti: [], quando: 0 };
-async function prendi(url, max = MAX_FILE) {
-  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
-  try {
-    const r = await fetch(url, { signal: stop.signal, cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error('risposta ' + r.status);
-    if (!r.body) { const b = await r.arrayBuffer(); if (b.byteLength > max) throw new Error('troppo grande'); return new Uint8Array(b); }
-    const lettore = r.body.getReader(), pezzi = []; let n = 0;
-    for (;;) { const { done, value } = await lettore.read(); if (done) break; n += value.length; if (n > max) { stop.abort(); throw new Error('troppo grande'); } pezzi.push(value); }
-    const tutto = new Uint8Array(n); let i = 0; for (const p of pezzi) { tutto.set(p, i); i += p.length; } return tutto;
-  } finally { clearTimeout(t); }
-}
-const leggiJson = async url => JSON.parse(new TextDecoder().decode(await prendi(url)));
-/* il feed aggiunto da chi usa l'app: si legge qui, con le stesse cautele */
-function soloTesto(s, limite) {
-  s = String(s || '').slice(0, 20000);
-  for (let giro = 0; giro < 2 && /[<&]/.test(s); giro++) { const d = new DOMParser().parseFromString(s, 'text/html'); d.querySelectorAll('script,style').forEach(x => x.remove()); s = d.body.textContent; }
-  s = s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
-  return s.length > limite ? s.slice(0, limite - 1).replace(/\s+\S*$/, '') + '…' : s;
-}
-const codice = s => { let a = 2166136261; for (let i = 0; i < s.length; i++) a = Math.imul(a ^ s.charCodeAt(i), 16777619); return (a >>> 0).toString(36); };
-async function leggiFeed(m) {
-  const b = await prendi(m.url, 1500000), testa = new TextDecoder().decode(b.slice(0, 200)), cod = /encoding=["']([\w-]+)["']/i.exec(testa);
-  let x; try { x = new TextDecoder(cod ? cod[1] : 'utf-8').decode(b); } catch { x = new TextDecoder().decode(b); }
-  if (/<!DOCTYPE|<!ENTITY/i.test(x.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, ''))) throw new Error('non è un feed');
-  const doc = new DOMParser().parseFromString(x.trim(), 'application/xml'); if (doc.getElementsByTagName('parsererror').length) throw new Error('non è un feed');
-  const fuori = [], ora = Date.now() / 1000;
-  for (const v of [...doc.getElementsByTagName('*')].filter(e => e.localName === 'item' || e.localName === 'entry')) {
-    const c = {}; let link = '';
-    for (const f of v.children) { const k = f.localName.toLowerCase(); if (k === 'link') { const h = f.getAttribute('href'); if (h) { if ((f.getAttribute('rel') || 'alternate') === 'alternate') link = link || h; } else link = link || f.textContent; } else if (!c[k]) c[k] = f.textContent; }
-    let l = ''; try { l = indirizzo(new URL((link || c.guid || '').trim(), m.url).href); } catch { }
-    const q = Date.parse(c.pubdate || c.published || c.date || c.updated || '') / 1000;
-    const n = l && q > 0 && pulisciNotizia({ id: codice(l), t: soloTesto(c.title, 200), r: soloTesto(c.description || c.summary || c.encoded || c.content, 200), l, f: m.id, n: m.nome, tm: m.tema, q: Math.min(q, ora) });
-    if (n) fuori.push(n);
-  }
-  if (!fuori.length) throw new Error('vuoto');
-  return fuori.sort((a, b) => b.q - a.q).slice(0, 20);
-}
-function daMemoria() {
-  try {
-    const c = JSON.parse(localStorage.getItem(KC)); if (!c) return;
-    N.voci = lista(c.voci).slice(0, 2000).map(pulisciNotizia).filter(Boolean); N.mie = lista(c.mie).slice(0, 100).map(pulisciNotizia).filter(Boolean);
-    N.fonti = lista(c.fonti).slice(0, 200).map(pulisciFonte).filter(Boolean); N.aggiornato = Number(c.aggiornato) || 0;
-  } catch { }
-}
-const inMemoria = () => { try { localStorage.setItem(KC, JSON.stringify({ aggiornato: N.aggiornato, fonti: N.fonti, voci: N.voci, mie: N.mie })); } catch { } };
-const pulisciFonte = f => /^[\w-]{1,40}$/.test(f?.id || '') && NOME_TEMA[f.tema] ? { id: f.id, nome: testo(f.nome, 60), tema: f.tema, lingua: f.lingua === 'en' ? 'en' : 'it' } : null;
-let inCorso = null;
-function carica() {
-  return inCorso = inCorso || (async () => {
-    N.stato = 'carico'; let ok = false;
-    try {
-      const ind = await leggiJson(BASE + 'indice.json'), fonti = lista(ind.fonti).slice(0, 200).map(pulisciFonte).filter(Boolean), diFonte = Object.fromEntries(fonti.map(f => [f.id, f]));
-      const parti = await Promise.all(TEMI.map(async ([id]) => {
-        try { return lista((await leggiJson(BASE + id + '.json')).notizie).slice(0, 600).map(x => { const f = diFonte[x?.f]; return f && pulisciNotizia({ ...x, n: f.nome, tm: id, lg: f.lingua }); }).filter(Boolean); }
-        catch { return N.voci.filter(v => v.tm === id); }
-      }));
-      N.voci = senzaDoppi(parti.flat()); N.fonti = fonti; N.aggiornato = Number(ind.aggiornato) || 0; ok = true;
-    } catch { }
-    const mie = await Promise.all(D.miei.map(async m => { try { return await leggiFeed(m); } catch { return N.mie.filter(v => v.f === m.id); } }));
-    N.mie = mie.flat(); N.stato = ok ? 'ok' : N.voci.length ? 'vecchie' : 'niente'; N.quando = Date.now(); if (ok) inMemoria(); inCorso = null; ridisegna();
-  })();
-}
-function ridisegna() { if (!['edizione', 'pagina', 'tutte', 'titoli'].includes(vistaOra[0]) || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return; const y = scrollY; disegna(); scrollTo(0, y); }
-
-/* ---------- scegliere ---------- */
-const piano = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-/* le parole corte valgono solo intere: «Inter» non deve prendere «internazionale» */
-const contiene = (campo, p) => { const w = piano(p).trim(); return !!w && campo.includes(w.length <= 5 ? ' ' + w + ' ' : ' ' + w); };
-const PESANTI = /\b(mort[oaie]\b|muore|muoiono|ucci[sd]|omicid|femminicid|strag[ei]|guerr[ae]|bombard|bombe?\b|missil|attentat|massacr|stupr|violenz|suicid|vittim[ae]|cadaver|accoltell|sparator|spari\b|aggredi|aggression|terremot|naufrag|annega|abus[oi] su|killed|dead\b|deaths?\b|dies\b|wars?\b|attack|murder|shooting|bomb|strike kills)/;
-const campo = n => piano(n.t + ' ' + n.r);
-const pesante = n => PESANTI.test(campo(n));
-const acceso = id => D.temi.find(t => t.id === id)?.on;
-const nascosta = c => D.nascondi.some(p => contiene(c, p.p));
-const mia = c => (D.citta && contiene(c, D.citta) ? D.citta : D.squadra && contiene(c, D.squadra) ? D.squadra : D.segui.find(p => contiene(c, p.p))?.p) || '';
-let tenuteFuori = 0;
-const tutte = () => senzaDoppi(N.voci.concat(N.mie.filter(v => D.miei.some(m => m.id === v.f))));
-function ammessa(n) { if (D.spente.includes(n.f) || (n.lg === 'en' && !D.inglese)) return false; const c = campo(n); if (nascosta(c)) return false; if (D.calma && PESANTI.test(c)) { tenuteFuori++; return false; } return true; }
-function scelte() {
-  tenuteFuori = 0;
-  return tutte().filter(n => (acceso(n.tm) || (n.tm === 'regioni' && D.citta && contiene(campo(n), D.citta))) && ammessa(n)).sort((a, b) => b.q - a.q);
-}
-const VUOTE = new Set('alla alle allo agli dalla dalle degli della delle dello nella nelle negli sulla sulle come dopo prima anche ancora contro senza sono essere stato stata hanno questo questa quello quella quando dove cosa solo tutto tutti tutte fino oggi ieri domani anni anno nuovo nuova nuovi nuove video foto diretta live ecco perche ultime notizie after with from over says that this will have than into more what about their your'.split(' '));
-const chiavi = t => new Set(piano(t).trim().split(' ').filter(w => (w.length >= 4 || /^\d{2,}$/.test(w)) && !VUOTE.has(w)).map(w => w.slice(0, 6)));
-const giornale = n => n.n.startsWith('ANSA') ? 'ANSA' : n.n;
-/* stessa notizia su più giornali: almeno tre parole del titolo in comune, a meno di due giorni di distanza */
-function raggruppa(l) {
-  const gruppi = [], indice = new Map();
-  for (const n of l) {
-    const k = chiavi(n.t), comuni = new Map(); for (const w of k) for (const g of indice.get(w) || []) comuni.set(g, (comuni.get(g) || 0) + 1);
-    let scelto = null, meglio = 0;
-    for (const [g, c] of comuni) { const q = c / Math.min(k.size, g.k.size); if (c >= 3 && q >= .5 && q > meglio && g.voci[0].lg === n.lg && Math.abs(g.voci[0].q - n.q) < 48 * ORA) { scelto = g; meglio = q; } }
-    if (scelto) { scelto.voci.push(n); scelto.giornali.add(giornale(n)); continue; }
-    const g = { k, voci: [n], giornali: new Set([giornale(n)]) }; gruppi.push(g); for (const w of k) { if (!indice.has(w)) indice.set(w, []); indice.get(w).push(g); }
-  }
-  return gruppi;
-}
-function pezzoDa(g) {
-  const visti = new Set(), altre = g.voci.filter(v => !visti.has(giornale(v)) && visti.add(giornale(v))), n = g.voci[0];
-  return { ...n, altre: altre.length > 1 ? altre.slice(0, 6).map(v => ({ n: v.n, t: v.t, l: v.l })) : [], perche: mia(campo(n)) };
-}
-const firma = () => JSON.stringify([D.temi.filter(t => t.on).map(t => t.id), D.spente, D.segui.map(p => p.p), D.nascondi.map(p => p.p), D.citta, D.squadra, D.quante, D.calma, D.inglese, D.miei.map(m => m.id)]).slice(0, 2000);
-/* nel giornale lo stesso fatto entra una volta sola, anche quando i titoli sono molto diversi: guardo pure i riassunti */
-const nomiDi = t => t.match(/\p{Lu}\p{Ll}{3,}/gu) || [];
-let quanti = new Map();                                        // in quanti titoli compare ogni nome
-const stesso = (a, b) => { if (nomiDi(b.voci[0].t).some(w => quanti.get(w) <= 25 && nomiDi(a.voci[0].t).includes(w))) return true; a.tutto = a.tutto || chiavi(a.voci[0].t + ' ' + a.voci[0].r); b.tutto = b.tutto || chiavi(b.voci[0].t + ' ' + b.voci[0].r); const c = [...a.tutto].filter(w => b.tutto.has(w)).length; return c >= 4 && c / Math.min(a.tutto.size, b.tutto.size) >= .25; };
-function componi() {
-  const ora = Date.now() / 1000, lette = new Set(D.lette.map(x => x.id)), accesi = D.temi.filter(t => t.on).map(t => t.id);
-  const gruppi = raggruppa(scelte().filter(n => !lette.has(n.id)));
-  for (const g of gruppi) {
-    const n = g.voci[0], i = accesi.indexOf(n.tm), c = campo(n);
-    g.punti = (i < 0 ? 0 : (accesi.length - i) * 1.5) + (mia(c) ? 30 : 0) + Math.min(g.giornali.size - 1, 4) * 6 - Math.max(0, ora - n.q) / ORA / 3 - (n.lg === 'en' ? 8 : 0) - (n.r ? 0 : 1);
-  }
-  gruppi.sort((a, b) => b.punti - a.punti);
-  quanti = new Map(); for (const g of gruppi) for (const w of new Set(nomiDi(g.voci[0].t))) quanti.set(w, (quanti.get(w) || 0) + 1);
-  const presi = [], perTema = {}, perGiornale = {}, tetto = Math.ceil(D.quante / Math.max(1, accesi.length)) + 1;
-  for (const [mt, mg] of [[tetto, 2], [tetto * 2, 3], [99, 99]]) for (const g of gruppi) {
-    if (presi.length >= D.quante) break; const n = g.voci[0], tm = n.tm, gg = giornale(n);
-    if (presi.includes(g) || (perTema[tm] || 0) >= mt || (perGiornale[gg] || 0) >= mg || presi.some(p => stesso(p, g))) continue;
-    presi.push(g); perTema[tm] = (perTema[tm] || 0) + 1; perGiornale[gg] = (perGiornale[gg] || 0) + 1;
-  }
-  if (!presi.length) return null;
-  presi.sort((a, b) => b.punti - a.punti);
-  /* fuori dal solito: da un tema spento; se li segui tutti, dall'ultimo della tua lista */
-  let altrove = D.temi.filter(t => !t.on && t.id !== 'regioni').map(t => t.id); if (!altrove.length) altrove = accesi.slice(-1);
-  const giorno = Math.floor(ora / 86400), usate = new Set(presi.map(g => g.voci[0].id)); let fuori = null;
-  for (let i = 0; !fuori && i < altrove.length; i++) { const tm = altrove[(giorno + i) % altrove.length]; fuori = tutte().filter(n => n.tm === tm && n.r && !usate.has(n.id) && !lette.has(n.id) && ammessa(n)).sort((a, b) => (a.lg === 'en') - (b.lg === 'en') || b.q - a.q)[0] || null; }
-  return pulisci({ edizione: { g: oggi(), firma: firma(), voci: presi.map(pezzoDa), fuori: fuori && { ...fuori, altre: [], perche: '' } } }).edizione;
-}
-
-/* ---------- pezzi di pagina ---------- */
-const applica = () => document.documentElement.classList.toggle('grandi', D.grandi);
-const fa = q => { const s = Date.now() / 1000 - q; return s < 90 ? 'adesso' : s < ORA ? Math.round(s / 60) + ' minuti fa' : s < 2 * ORA ? 'un\'ora fa' : s < 24 * ORA ? Math.floor(s / ORA) + ' ore fa' : new Date(q * 1000).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }); };
-const quandoEsatto = q => { const d = new Date(q * 1000), o = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); return oggi(d) === oggi() ? 'alle ' + o : 'del ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ' alle ' + o; };
-const letta = id => D.lette.some(x => x.id === id);
-function segnaLetta(id, nodo) { if (!letta(id)) { D.lette.push({ id, g: oggi() }); D.lette = D.lette.slice(-800); salva(); } nodo?.classList.add('letta'); }
-const link = (l, figli, leggi) => { const u = indirizzo(l); return u ? el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', referrerpolicy: 'no-referrer', onclick: leggi, onauxclick: leggi }, figli) : el('span', {}, figli); };
-function tastoSalva(n) {
-  const c = () => D.salvate.some(x => x.id === n.id), b = bott(c() ? 'Salvata, togli' : 'Salva per dopo', () => {
-    if (c()) D.salvate = D.salvate.filter(x => x.id !== n.id);
-    else { if (D.salvate.length >= 200) return toast('Ne hai già 200 da parte. Togline qualcuna.'); D.salvate.unshift({ ...pulisciNotizia(n), quando: Date.now() }); }
-    salva(); if (vistaOra[0] === 'salvate') disegna(); else b.textContent = c() ? 'Salvata, togli' : 'Salva per dopo';
-  }); return b;
-}
-function pezzo(n, o = {}) {
-  const art = el('article', { c: 'pezzo' + (letta(n.id) ? ' letta' : '') + (o.c ? ' ' + o.c : '') });
-  art.append(el('p', { c: 'fonte' }, n.n + ' ', el('span', {}, '· ' + NOME_TEMA[n.tm] + ' · ' + fa(n.q) + (n.lg === 'en' ? ' · in inglese' : '') + (n.perche ? ' · segui «' + n.perche + '»' : '') + (letta(n.id) ? ' · letta' : ''))),
-    el(o.h || 'h3', {}, link(n.l, n.t, () => segnaLetta(n.id, art))));
-  if (n.r) art.append(el('p', {}, n.r));
-  art.append(el('div', { c: 'azioni' }, tastoSalva(n), n.altre?.length > 1 ? bott('Come la titolano in ' + n.altre.length, () => vai('titoli', n.id)) : null));
-  return art;
-}
-const treTitoli = (voci, id) => el('div', { c: 'tre-t' }, voci.map(v => el('div', {}, el('p', { c: 'fonte' }, v.n), link(v.l, v.t, () => id && segnaLetta(id)), v.r ? el('p', { c: 'mut' }, v.r) : null)));
-const confronto = n => el('section', { c: 'titoli' }, el('h2', {}, 'Stessa notizia, titoli diversi'), treTitoli(n.altre.slice(0, 3), n.id), n.altre.length > 3 ? el('div', { c: 'fila' }, bott('Guarda tutti e ' + n.altre.length, () => vai('titoli', n.id), 'testo')) : null);
-function statoNotizie() {
-  const giornali = new Set(tutte().map(giornale)).size;
-  const t = N.stato === 'carico' ? 'Sto raccogliendo le notizie…' : N.stato === 'niente' ? (location.protocol === 'file:' ? 'Aperta come file non riesco a leggere le notizie. Aprila dal sito.' : 'Non riesco a prendere le notizie. Controlla internet e riprova.')
-    : N.stato === 'vecchie' ? 'Non riesco a collegarmi. Queste sono le ultime salvate, ' + quandoEsatto(N.aggiornato) + '.' : 'Notizie raccolte ' + quandoEsatto(N.aggiornato) + ' da ' + giornali + ' giornali.';
-  return el('div', { c: 'stato' }, el('span', { role: 'status' }, t), N.stato === 'carico' ? null : bott(N.stato === 'ok' ? 'Aggiorna' : 'Riprova', () => { carica(); ridisegna(); }, 'testo'));
-}
-const ARTE = '<g transform="rotate(-5 200 150)"><rect x="62" y="34" width="262" height="236" fill="#e7ddc6"/></g><g transform="rotate(3 200 150)"><rect x="70" y="26" width="270" height="250" fill="#f7f1e0"/><path d="M84 40h242M84 76h242M84 81h242" stroke="#191510" stroke-width="3"/><text x="205" y="68" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="27" fill="#191510">La tua edizione</text><path d="M84 98h160M84 114h120" stroke="#191510" stroke-width="10"/><path d="M84 134h150M84 144h156M84 154h138M84 164h150" stroke="#8d8370" stroke-width="3.5"/><path d="M252 90v180" stroke="#c9c0aa" stroke-width="2"/><circle cx="292" cy="128" r="30" fill="#bf310f"/><text x="292" y="139" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="32" fill="#fff6e6">10</text><path d="M264 174h62M264 184h54M264 194h62M264 204h40M264 222h62M264 232h58M264 242h62M264 252h36" stroke="#8d8370" stroke-width="3.5"/><path d="M84 184h156" stroke="#191510" stroke-width="2"/><path d="M84 202h66M84 214h58M84 226h66M84 238h50M84 250h66M164 202h66M164 214h70M164 226h56M164 238h70M164 250h44" stroke="#8d8370" stroke-width="3.5"/></g><path d="M318 250l16 16 36-40" fill="none" stroke="#191510" stroke-width="11"/>';
-
-/* ---------- schermate ---------- */
-function vCopertina(metti) {
-  applica(); const e = D.edizione, fatta = e && e.g === oggi();
-  metti(eroe([el('h1', {}, 'NotizieLab'), el('p', {}, 'Un giornale con ' + D.quante + ' notizie sulle cose che interessano a te. Quando arrivi in fondo è finito.'), el('div', { c: 'fila' }, bott(fatta ? 'Riapri l\'edizione di oggi' : 'Leggi l\'edizione di oggi', () => vai('pagina'), 'p'))], disegno(ARTE, '30 0 370 290')));
-  metti(statoNotizie());
-  const g = N.voci.length && raggruppa(scelte()).filter(g => g.giornali.size >= 3).sort((a, b) => b.giornali.size - a.giornali.size || b.voci[0].q - a.voci[0].q)[0];
-  if (g) metti(confronto(pezzoDa(g)));
-}
-function vPagina(metti) {
-  applica(); const testata = () => [el('div', { c: 'testata-g' }, el('h1', {}, 'La tua edizione'))];
-  if (D.edizione?.g !== oggi()) {
-    if (N.stato === 'carico') return metti(testata(), statoNotizie());
-    const e = componi(); if (!e) return metti(testata(), statoNotizie(), N.voci.length ? [el('p', {}, 'Con le scelte di adesso non resta niente da mettere in pagina. Prova ad accendere un tema in più.'), el('div', { c: 'fila' }, bott('Vai alle scelte', () => vai('scelte'), 'p'))] : null);
-    D.edizione = e; salva();
-  }
-  const e = D.edizione, scala = n => !D.calma || !pesante(n), voci = e.voci.filter(n => scala(n) && !nascosta(campo(n))), tolte = e.voci.length - voci.length;
-  const data = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  metti(testata(), el('div', { c: 'sotto' }, el('span', {}, data), el('span', {}, voci.length + (voci.length === 1 ? ' notizia' : ' notizie') + (N.stato === 'vecchie' ? ' · senza rete' : ''))));
-  const nPesanti = e.voci.filter(pesante).length;
-  if (D.calma) metti(el('div', { c: 'avviso' }, el('p', {}, el('b', {}, 'Oggi basta così. '), 'Le notizie pesanti non te le faccio vedere' + (tolte ? ', qui ne ho tolte ' + tolte : '') + '. Le riconosco dalle parole, quindi qualcuna può scappare.'), bott('Rimettile', () => { D.calma = false; salva(); disegna(); }, 'testo')));
-  else if (nPesanti >= 3) metti(el('div', { c: 'avviso' }, el('p', {}, 'In questa edizione ci sono ' + nPesanti + ' notizie pesanti.'), bott('Oggi basta così, nascondile', () => { D.calma = true; D.edizione = null; salva(); disegna(); }, 'testo')));
-  if (e.firma !== firma()) metti(el('div', { c: 'avviso' }, el('p', {}, 'Hai cambiato le scelte dopo aver composto il giornale.'), bott('Rifallo con quelle nuove', () => { D.edizione = null; salva(); disegna(); }, 'testo')));
-  const prima = voci[0], altre = voci.slice(1), gr = voci.filter(v => v.altre.length >= 3).sort((a, b) => (a === prima) - (b === prima) || b.altre.length - a.altre.length)[0];
-  if (prima) metti(pezzo(prima, { h: 'h2', c: 'prima' }));
-  const taglio = D.forma === 'elenco' ? altre.length : Math.min(altre.length, 6), colonne = l => el('div', { c: D.forma === 'elenco' ? 'elenco-g' : 'giornale' }, l.map(n => pezzo(n)));
-  metti(colonne(altre.slice(0, taglio)), gr ? confronto(gr) : null, taglio < altre.length ? colonne(altre.slice(taglio)) : null);
-  const f = e.fuori; if (f && scala(f) && !nascosta(campo(f))) metti(el('section', { c: 'fuori' }, el('h2', {}, 'Fuori dal solito'), el('p', { c: 'mut' }, acceso(f.tm) ? 'Segui già tutto, quindi ne prendo una dal fondo della tua lista.' : NOME_TEMA[f.tm] + ' non è tra i tuoi temi. Una al giorno, per vedere cosa succede lì.'), pezzo(f)));
-  metti(el('section', { c: 'fine' }, el('h2', {}, 'Hai finito.'), el('p', {}, 'Il giornale di oggi era tutto qui. Domani ne trovi un altro.'), el('div', { c: 'fila' }, bott('Guarda il resto delle notizie', () => vai('tutte'), 'testo'), bott('Componi un altro giornale', () => { if (N.stato === 'carico') return toast('Aspetta un momento, sto raccogliendo.'); for (const n of e.voci) if (!letta(n.id)) D.lette.push({ id: n.id, g: oggi() }); D.lette = D.lette.slice(-800); D.edizione = null; salva(); disegna(); scrollTo(0, 0); }, 'testo'))));
-}
-let filtro = '', cerca = '', mostra = 30, senzaLette = false;
-function vTutte(metti) {
-  applica(); const l = scelte(), temi = D.temi.filter(t => t.on || l.some(n => n.tm === t.id));
-  if (filtro && !temi.some(t => t.id === filtro)) filtro = '';
-  const zona = el('div', {});
-  const rifai = () => {
-    const q = piano(cerca).trim(), base = l.filter(n => (!filtro || n.tm === filtro) && (!q || campo(n).includes(q)) && (!senzaLette || !letta(n.id))), g = raggruppa(base);
-    zona.replaceChildren(el('p', { c: 'mut', role: 'status' }, g.length ? g.length + (g.length === 1 ? ' notizia' : ' notizie') + (tenuteFuori ? '. Quelle pesanti lasciate fuori: ' + tenuteFuori : '') : q ? 'Nessuna notizia con «' + cerca.trim() + '». Prova con una parola sola.' : N.stato === 'carico' ? '' : 'Qui non c\'è niente. Accendi un tema o una fonte in «Scelte».'),
-      el('div', { c: D.forma === 'elenco' ? 'elenco-g' : 'giornale' }, g.slice(0, mostra).map(x => pezzo(pezzoDa(x), { h: 'h2' }))),
-      g.length > mostra ? el('div', { c: 'fila' }, bott('Altre notizie', () => { mostra += 30; rifai(); })) : '');
-  };
-  const tasti = el('div', { c: 'temi', role: 'group', 'aria-label': 'Temi' }, [['', 'Tutto']].concat(temi.map(t => [t.id, NOME_TEMA[t.id]])).map(([k, t]) => bott(t, e => { filtro = k; mostra = 30; for (const b of tasti.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); rifai(); }, '', { 'aria-pressed': String(filtro === k) })));
-  metti(el('h1', {}, 'Tutte le notizie'), statoNotizie(), tasti,
-    el('label', { for: 'ce' }, 'Cerca'), el('input', { id: 'ce', type: 'search', value: cerca, maxlength: 60, placeholder: 'per esempio scuola', oninput: e => { cerca = e.target.value; mostra = 30; rifai(); } }),
-    el('label', { c: 'si-no' }, el('input', { type: 'checkbox', checked: senzaLette, onchange: e => { senzaLette = e.target.checked; rifai(); } }), 'Nascondi quelle già lette'), zona);
-  rifai();
-}
-function vTitoli(metti, id) {
-  applica(); const e = D.edizione, dentro = e?.voci.find(v => v.id === id);
-  let n = dentro; if (!n) { const g = raggruppa(scelte()).find(g => g.voci.some(v => v.id === id)); if (g) n = pezzoDa(g); }
-  metti(el('h1', {}, 'Stessa notizia, titoli diversi'));
-  if (!n || n.altre.length < 2) return metti(el('p', {}, 'Questa notizia non è più tra quelle raccolte.'), el('div', { c: 'fila' }, bott('Torna alle notizie', () => vai('tutte'), 'p')));
-  metti(el('p', {}, 'Guarda quali parole sceglie ogni giornale e cosa mette per primo. Toccando un titolo apri il suo articolo.'), el('section', { c: 'titoli' }, treTitoli(n.altre, n.id)), el('p', { c: 'mut' }, 'Le metto insieme confrontando le parole dei titoli, quindi ogni tanto posso sbagliare.'));
-}
-function vSalvate(metti) {
-  applica(); metti(el('h1', {}, 'Salvate per dopo'));
-  if (!D.salvate.length) return metti(el('p', {}, 'Qui non hai ancora messo niente. Sotto ogni notizia c\'è «Salva per dopo»: per esempio puoi tenere un articolo lungo da leggere stasera.'), el('div', { c: 'fila' }, bott('Vai alle notizie', () => vai('tutte'), 'p')));
-  metti(el('p', { c: 'mut' }, 'Restano qui titolo e link. L\'articolo si apre sul sito del giornale, quindi per leggerlo serve internet.'), el('div', { c: D.forma === 'elenco' ? 'elenco-g' : 'giornale' }, D.salvate.map(n => pezzo(n, { h: 'h2' }))));
-}
-function vScelte(metti) {
-  applica(); const fatto = () => { salva(); disegna(); }, qui = () => { const y = scrollY, f = document.activeElement?.id; fatto(); scrollTo(0, y); if (f) $(f)?.focus({ preventScroll: true }); };
-  const spunta = (id, t, v, fn) => el('label', { c: 'si-no' }, el('input', { id, type: 'checkbox', checked: v, onchange: e => { fn(e.target.checked); qui(); } }), t);
-  const sposta = (i, d) => { const t = D.temi; [t[i], t[i + d]] = [t[i + d], t[i]]; qui(); };
-  const elencoParole = (chiave, titolo, spiega, es) => {
-    const campoP = el('input', { id: 'in-' + chiave, maxlength: 30, placeholder: es, 'aria-label': titolo });
-    return el('section', { c: 'blocco' }, el('h2', {}, titolo), el('p', { c: 'mut' }, spiega),
-      el('form', { c: 'aggiungi', onsubmit: e => { e.preventDefault(); const p = campoP.value.trim(); if (piano(p).trim().length < 2) return toast('Scrivi una parola di almeno due lettere.'); if (D[chiave].length >= 40) return toast('Sono già 40. Togline una prima.'); if (!D[chiave].some(x => piano(x.p) === piano(p))) D[chiave].push({ id: nuovoId(), p }); campoP.blur(); qui(); $('in-' + chiave).focus({ preventScroll: true }); } }, campoP, el('button', { type: 'submit' }, 'Aggiungi')),
-      el('div', { c: 'parole' }, D[chiave].map(x => bott(x.p + ' ×', () => { D[chiave] = D[chiave].filter(y => y !== x); qui(); }, '', { 'aria-label': 'Togli ' + x.p }))));
-  };
-  const luogo = (k, t, es) => [el('label', { for: k }, t), el('input', { id: k, maxlength: 30, value: D[k], placeholder: es, oninput: e => { D[k] = e.target.value; salva(); } })];
-  const fonti = D.temi.map(t => [t, N.fonti.filter(f => f.tema === t.id)]).filter(x => x[1].length);
-  const nome = el('input', { id: 'fn', maxlength: 40, placeholder: 'es. Il blog del mio paese' }), url = el('input', { id: 'fu', type: 'url', maxlength: 500, placeholder: 'https://…/feed' }), tema = el('select', { id: 'ft' }, TEMI.map(([k, t]) => el('option', { value: k }, t))), esito = el('p', { role: 'status' });
-  const aggiungiFeed = async e => {
-    e.preventDefault(); const u = indirizzo(url.value.trim()), nm = nome.value.trim();
-    if (!nm) { esito.textContent = 'Dagli un nome, così lo riconosci.'; return nome.focus(); }
-    if (!u.startsWith('https:')) { esito.textContent = 'L\'indirizzo deve cominciare con https://'; return url.focus(); }
-    if (D.miei.length >= 5) return void (esito.textContent = 'Puoi averne cinque. Togline uno prima.');
-    const m = { id: 'mio-' + nuovoId(), nome: nm, url: u, tema: tema.value }; esito.textContent = 'Provo a leggerlo…';
-    try {
-      const v = await leggiFeed(m); if (!esito.isConnected) return; D.miei.push(m); N.mie = N.mie.concat(v); inMemoria(); D.temi.find(t => t.id === m.tema).on = true; salva(); toast('Aggiunto: ' + v.length + ' notizie.'); qui();
-    } catch (err) {
-      esito.textContent = err instanceof TypeError || err?.name === 'AbortError' ? 'Questo sito non lascia leggere il suo feed direttamente dal telefono o dal computer. Succede con molti giornali e da qui non si può aggirare. Controlla anche che l\'indirizzo sia giusto.' : 'A questo indirizzo non trovo un feed con notizie. Cerca sul sito la voce «RSS» o «Feed».';
-    }
-  };
-  metti(el('h1', {}, 'Le tue scelte'), el('p', {}, 'Cambia quello che vuoi. Si salva da solo.'),
-    el('section', { c: 'blocco' }, el('h2', {}, 'Temi'), el('p', { c: 'mut' }, 'Quelli in alto contano di più quando compongo il giornale.'), D.temi.map((t, i) => el('div', { c: 'voce' }, el('label', {}, el('input', { id: 't-' + t.id, type: 'checkbox', checked: t.on, onchange: e => { t.on = e.target.checked; qui(); } }), NOME_TEMA[t.id]),
-      bott('↑', () => sposta(i, -1), '', { id: 'su-' + t.id, 'aria-label': 'Sposta su ' + NOME_TEMA[t.id], disabled: i === 0 }), bott('↓', () => sposta(i, 1), '', { id: 'giu-' + t.id, 'aria-label': 'Sposta giù ' + NOME_TEMA[t.id], disabled: i === D.temi.length - 1 })))),
-    elencoParole('segui', 'Parole da seguire', 'Le notizie con queste parole salgono in cima.', 'es. pensioni'),
-    elencoParole('nascondi', 'Parole da nascondere', 'Le notizie con queste parole spariscono.', 'es. gossip'),
-    el('section', { c: 'blocco' }, el('h2', {}, 'Dove stai e per chi tifi'), luogo('citta', 'La tua città o regione', 'es. Palermo'), luogo('squadra', 'La tua squadra', 'es. Juventus'), el('p', { c: 'mut' }, 'Le notizie che le nominano salgono in cima, anche quelle regionali.')),
-    el('section', { c: 'blocco' }, el('h2', {}, 'Come lo leggi'),
-      el('label', { for: 'qu' }, 'Notizie nell\'edizione del giorno'), el('select', { id: 'qu', onchange: e => { D.quante = +e.target.value; qui(); } }, [...new Set([5, 10, 15, 20, 30, D.quante])].sort((a, b) => a - b).map(x => el('option', { value: x, selected: x === D.quante }, x))),
-      el('label', { for: 'fo' }, 'Impaginazione'), el('select', { id: 'fo', onchange: e => { D.forma = e.target.value; qui(); } }, [['giornale', 'A colonne, come un giornale'], ['elenco', 'A elenco, solo i titoli']].map(([v, t]) => el('option', { value: v, selected: v === D.forma }, t))),
-      spunta('gr', 'Scritte più grandi', D.grandi, v => D.grandi = v),
-      spunta('ca', 'Nascondi le notizie pesanti (guerre, morti, violenze)', D.calma, v => { D.calma = v; D.edizione = null; }),
-      spunta('en', 'Anche notizie in inglese', D.inglese, v => D.inglese = v)),
-    el('section', { c: 'blocco' }, el('h2', {}, 'Giornali'), fonti.length ? el('p', { c: 'mut' }, 'Togli la spunta a quelli che non vuoi.') : el('p', { c: 'mut' }, 'L\'elenco compare quando le notizie sono arrivate.'),
-      fonti.map(([t, f]) => el('details', { 'data-tema': t.id, open: aperti.has(t.id), ontoggle: e => e.target.open ? aperti.add(t.id) : aperti.delete(t.id) }, el('summary', {}, NOME_TEMA[t.id] + ' (' + f.filter(x => !D.spente.includes(x.id)).length + ' su ' + f.length + ')'), f.map(x => spunta('f-' + x.id, x.nome + (x.lingua === 'en' ? ' (in inglese)' : ''), !D.spente.includes(x.id), v => D.spente = v ? D.spente.filter(s => s !== x.id) : D.spente.concat(x.id)))))),
-    el('section', { c: 'blocco' }, el('h2', {}, 'Aggiungi un feed'), el('p', { c: 'mut' }, 'Se un sito ha un feed RSS puoi provare a metterlo qui. Lo legge il tuo dispositivo, quindi quel sito vede che lo stai aprendo.'),
-      D.miei.map(m => el('div', { c: 'voce' }, el('label', {}, m.nome + ' · ' + NOME_TEMA[m.tema]), bott('Togli', () => { D.miei = D.miei.filter(x => x !== m); N.mie = N.mie.filter(v => v.f !== m.id); inMemoria(); qui(); }))),
-      el('form', { onsubmit: aggiungiFeed, novalidate: true }, el('label', { for: 'fn' }, 'Nome'), nome, el('label', { for: 'fu' }, 'Indirizzo del feed'), url, el('label', { for: 'ft' }, 'Tema'), tema, el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p' }, 'Prova e aggiungi')), esito)));
-}
-const aperti = new Set();
-function altroApp(metti) {
-  metti(el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Da dove vengono le notizie'), el('p', {}, 'Dai feed pubblici dei giornali. Vedi titolo, nome del giornale, ora e poche righe di riassunto. L\'articolo intero lo leggi sul loro sito, e i diritti restano loro.'),
-    el('p', {}, 'Le tue scelte restano sul dispositivo. L\'app scarica le notizie di tutti i temi, così da quella richiesta non si capisce cosa ti interessa. I feed che aggiungi tu li legge il tuo dispositivo dal loro sito.')));
-}
-lab({ nome: 'NotizieLab', chiave: 'notizielab.v1', pulisci, altro: altroApp, viste: [['edizione', 'Edizione', vCopertina], ['tutte', 'Notizie', vTutte], ['salvate', 'Salvate', vSalvate], ['scelte', 'Scelte', vScelte], ['pagina', '', vPagina], ['titoli', '', vTitoli]] });
-daMemoria(); carica(); ridisegna();
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - N.quando > 600000) carica(); });
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
 </script></body></html>
