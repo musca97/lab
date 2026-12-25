@@ -1,6 +1,7 @@
 /* PreventivoLab - le schermate. */
 'use strict';
-const VENDITA = false;           // vendite spente: tutto aperto, nessun pulsante "compra"
+if (!window.structuredClone) window.structuredClone = x => JSON.parse(JSON.stringify(x)); // iPhone con iOS 14 o 15
+const VENDITA = false;           // lasciare false: gratis o a pagamento si decide in «Cassa Lab (solo PC)»
 const LIMITE_GRATIS = 5;         // vale solo quando VENDITA diventa true
 function pro() { return !VENDITA; } // quando si vende, qui si controllerà il codice di licenza
 
@@ -101,24 +102,27 @@ function vistaHome() {
   const incassato = veri.flatMap(q => q.pagamenti).filter(p => p.data.startsWith(mese)).reduce((s, p) => s + p.cents, 0);
   const conEsito = veri.filter(q => ['accettato', 'rifiutato', 'scaduto'].includes(C.statoVisto(q, g)));
   const si = conEsito.filter(q => q.stato === 'accettato').length;
+  const daVeri = incassi.filter(([q]) => veri.includes(q)), attesa = daVeri.reduce((s, [, i]) => s + i.residuo, 0), inRitardo = daVeri.filter(([, i]) => i.inRitardo).length;
   const blocco = (t, l, ...f) => l.length ? [el('h2', {}, t), el('ul', { class: 'lista' }, l), f] : null;
   const numerone = (t, v, s) => el('div', { class: 'numerone' }, el('span', {}, t), el('strong', {}, v), s ? el('small', {}, s) : null);
 
   return [
-    titolo('Oggi', new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())),
-    el('div', { class: 'azioni' }, collegamento('+ Nuovo preventivo', 'nuovo', 'principale grande'), collegamento('Calcola il prezzo giusto', 'prezzo')),
-    !P.length ? vuoto('Qui vedrai cosa fare oggi: preventivi da mandare, in scadenza e soldi da incassare. Comincia mettendo il nome della tua attività, poi crea il primo preventivo.',
-      collegamento('1. I miei dati', 'dati'), bottone('Prova con un esempio', caricaEsempio)) : null,
+    el('section', { class: 'eroe' + (P.length ? ' con-dati' : '') }, el('div', { class: 'detto' },
+      el('p', { class: 'giorno' }, new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())),
+      P.length ? [el('h1', { tabindex: '-1' }, attesa ? [el('span', {}, 'Da incassare '), C.euro(attesa)] : 'Nessuno ti deve soldi'), el('p', {}, attesa ? (inRitardo ? (inRitardo === 1 ? 'Un cliente è in ritardo.' : inRitardo + ' clienti sono in ritardo.') : 'Nessuno è in ritardo.') : 'Quando un cliente accetta, qui vedi quanto manca.')]
+        : [el('h1', { tabindex: '-1' }, 'Fai il primo preventivo'), el('p', {}, 'Scrivi il lavoro e i prezzi, poi lo mandi. Ci vogliono due minuti. Qui poi vedi chi deve ancora pagarti.')],
+      el('div', { class: 'azioni' }, collegamento('+ Nuovo preventivo', 'nuovo', 'principale grande'), P.length ? collegamento('Calcola il prezzo giusto', 'prezzo') : bottone('Prova con un esempio', caricaEsempio)),
+      P.length ? null : el('p', {}, el('a', { href: '#dati' }, 'Prima metti il nome della tua attività'))), el('img', { src: 'manifesto.svg', alt: '', width: 600, height: 400 })),
     blocco('Da incassare', incassi.slice(0, 4).map(([q, i]) => rigaLista(q, C.euro(i.residuo), i.inRitardo ? 'IN RITARDO dal ' + C.dataIt(q.pagareEntro) : i.accontoMancante ? 'Acconto da ricevere: ' + C.euro(i.accontoMancante) : '')),
       el('p', {}, el('a', { href: '#incassi' }, 'Vedi tutti gli incassi'))),
     blocco('Bozze da mandare', bozze.slice(0, 5).map(q => rigaLista(q))),
     blocco('In scadenza entro 7 giorni', inScadenza.map(q => rigaLista(q, null, 'Vale fino al ' + C.dataIt(q.validoFino)))),
-    P.length && !incassi.length && !bozze.length && !inScadenza.length ? scheda(el('p', {}, 'Niente di urgente: nessuna bozza da mandare, nessuna scadenza vicina, niente da incassare.')) : null,
+    P.length && !incassi.length && !bozze.length && !inScadenza.length ? scheda(el('p', {}, 'Oggi non c\'è niente di urgente. Nessuna bozza da mandare, nessuna scadenza vicina e niente da incassare.')) : null,
     P.length ? [el('h2', {}, 'Questo mese'), el('div', { class: 'numeri' },
       numerone('Preventivati', C.euro(somma(delMese)), delMese.length + (delMese.length === 1 ? ' preventivo' : ' preventivi')),
       numerone('Accettati', C.euro(somma(accettati)), accettati.length + (accettati.length === 1 ? ' lavoro' : ' lavori')),
       numerone('Incassati', C.euro(incassato)),
-      numerone('Accettazione', conEsito.length ? Math.round(si * 100 / conEsito.length) + '%' : '–', conEsito.length ? si + ' su ' + conEsito.length + ' con un esito (sempre)' : 'ancora nessun esito'))] : null
+      numerone('Accettazione', conEsito.length ? Math.round(si * 100 / conEsito.length) + '%' : '–', conEsito.length ? si + ' su ' + conEsito.length + ' decisi, da quando usi l\'app' : 'ancora nessun esito'))] : null
   ];
 }
 
@@ -318,7 +322,7 @@ function vistaEditor() {
 /* ---------- un preventivo ---------- */
 function cambiaStato(q, s) {
   if (q.stato === s) return;
-  if (q.stato === 'accettato' && q.pagamenti.length && !confirm('Ci sono pagamenti registrati. Se cambi stato non compare più negli incassi (i pagamenti restano). Continuo?')) return;
+  if (q.stato === 'accettato' && q.pagamenti.length && !confirm('Ci sono pagamenti registrati. Se cambi stato, il preventivo esce dagli incassi, ma i pagamenti restano. Continuo?')) return;
   q.stato = s;
   if (s === 'accettato') { q.accettatoIl = oggi(); if (!q.pagareEntro) q.pagareEntro = C.piuGiorni(oggi(), 30); }
   salva(); disegna();
@@ -332,10 +336,12 @@ function duplica(q) {
 function vistaPreventivo(q) {
   const testoWa = Stampa.testo(q, S.dati), visto = C.statoVisto(q, oggi()), t = C.totali(q);
   return [
-    titolo('Preventivo ' + Stampa.numeroDi(q), (q.cliente.nome || '') + ' · ' + C.euro(t.totale)),
-    el('p', {}, timbro(visto), ' ', segnoEsempio(q), visto === 'scaduto' ? ' La validità è finita il ' + C.dataIt(q.validoFino) + '.' : ''),
+    el('div', { class: 'blocco-blu' }, titolo('Preventivo ' + Stampa.numeroDi(q), q.cliente.nome || ''),
+      el('p', { class: 'cifra soldi' }, C.euro(t.totale)),
+      el('p', { class: 'timbri' }, timbro(visto), segnoEsempio(q)),
+      visto === 'scaduto' ? el('p', {}, 'La validità è finita il ' + C.dataIt(q.validoFino) + '.') : null),
     !S.dati.nome ? el('p', { class: 'attenzione' }, 'Manca il nome della tua attività. ', el('a', { href: '#dati' }, 'Scrivilo in “I miei dati”'), ' prima di mandarlo.') : null,
-    el('div', { class: 'azioni' },
+    el('div', { class: 'azioni comandi' },
       bottone('Stampa o salva PDF', () => window.print(), 'principale'),
       bottone('Copia testo per WhatsApp', () => copia(testoWa), 'principale'),
       navigator.share ? bottone('Condividi', () => navigator.share({ text: testoWa }).catch(() => { })) : null),
@@ -375,6 +381,7 @@ function vistaIncassi(aperto) {
       el('div', { class: 'testa-incasso' }, el('div', {}, el('h3', {}, q.cliente.nome || 'Senza nome'), el('a', { href: '#preventivo/' + q.id }, 'n. ' + Stampa.numeroDi(q) + (q.titolo ? ' · ' + q.titolo : '')), ' ', segnoEsempio(q)),
         el('strong', { class: 'soldi grosso' }, i.residuo > 0 ? C.euro(i.residuo) : i.residuo < 0 ? C.euro(-i.residuo) + ' in più' : 'Saldato')),
       i.inRitardo ? el('p', { class: 'attenzione' }, 'IN RITARDO: scadeva il ' + C.dataIt(q.pagareEntro)) : null,
+      el('div', { class: 'barra', 'aria-hidden': 'true' }, el('span', { style: 'width:' + Math.min(100, i.totale ? i.ricevuto * 100 / i.totale : 0) + '%' })),
       el('p', {}, 'Totale ' + C.euro(i.totale) + ' · ricevuti ' + C.euro(i.ricevuto) + (i.accontoMancante ? ' · acconto ancora da ricevere ' + C.euro(i.accontoMancante) : '')),
       q.pagamenti.length ? el('ul', { class: 'pagamenti' }, q.pagamenti.map(p => el('li', {}, el('span', {}, C.dataIt(p.data) + ' · ' + C.euro(p.cents) + (p.nota ? ' · ' + p.nota : '')),
         bottone('Togli', () => { if (confirm('Tolgo il pagamento di ' + C.euro(p.cents) + '?')) { q.pagamenti = q.pagamenti.filter(x => x !== p); salva(); disegna(); } }, 'piano')))) : null,
@@ -386,7 +393,9 @@ function vistaIncassi(aperto) {
       ] : null);
   };
   const somma = da.reduce((s, [, i]) => s + i.residuo, 0), rit = da.filter(([, i]) => i.inRitardo).reduce((s, [, i]) => s + i.residuo, 0);
-  return [titolo('Incassi', da.length ? 'Da incassare ' + C.euro(somma) + (rit ? ' · in ritardo ' + C.euro(rit) : '') : ''),
+  return [titolo('Incassi'),
+    da.length ? el('div', { class: 'blocco-blu' }, el('p', {}, 'Da incassare'), el('p', { class: 'cifra soldi' }, C.euro(somma)),
+      el('p', { class: rit ? 'in-ritardo' : '' }, rit ? 'Di questi, in ritardo: ' + C.euro(rit) : 'Nessun pagamento in ritardo.')) : null,
     da.length ? el('ul', { class: 'schede' }, da.map(carta)) : vuoto('Niente da incassare. Qui compaiono i preventivi segnati come “Accettato”.', collegamento('Vai ai preventivi', 'preventivi')),
     saldati.length ? el('details', { open: saldati.some(([q]) => q.id === aperto) }, el('summary', {}, 'Saldati (' + saldati.length + ')'), el('ul', { class: 'schede' }, saldati.map(carta))) : null];
 }
@@ -422,7 +431,7 @@ function rubrica(cfg) {
 const vistaClienti = () => rubrica({
   chiave: 'clienti', tipo: 'cliente', nome: 'cliente', titolo: 'Clienti', vuoto: 'La rubrica è vuota. I clienti che scrivi in un preventivo finiscono qui da soli.',
   nuovo: () => ({ id: uid(), nome: '', telefono: '', email: '', indirizzo: '', note: '', esempio: false }),
-  riga: c => [el('span', { class: 'v-sx' }, el('strong', {}, c.nome), el('small', {}, [c.telefono, c.indirizzo].filter(Boolean).join(' · '))), segnoEsempio(c)],
+  riga: c => [el('span', { class: 'iniziale', 'aria-hidden': 'true' }, Array.from(c.nome.trim())[0] || '?'), el('span', { class: 'v-sx' }, el('strong', {}, c.nome), el('small', {}, [c.telefono, c.indirizzo].filter(Boolean).join(' · '))), segnoEsempio(c)],
   modulo: c => {
     const f = { nome: inp(c.nome, { maxlength: 120 }), telefono: inp(c.telefono, { type: 'tel', maxlength: 60 }), email: inp(c.email, { type: 'email', maxlength: 120 }), indirizzo: inp(c.indirizzo, { maxlength: 200 }), note: area(c.note, { maxlength: 2000 }) };
     return {
@@ -434,7 +443,7 @@ const vistaClienti = () => rubrica({
 const vistaListino = () => rubrica({
   chiave: 'listino', tipo: 'voce', nome: 'voce', titolo: 'Listino', vuoto: 'Metti qui i lavori e i materiali che vendi spesso: poi li aggiungi a un preventivo con un tocco.',
   nuovo: () => ({ id: uid(), nome: '', unita: 'ora', prezzo: 0, iva: S.dati.ivaPredef, esempio: false }),
-  riga: v => [el('span', { class: 'v-sx' }, el('strong', {}, v.nome), el('small', {}, 'al ' + (v.unita === 'm²' ? 'm²' : v.unita) + (S.dati.ivaModo === 'iva' ? ' · IVA ' + Stampa.pct(v.iva) : ''))), el('span', { class: 'v-dx' }, el('strong', { class: 'soldi' }, C.euro(v.prezzo)), segnoEsempio(v))],
+  riga: v => [el('span', { class: 'v-sx' }, el('strong', {}, v.nome), el('small', {}, (v.unita === 'ora' ? 'all’ora' : v.unita === 'a corpo' ? 'a corpo' : 'al ' + v.unita) + (S.dati.ivaModo === 'iva' ? ' · IVA ' + Stampa.pct(v.iva) : ''))), el('span', { class: 'v-dx' }, el('strong', { class: 'soldi' }, C.euro(v.prezzo)), segnoEsempio(v))],
   modulo: v => {
     let iva = String(v.iva);
     const nome = inp(v.nome, { maxlength: 300 }), unita = scelta(v.unita, D.UNITA.map(u => [u, u])), prezzo = num(v.prezzo ? C.numero(v.prezzo, 2) : '');
@@ -456,12 +465,12 @@ function vistaPrezzo() {
   const v = S.calcolo, esito = el('div', { 'aria-live': 'polite' });
   const CAMPI = [
     ['spese', 'Spese fisse al mese €', 'Affitto, furgone, assicurazione, telefono, attrezzi, commercialista…', 2, 'es. 900'],
-    ['guadagno', 'Quanto vuoi guadagnare al mese €', 'Quello che vuoi tenere per te.', 2, 'es. 1800'],
-    ['quota', 'Di ogni 100 € guadagnati, quanti ne metti da parte', 'Per tasse e contributi. Il numero giusto chiedilo al commercialista; vuoto = 0.', 2, 'es. 30'],
-    ['ore', 'Ore al mese che riesci davvero a farti pagare', 'Togli viaggi, preventivi, carte, pause. Spesso sono molte meno di quelle lavorate.', 2, 'es. 100'],
+    ['guadagno', 'Quanto vuoi guadagnare al mese €', 'I soldi che vuoi portare a casa.', 2, 'es. 1800'],
+    ['quota', 'Di ogni 100 € guadagnati, quanti ne metti da parte', 'Per tasse e contributi. Il numero giusto chiedilo al commercialista. Se lo lasci vuoto, il conto non mette niente da parte.', 2, 'es. 30'],
+    ['ore', 'Ore al mese che riesci davvero a farti pagare', 'Non contare i viaggi, i preventivi, le carte e le pause. Di solito restano molte meno ore di quelle che lavori.', 2, 'es. 100'],
     ['oreLavoro', 'Ore per questo lavoro', '', 2, 'es. 8'],
     ['materiali', 'Materiali per questo lavoro €', '', 2, 'es. 250'],
-    ['margine', 'Margine in più %', 'Un cuscinetto aggiunto al costo del lavoro, per imprevisti e guadagno dell’attività.', 2, 'es. 10']
+    ['margine', 'Margine in più %', 'Qualcosa in più sul costo del lavoro, per gli imprevisti e per far crescere l’attività.', 2, 'es. 10']
   ];
   function calcola() {
     const x = {}; let errore = '';
@@ -481,11 +490,16 @@ function vistaPrezzo() {
       x.oreLavoro || x.materiali ? 'Lavoro: ' + C.numero(x.oreLavoro, 2) + ' ore × ' + euroOra + ' = ' + C.euro(r.manodopera) + ', più materiali ' + C.euro(x.materiali) + ' = ' + C.euro(r.costo) + '.' : null,
       (x.oreLavoro || x.materiali) && x.margine ? 'Margine ' + C.numero(x.margine, 2) + '% = ' + C.euro(r.margine) + ', in totale ' + C.euro(r.prezzo) + '.' : null
     ].filter(Boolean);
+    const parti = [['Spese fisse', x.spese, 'p-spese'], ['Per te', x.guadagno, 'p-te'], ['Da mettere da parte', r.lordo - x.guadagno, 'p-parte']].filter(p => p[1] > 0);
+    const disegno = el('figure', { class: 'torta' }, el('figcaption', {}, 'Ogni mese devi far entrare ', el('strong', { class: 'soldi' }, C.euro(r.mensile))),
+      el('div', { class: 'fette', 'aria-hidden': 'true' }, parti.map(p => el('span', { class: p[2], style: 'flex-grow:' + p[1] }))),
+      el('ul', {}, parti.map(p => el('li', {}, el('i', { class: p[2], 'aria-hidden': 'true' }), el('span', {}, p[0]), el('strong', { class: 'soldi' }, C.euro(p[1]))))));
     esito.replaceChildren(...[el('div', { class: 'numeri' },
       el('div', { class: 'numerone' }, el('span', {}, 'Tariffa oraria'), el('strong', {}, euroOra), el('small', {}, 'senza IVA, margine escluso')),
       x.oreLavoro || x.materiali ? el('div', { class: 'numerone' }, el('span', {}, 'Prezzo del lavoro'), el('strong', {}, C.euro(r.prezzo)), el('small', {}, 'senza IVA')) : null),
+    disegno,
     el('h3', {}, 'Come è calcolato'), el('ol', {}, passi.map(p => el('li', {}, p))),
-    el('p', { class: 'nota' }, 'È un calcolo sui numeri che hai scritto tu, non una consulenza fiscale e non un prezzo di mercato.'),
+    el('p', { class: 'nota' }, 'Il conto usa solo i numeri che hai scritto tu. Non tiene conto dei prezzi degli altri e non sostituisce il commercialista.'),
     el('div', { class: 'azioni' },
       bottone('Metti la tariffa nel listino', () => { S.listino.push({ id: uid(), nome: 'Manodopera', unita: 'ora', prezzo: Math.min(r.orario, D.MAX.prezzo), iva: S.dati.ivaPredef, esempio: false }); salva(); avvisa('Aggiunta al listino: ' + euroOra + ' all’ora'); }),
       x.oreLavoro || x.materiali ? bottone('Fai un preventivo con questo prezzo', () => {
@@ -495,8 +509,9 @@ function vistaPrezzo() {
   }
   const campi = CAMPI.map(([k, nome, aiuto, , es]) => campo(nome, num(v[k], { placeholder: es, maxlength: 20, oninput: e => { v[k] = e.target.value; calcola(); }, onchange: () => salva() }), aiuto));
   calcola();
-  return [titolo('Prezzo giusto', 'Quanto devi chiedere per non lavorare in perdita.'),
-    scheda(el('h2', {}, 'Ogni mese'), campi.slice(0, 4)), scheda(el('h2', {}, 'Il lavoro (facoltativo)'), campi.slice(4)), scheda(el('h2', {}, 'Risultato'), esito)];
+  return [titolo('Prezzo giusto', 'Quanto chiedere per coprire le spese e guadagnarci, con i numeri che scrivi tu.'),
+    el('div', { class: 'prezzo-due' }, el('div', {}, scheda(el('h2', {}, 'Ogni mese'), campi.slice(0, 4)), scheda(el('h2', {}, 'Il lavoro (facoltativo)'), campi.slice(4))),
+      el('section', { class: 'scheda risultato' }, el('h2', {}, 'Risultato'), esito))];
 }
 
 /* ---------- i miei dati ---------- */
@@ -544,13 +559,13 @@ function vistaDati() {
       sporco = false; avvisa('Dati salvati'); vai('home');
     }
   },
-    scheda(el('h2', {}, 'La tua attività'), campo('Nome dell’attività', f('nome', { maxlength: 120 })), campo('Indirizzo', f('indirizzo', { maxlength: 200 })),
+    el('div', { class: 'colonne' }, scheda(el('h2', {}, 'La tua attività'), campo('Nome dell’attività', f('nome', { maxlength: 120 })), campo('Indirizzo', f('indirizzo', { maxlength: 200 })),
       campo('Telefono', f('telefono', { type: 'tel', maxlength: 60 })), campo('Email', f('email', { type: 'email', maxlength: 120 })),
-      campo('Riga fiscale (facoltativa)', f('rigaFiscale', { maxlength: 200, placeholder: 'es. P.IVA …' }), 'Scritta così com’è sotto i contatti.'),
+      campo('Riga con i dati fiscali (facoltativa)', f('rigaFiscale', { maxlength: 200, placeholder: 'es. P.IVA …' }), 'Scritta così com’è sotto i contatti.'),
       campo('Logo (facoltativo)', file, 'Viene rimpicciolito da solo.'), anteprima),
     scheda(el('h2', {}, 'IVA e validità'),
       campo('Come fai i preventivi', scelta(d.ivaModo, [['iva', 'Con IVA 22 / 10 / 4 / altra'], ['senza', 'Senza IVA (es. forfettario)']], { onchange: ev => { e.ivaModo = ev.target.value; sporco = true; mostraIva(); } }), 'Non sai quale? Chiedi al commercialista.'),
-      boxIva, boxSenza, campo('Un preventivo vale per giorni', f('validitaGiorni', { inputmode: 'numeric', maxlength: 3 }))),
+      boxIva, boxSenza, campo('Un preventivo vale per giorni', f('validitaGiorni', { inputmode: 'numeric', maxlength: 3 })))),
     err, el('div', { class: 'azioni barra-salva' }, el('button', { type: 'submit', class: 'b principale grande' }, 'Salva')))];
 }
 
@@ -576,7 +591,9 @@ function vistaAltro() {
   const esito = el('p', { class: 'attenzione', role: 'alert' });
   const chiaviRovinate = Object.keys(localStorage).filter(k => k.startsWith(D.ROVINATI));
   return [titolo('Altro'),
-    el('nav', { class: 'menu-altro', 'aria-label': 'Altre sezioni' }, collegamento('Clienti', 'clienti'), collegamento('Listino', 'listino'), collegamento('Prezzo giusto', 'prezzo'), collegamento('I miei dati', 'dati')),
+    el('nav', { class: 'menu-altro', 'aria-label': 'Altre sezioni' }, [['Clienti', 'clienti', 'La tua rubrica'], ['Listino', 'listino', 'I tuoi prezzi'], ['Prezzo giusto', 'prezzo', 'Quanto chiedere'], ['I miei dati', 'dati', 'La tua attività']]
+      .map(([t, h, s]) => el('a', { href: '#' + h, class: 'b' }, el('strong', {}, t), el('small', {}, s)))),
+    el('div', { class: 'colonne' },
     scheda(el('h2', {}, 'I tuoi dati restano qui'),
       el('p', {}, 'Nomi e numeri dei clienti sono salvati solo in questo browser, su questo dispositivo. Non sono cifrati: chi usa il dispositivo li può leggere. Metti il blocco schermo (PIN o impronta).'),
       el('p', {}, 'Se cancelli i dati del browser spariscono: scarica ogni tanto una copia. Anche la copia contiene i dati dei clienti, tienila al sicuro.')),
@@ -584,8 +601,8 @@ function vistaAltro() {
       el('div', { class: 'azioni' }, bottone('Scarica la copia', () => scarica('preventivolab-copia-' + oggi() + '.json', JSON.stringify(S, null, 1), 'application/json'), 'principale')),
       campo('Ripristina una copia', el('input', { type: 'file', accept: '.json,application/json', onchange: e => { if (e.target.files[0]) ripristina(e.target.files[0], esito); e.target.value = ''; } })), esito,
       chiaviRovinate.length ? el('div', { class: 'azioni' }, bottone('Scarica i dati illeggibili messi da parte', () => scarica('preventivolab-rovinati.txt', chiaviRovinate.map(k => localStorage.getItem(k)).join('\n\n'), 'text/plain'))) : null),
-    scheda(el('h2', {}, 'Elenco per Excel'), el('p', {}, 'Tutti i preventivi in un file CSV.'), bottone('Scarica CSV', () => scarica('preventivi-' + oggi() + '.csv', csvPreventivi(), 'text/csv;charset=utf-8'))),
-    scheda(el('h2', {}, 'Esempio'), el('div', { class: 'azioni' }, haEsempio() ? bottone('Togli l’esempio', togliEsempio) : bottone('Prova con un esempio', caricaEsempio)))];
+    scheda(el('h2', {}, 'Elenco per Excel'), el('p', {}, 'Tutti i preventivi in un file che si apre con Excel.'), bottone('Scarica CSV', () => scarica('preventivi-' + oggi() + '.csv', csvPreventivi(), 'text/csv;charset=utf-8'))),
+    scheda(el('h2', {}, 'Esempio'), el('div', { class: 'azioni' }, haEsempio() ? bottone('Togli l’esempio', togliEsempio) : bottone('Prova con un esempio', caricaEsempio))))];
 }
 
 /* ---------- limite della versione gratis (spento) ---------- */

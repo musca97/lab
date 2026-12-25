@@ -13,7 +13,7 @@ function vistaProbabilita(metti) {
     bott('🎡 Roulette', () => vai('roulette')), bott('🎟️ Gratta e Vinci', () => vai('gratta')),
     bott('🔢 Lotto e SuperEnalotto', () => nuova(LOTTO)),
     el('div', { c: 'card', style: 'margin-top:12px' }, el('h2', {}, 'La regola che vale per tutti'),
-      el('p', {}, 'Il banco paga sempre un po\' meno del giusto. Una sera si può vincere; giocando tanto, in media, si perde.')));
+      el('p', {}, 'Il banco paga sempre meno del giusto. Una sera si può vincere; giocando tanto, in media, si perde.')));
 }
 
 /* ---------- roulette: conto esatto ---------- */
@@ -51,14 +51,14 @@ function vistaRoulette(metti) {
     if (!(n >= 1 && n <= 2000)) return toast('I giri vanno da 1 a 2000.');
     const p = quanti / tot, r = probRoulette(p, paga, n), media = Math.round(s * n * (1 - p * (paga + 1)));
     out.textContent = '';
-    out.append(el('div', { c: 'eroe prob' }, el('p', {}, nome), el('div', { c: 'grande' }, percVera(p)), el('p', {}, 'probabilità di vincere un giro (' + quanti + ' su ' + tot + ')'),
-      el('p', {}, el('b', {}, circa(r.su) + ' di essere in vincita dopo ' + n + (n === 1 ? ' giro' : ' giri'))), r.pari > .0005 ? el('p', {}, percVera(r.pari) + ' di finire in pari') : null,
+    out.append(el('div', { c: 'eroe prob' }, el('p', {}, nome), el('div', { c: 'grande' }, circa(r.su)), el('p', {}, el('b', {}, 'probabilità di essere in vincita dopo ' + n + (n === 1 ? ' giro' : ' giri'))), disegnoProb(r.su, 'serate'),
+      el('p', {}, 'Un giro solo: ' + percVera(p) + ' (' + quanti + ' su ' + tot + ').'), r.pari > .0005 ? el('p', {}, percVera(r.pari) + ' di finire in pari') : null,
       el('p', {}, 'Punti ' + eur(s * n) + ' in tutto e in media ne perdi ' + eur(media) + '.'),
-      el('p', { c: 'piccolo' }, 'Conto esatto, con puntata sempre uguale e soldi per tutti i giri.')));
+      el('p', { c: 'piccolo' }, 'Conto esatto, con puntata sempre uguale e soldi per tutti i giri.' + (paga === 1 && tot === 37 ? ' Alcuni tavoli francesi, se esce lo zero, rendono metà puntata: lì si perde un po\' meno.' : ''))));
     if (paga === 1) {
       const m = 7, serie = probSerieNera(1 - p, n, m), costo = s * (2 ** m - 1);
       if (n >= m) out.append(card(el('h2', {}, '🧨 E se raddoppio quando perdo?'), el('p', {}, 'Bastano ' + m + ' sconfitte di fila per bruciare ' + eur(costo) + ', partendo da ' + eur(s) + '.'),
-        el('p', {}, 'In ' + n + ' giri succede con probabilità ', el('b', { c: 'giu' }, circa(serie)), '.'), el('p', { c: 'mut' }, 'Raddoppiare non toglie il vantaggio del banco: tante vincite piccole, poi una perdita grossa.')));
+        el('p', {}, 'In ' + n + ' giri succede con probabilità ', el('b', { c: 'giu' }, circa(serie)), '.'), el('p', { c: 'mut' }, 'Il banco resta comunque in vantaggio. Fai tante vincite piccole e poi una perdita grossa.')));
     }
     out.append(bott('✋ Mi fermo: fai la pausa', () => vai('freno'), 'p'), bott('Ho giocato: segna la giocata', () => { bozza = { gioco: 'Casinò online', nome: 'Roulette' }; vista = 'nuova'; disegna(); scrollTo(0, 0); }));
     out.scrollIntoView({ block: 'start' });
@@ -79,11 +79,11 @@ function vistaGratta(metti) {
     if ((P === null) !== (S === null) || (S !== null && !(S >= 1 && S <= 1e10))) return toast('Per il premio grande servono sia la cifra sia «uno su quanti».');
     const almeno = 1 - (1 - 1 / u) ** n;
     out.textContent = '';
-    out.append(el('div', { c: 'eroe prob' }, el('p', {}, n === 1 ? 'Con un biglietto' : 'Con ' + n + ' biglietti'), el('div', { c: 'grande' }, percVera(almeno)), el('p', {}, 'probabilità di trovare almeno un biglietto vincente'),
-      el('p', {}, 'Spendi ' + eur(c * n) + '.'), el('p', { c: 'piccolo' }, 'Attento: «vincente» comprende i premi che ridanno solo il prezzo del biglietto.')));
+    out.append(el('div', { c: 'eroe prob' }, el('p', {}, 'Su ogni biglietto'), el('div', { c: 'grande' }, percVera(1 - 1 / u)), el('p', {}, el('b', {}, 'di non vincere niente')), disegnoProb(1 / u, 'biglietti'),
+      el('p', {}, 'Con ' + (n === 1 ? 'un biglietto' : n + ' biglietti') + ' spendi ' + eur(c * n) + '. Probabilità di trovarne almeno uno vincente: ' + percVera(almeno) + '.'), el('p', { c: 'piccolo' }, 'Attento: «vincente» comprende i premi che ridanno solo il prezzo del biglietto.')));
     if (P) {
       const g = -Math.expm1(n * Math.log1p(-1 / S)), anni = S / 365;
-      out.append(card(el('h2', {}, '💎 Il premio da ' + eur(P)), el('p', {}, 'Probabilità: ', el('b', {}, percVera(S === 1 ? 1 : g)), '.'),
+      out.append(card(el('h2', {}, '💎 Il premio da ' + eur(P)), el('div', { c: 'grande' }, percVera(S === 1 ? 1 : g)), el('p', {}, 'probabilità di prenderlo'), disegnoProb(S === 1 ? 1 : g),
         anni >= 2 ? el('p', {}, 'Con un biglietto al giorno servirebbero in media ' + Math.round(anni).toLocaleString('it-IT') + ' anni, spendendo ' + eur(Math.round(c * S)) + '.') : null));
     }
     out.append(bott('✋ Mi fermo: fai la pausa', () => vai('freno'), 'p'), bott('Ho giocato: segna la giocata', () => { bozza = { gioco: 'Gratta e vinci', messo: c * n }; vista = 'nuova'; disegna(); scrollTo(0, 0); }));
@@ -132,7 +132,7 @@ const mediaControllo = l => l.length ? Math.round(l.reduce((s, g) => s + control
 function cartaControllo(g) {
   const n = controllo(g);
   return card(el('h2', {}, '🧭 Controllo: ' + n + ' su 100'), el('div', { c: 'barra' + (n < 50 ? ' oltre' : '') }, el('i', { style: 'width:' + n + '%' })),
-    el('p', {}, giudizio(n)), el('p', { c: 'mut' }, 'Misura come hai deciso, non se hai vinto. Più domande rispondi, più è preciso.'));
+    el('p', {}, giudizio(n)), el('p', { c: 'mut' }, 'Il voto guarda come ti sei comportato, vincere o perdere non conta. Più domande rispondi, più è preciso.'));
 }
 
 /* ---------- riepilogo della settimana e calendario ---------- */
@@ -165,7 +165,7 @@ function mesePerMese(l) {
 function cartaInizio() {
   if (D.giocate.length) return null;
   return card(el('h2', {}, '👋 Da dove comincio?'), el('p', {}, '1. Tocca ', el('b', {}, 'Segna una giocata'), ' e scrivi quanto hai messo e quanto hai ripreso.'),
-    el('p', {}, '2. Fai il ', el('b', {}, 'Piano'), ': ti dice quanto puoi spendere senza farti male.'), el('p', {}, '3. Quando ti viene voglia, tocca ', el('b', {}, 'Sto per giocare'), '.'));
+    el('p', {}, '2. Fai il ', el('b', {}, 'Piano'), ': ti propone un tetto di spesa.'), el('p', {}, '3. Quando ti viene voglia, tocca ', el('b', {}, 'Sto per giocare'), '.'));
 }
 
 /* ---------- blocco automatico: con la password, dopo 5 minuti fuori dall'app ---------- */

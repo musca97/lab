@@ -1,5 +1,5 @@
 'use strict';
-/* Probabilità sulle macchinette (simulazione) e tracker a punteggio. */
+/* Probabilità sulle macchinette (conto esatto) e tracker a punteggio. */
 
 // [moltiplicatore della puntata, peso]. I pesi si scalano sul ritorno medio scelto. Sono profili di esempio, non di un gioco preciso.
 const PROFILI = {
@@ -9,23 +9,45 @@ const PROFILI = {
 };
 const TIPI = { awp: ['Slot da bar o tabacchi (AWP)', 65], vlt: ['VLT in sala', 83], online: ['Slot online', 95] };
 
-function simulaSlot({ soldi, punt, giri, rtp, profilo, cifre, prove = 4000 }) {
+/* Conto esatto, senza numeri a caso: si segue la probabilità di ogni somma possibile, un giro dopo l'altro.
+   I soldi si contano in mezze puntate, perché le vincite dei profili sono tutte multipli di mezza puntata. */
+const TROPPO = 2e7; // oltre, il conto sarebbe lento sul telefono: si mostra il tetto soldi ÷ cifra, che è un limite matematico
+function contaSlot({ soldi, punt, giri, rtp, profilo, cifre }) {
   const tab = PROFILI[profilo][1], k = rtp / 100 / tab.reduce((s, [m, p]) => s + m * p, 0);
-  let c = 0; const cum = tab.map(([m, p]) => [c += p * k, m * punt]);
-  let sopra = 0, finiti = 0, somma = 0; const presi = cifre.map(() => 0), fine = [];
-  for (let i = 0; i < prove; i++) {
-    let s = soldi, max = soldi;
-    for (let g = 0; g < giri && s >= punt; g++) {
-      s -= punt; const r = Math.random();
-      if (r < c) for (const [q, v] of cum) if (r < q) { s += v; break; }
-      if (s > max) max = s;
+  const salto = tab.map(([m]) => Math.round(m * 2) - 2), prob = tab.map(([, p]) => p * k), perde = 1 - prob.reduce((a, b) => a + b, 0);
+  const resto = 2 * soldi % punt, parti = (2 * soldi - resto) / punt, basso = Math.max(0, parti - 2 * giri), vivo = Math.max(0, 2 - basso);
+  // porta avanti le probabilità; chi arriva al tetto esce dal conto e finisce in «fuori». Con «cala» il tetto scende di una puntata a giro
+  const segui = (alto, cala) => {
+    const n = alto - basso, r = { fuori: 0, giocati: 0 }, L = salto.length, piu = Math.max(...salto);
+    let ora = new Float64Array(n), poi = new Float64Array(n), a = parti - basso, b = a;
+    ora[a] = 1;
+    for (let g = 0; g < giri && a <= b; g++) {
+      const tetto = cala ? n - 2 * (g + 1) : n, dopo = giri - 1 - g; let fuori = 0, giocati = 0;
+      const na = Math.max(0, a - 2), nb = Math.min(tetto - 1, b + piu);
+      for (let i = a; i <= b; i++) {
+        const q = ora[i]; if (q === 0) continue;
+        ora[i] = 0;
+        if (i < vivo) { poi[i] += q; continue; }
+        if (q < 1e-15) { if (i < tetto) poi[i] += q; else fuori += q; continue; }
+        giocati += q; if (i - 2 < tetto) poi[i - 2] += q * perde; else fuori += q * perde;
+        for (let x = 0; x < L; x++) { const d = i + salto[x]; if (d < tetto) poi[d] += q * prob[x]; else fuori += q * prob[x]; }
+      }
+      r.fuori += fuori; r.giocati += giocati + fuori * dopo;
+      const v = ora; ora = poi; poi = v; a = na; b = nb;
+      while (b > a && ora[b] < 1e-17) { ora[b] = 0; b--; }
     }
-    if (s > soldi) sopra++; if (s < punt) finiti++;
-    somma += s; fine.push(s); cifre.forEach((x, j) => { if (max >= x) presi[j]++; });
-  }
-  fine.sort((a, b) => a - b);
-  // tetto matematico: con un gioco a perdere non si arriva a T partendo da S più spesso di S/T
-  return { sopra: sopra / prove, finiti: finiti / prove, media: somma / prove, meta: fine[prove >> 1], cifre: cifre.map((x, j) => [x, Math.min(presi[j] / prove, soldi / x)]), vincita: c };
+    r.fine = ora; return r;
+  };
+  // da questo indice in su si esce in vincita anche perdendo tutti i giri che restano
+  const f = segui(parti + 2 * giri + 1, true); let sopra = f.fuori, finiti = 0, somma = 0, meta = null;
+  f.fine.forEach((q, i) => {
+    if (!q) return;
+    if (i > parti - basso) sopra += q; if (i < vivo) finiti += q;
+    somma += q; if (meta === null && somma >= .5) meta = ((i + basso) * punt + resto) / 2;
+  });
+  return { sopra, finiti, media: soldi - punt * (1 - rtp / 100) * f.giocati, meta: meta === null ? soldi : meta,
+    // [cifra, probabilità, è solo il tetto?]
+    cifre: cifre.map(x => { const alto = Math.ceil((2 * x - resto) / punt); return (alto - basso) * giri > TROPPO ? [x, soldi / x, true] : [x, Math.min(segui(alto).fuori, soldi / x), false]; }) };
 }
 const circa = p => p < 0.001 ? 'meno di 0,1%' : p > 0.999 ? 'oltre 99,9%' : percVera(p);
 
@@ -51,14 +73,14 @@ function vistaMacchinetta(metti) {
     if (!(r >= 30 && r <= 99.9)) return toast('Il ritorno va da 30 a 99,9.');
     if (cifra.value.trim() !== '' && (x === null || x <= s)) return toast('La cifra da raggiungere deve superare i soldi messi.');
     const cifre = [...new Set([s * 1.5, s * 2, s * 5, s * 10, x].filter(Boolean).map(Math.round))].sort((a, b) => a - b);
-    const q = simulaSlot({ soldi: s, punt: p, giri: N, rtp: r, profilo: prof.value, cifre });
+    const q = contaSlot({ soldi: s, punt: p, giri: N, rtp: r, profilo: prof.value, cifre });
     out.textContent = '';
-    out.append(el('div', { c: 'eroe prob' }, el('p', {}, nome.value.trim() || 'Questa macchinetta'), el('div', { c: 'grande' }, circa(q.sopra)), el('p', {}, 'probabilità di uscire in vincita dopo ' + N + ' giri'),
+    out.append(el('div', { c: 'eroe prob' }, el('p', {}, nome.value.trim() || 'Questa macchinetta'), el('div', { c: 'grande' }, circa(q.sopra)), el('p', {}, 'probabilità di uscire in vincita dopo ' + N + ' giri'), disegnoProb(q.sopra, 'serate'),
       el('p', {}, el('b', {}, circa(1 - q.sopra) + ' di uscire in pari o in perdita')), el('p', {}, circa(q.finiti) + ' di finire tutti i soldi prima'),
       el('p', {}, 'Con ' + eur(s) + ' torni a casa in media con ' + eur(Math.round(q.media)) + '. Una volta su due, con ' + eur(Math.round(q.meta)) + ' o meno.')),
-      card(el('h2', {}, '💶 Probabilità di arrivare a una cifra'), q.cifre.map(([t, pr]) => el('div', { style: 'margin-bottom:10px' }, el('div', { c: 'riga', style: 'border:0;padding:0' }, el('span', {}, (t === x ? '🎯 ' : '') + eur(t)), el('b', {}, circa(pr))), el('div', { c: 'barra' }, el('i', { style: 'width:' + pr * 100 + '%' })))),
-        el('p', { c: 'mut' }, 'Vale solo se ti fermi appena ci arrivi.' + (x ? ' Tetto matematico per ' + eur(x) + ': mai più del ' + percVera(s / x) + '.' : ''))),
-      card(el('p', { c: 'mut' }, 'Stima su 4000 serate simulate. Il produttore non dice quanto spesso escono le singole vincite: il profilo scelto è un esempio. Nessun orario, sala o «macchina calda» cambia questi numeri.')),
+      card(el('h2', {}, '💶 Probabilità di arrivare a una cifra'), q.cifre.map(([t, pr, tetto]) => el('div', { style: 'margin-bottom:10px' }, el('div', { c: 'riga', style: 'border:0;padding:0' }, el('span', {}, (t === x ? '🎯 ' : '') + eur(t)), el('b', {}, (tetto ? 'al massimo ' : '') + circa(pr))), el('div', { c: 'barra' }, el('i', { style: 'width:' + pr * 100 + '%' })))),
+        el('p', { c: 'mut' }, 'Queste percentuali valgono se ti fermi appena arrivi alla cifra.' + (x ? ' Comunque giochi, per arrivare a ' + eur(x) + ' hai al massimo il ' + percVera(s / x) + '.' : ''))),
+      card(el('p', { c: 'mut' }, 'Conto esatto sui numeri che hai scritto, senza simulazioni. Una cosa però non si sa, perché il produttore non la dice: ogni quanto esce ciascuna vincita. Lì usiamo un esempio, quello che scegli in «Come paga?», quindi la tua macchinetta può essere diversa. Nessun orario, sala o «macchina calda» cambia questi numeri.')),
       bott('✋ Mi fermo: fai la pausa', () => vai('freno'), 'p'),
       bott('Ho giocato: segna la giocata', () => { bozza = { gioco: tipo.value === 'online' ? 'Casinò online' : 'Slot / VLT', messo: s, nome: nome.value.trim(), sito: sito.value.trim() }; vista = 'nuova'; disegna(); scrollTo(0, 0); }));
     out.scrollIntoView({ block: 'start' });
@@ -103,7 +125,7 @@ function vistaTracker(metti) {
     D.voti.push({ t: Date.now(), nome: nome.value.trim() || 'Senza nome', v: cur.map(c => Number(c.value)) });
     await salva(); disegna(); scrollTo(0, 0); toast('Voto salvato.');
   } }, el('h2', {}, 'Dai un voto all\'ultima volta'), el('label', { for: 'tnome' }, 'Quale gioco?'), nome, el('datalist', { id: 'tnomi' }, giochi.map(g => el('option', { value: g }))), righe.flat(), tot, el('button', { type: 'submit', c: 'p' }, 'Salva il voto'),
-    el('p', { c: 'mut' }, 'Un punteggio alto vuol dire che ti controlli, non che conviene giocare.')));
+    el('p', { c: 'mut' }, 'Un punteggio alto vuol dire che ti controlli bene. Non vuol dire che ti conviene giocare.')));
   if (!l.length) return;
   if (l.length > 1) metti(card(el('h2', {}, 'Come va nel tempo'), linea([{ v: l.map(x => puntiVoto(x.v)), c: 'var(--acc)' }])));
   const per = [...new Set(l.map(x => x.nome))].map(n => { const q = l.filter(x => x.nome === n); return [n, q.length, Math.round(q.reduce((s, x) => s + puntiVoto(x.v), 0) / q.length)]; }).sort((a, b) => b[2] - a[2]);

@@ -1,5 +1,6 @@
 // Testi, liste ed esercizi. Nessuna logica: qui si corregge solo il contenuto.
 'use strict';
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...n) { while (this.lastChild) this.lastChild.remove(); this.append(...n); }; // browser vecchi
 const Lezioni = (() => {
 
   // ordine del corso; "stima" è un'opinione, non un dato: l'app lo scrive sempre
@@ -77,8 +78,8 @@ const Lezioni = (() => {
       didascalia: 'Una gallina guida un missile. Il missile cade dritto sul divano, che rimbalza fino al soffitto.',
       punti: [
         ['Unisci due parole alla volta.', 'Prima gallina e missile. Poi missile e divano. Ogni parola ti porta alla prossima.'],
-        ['Fai succedere qualcosa.', 'Le due cose si toccano, si mangiano, si trasformano. Una accanto all’altra non basta.'],
-        ['Rendila strana e tua.', 'Gigante, rumorosa, buffa. Guardala per un attimo nella mente, come un cartone animato.']
+        ['Fai succedere qualcosa.', 'Le due cose devono toccarsi, mangiarsi, trasformarsi. Se stanno solo vicine non basta.'],
+        ['Rendila strana e tua.', 'Falla gigante, rumorosa, buffa. Guardala un attimo nella mente, come un cartone animato.']
       ],
       studi: [
         'In uno studio del 1969, alcune persone hanno imparato 12 liste di 10 parole. Chi inventava una storia ne ha ricordate alla fine circa 93 su 100, gli altri circa 13 su 100. Era un esperimento in laboratorio: non aspettarti sempre questa differenza.',
@@ -91,7 +92,7 @@ const Lezioni = (() => {
         opzioni: [
           { testo: 'Un gatto vicino a una pentola.', perche: 'Qui non succede niente. Due cose vicine si staccano facilmente: serve un’azione.' },
           { testo: 'Un gatto enorme che suona la pentola come un tamburo.', ok: true, perche: 'Giusto: c’è un’azione, è strana e fa rumore.' },
-          { testo: 'La parola «gatto» e la parola «pentola» scritte su un foglio.', perche: 'Queste sono parole, non immagini. Devi vedere la scena.' }
+          { testo: 'La parola «gatto» e la parola «pentola» scritte su un foglio.', perche: 'Qui vedi solo due parole scritte. Devi immaginare la scena.' }
         ]
       }
     },
@@ -101,7 +102,7 @@ const Lezioni = (() => {
         { testo: 'Quale scena unisce meglio pesce e bicicletta?', opzioni: [
           { testo: 'Un pesce pedala velocissimo e schizza acqua dappertutto.', ok: true, perche: 'Sì. Il pesce fa qualcosa con la bicicletta, e la scena è buffa.' },
           { testo: 'Un pesce e una bicicletta sulla spiaggia.', perche: 'Sono solo vicini. Prova a farli agire insieme.' },
-          { testo: 'Ripeto dieci volte: pesce, bicicletta.', perche: 'Questo è ripetere, non immaginare. Cerca la scena.' }] },
+          { testo: 'Ripeto dieci volte: pesce, bicicletta.', perche: 'Così stai solo ripetendo. Cerca la scena.' }] },
         { testo: 'Ora unisci bicicletta e orologio.', opzioni: [
           { testo: 'Il pesce guarda l’orologio.', perche: 'Bella scena, ma manca la bicicletta. Ogni anello unisce la parola di prima con quella dopo.' },
           { testo: 'La bicicletta ha due orologi al posto delle ruote, e suonano a ogni giro.', ok: true, perche: 'Sì. Hai unito proprio le due parole giuste, con un suono.' },
@@ -115,10 +116,10 @@ const Lezioni = (() => {
   const chunking = {
     sfida: { titolo: 'Dodici cifre, senza trucchi', testo: 'Guarda un numero di dodici cifre e prova a ricordarlo a modo tuo. Alla fine ci riprovi con la tecnica, su un altro numero.' },
     teoria: {
-      titolo: 'Pochi blocchi, non tante cifre',
+      titolo: 'Pochi blocchi al posto di tante cifre',
       punti: [
         ['Dividi.', 'Un numero lungo si spezza in blocchi da 2, 3 o 4 cifre. Anche i numeri di telefono si dicono così.'],
-        ['Dai un senso al blocco.', 'Un anno, un’età, un prezzo, un autobus: ciò che conosci già pesa meno.'],
+        ['Dai un senso al blocco.', 'Può essere un anno, un’età, un prezzo, un autobus. Quello che conosci già si ricorda meglio.'],
         ['Ripeti con il ritmo.', 'Leggi un blocco, fai una piccola pausa, poi il prossimo. Funziona anche con le liste: raggruppa per tipo.']
       ],
       studi: [
@@ -170,8 +171,8 @@ const Lezioni = (() => {
       didascalia: 'Percorri la casa sempre nello stesso ordine. In ogni posto lasci una cosa, con una scena strana: alla porta una mucca suona il campanello.',
       punti: [
         ['Scegli un posto che conosci bene.', 'La tua casa va benissimo. Decidi il giro, e non cambiarlo mai.'],
-        ['Metti una cosa in ogni posto.', 'Falla muovere, rompere, cantare. Deve succedere qualcosa proprio lì.'],
-        ['Per ricordare, rifai il giro.', 'Entra con la mente e guarda un posto dopo l’altro. Le cose ti aspettano.']
+        ['Metti una cosa in ogni posto.', 'Falla muovere, rompere, cantare. L’importante è che succeda qualcosa proprio lì.'],
+        ['Per ricordare, rifai il giro.', 'Entra con la mente e guarda un posto dopo l’altro. Le cose sono dove le hai lasciate.']
       ],
       studi: [
         'È una tecnica antica. Cicerone, nell’antica Roma, racconta di un poeta che ricordò dove era seduto ogni invitato di un banchetto.',
@@ -182,9 +183,9 @@ const Lezioni = (() => {
       domanda: {
         testo: 'Devi lasciare un «ombrello» sul divano. Che cosa funziona meglio?',
         opzioni: [
-          { testo: 'L’ombrello è appoggiato sul divano.', perche: 'Non succede niente: una cosa appoggiata si dimentica. Falla agire.' },
+          { testo: 'L’ombrello è appoggiato sul divano.', perche: 'Qui non succede niente, e una cosa appoggiata si dimentica. Falle fare qualcosa.' },
           { testo: 'L’ombrello si apre di colpo e fa saltare via tutti i cuscini.', ok: true, perche: 'Giusto: succede qualcosa proprio in quel posto.' },
-          { testo: 'Ripeto «ombrello, divano» tante volte.', perche: 'Questo è ripetere. Devi vedere la scena nel posto.' }
+          { testo: 'Ripeto «ombrello, divano» tante volte.', perche: 'Così stai solo ripetendo. Devi vedere la scena nel posto.' }
         ]
       }
     },
@@ -228,9 +229,9 @@ const Lezioni = (() => {
     { cifra: 1, lettere: 'T, D', gancio: 'La T ha una gamba sola, come l’1.', esempio: 'tè' },
     { cifra: 2, lettere: 'N', gancio: 'La n ha due gambe.', esempio: 'Noè' },
     { cifra: 3, lettere: 'M', gancio: 'La m ha tre gambe.', esempio: 'amo' },
-    { cifra: 4, lettere: 'R', gancio: 'QuattRo finisce con il suono R.', esempio: 're' },
+    { cifra: 4, lettere: 'R', gancio: 'L’ultima consonante di «quattRo» è la R.', esempio: 're' },
     { cifra: 5, lettere: 'L', gancio: 'La mano aperta, cinque dita, fa una L.', esempio: 'ala' },
-    { cifra: 6, lettere: 'C e G dolci (ciao, gelo)', gancio: 'Sei: la C dolce di «cena».', esempio: 'ciao' },
+    { cifra: 6, lettere: 'C e G dolci (ciao, gelo)', gancio: 'Alle sei si prepara la cena, con la C dolce.', esempio: 'ciao' },
     { cifra: 7, lettere: 'C e G dure, K, Q (casa, gatto)', gancio: 'Il 7 somiglia a una K.', esempio: 'oca' },
     { cifra: 8, lettere: 'F, V', gancio: 'La f in corsivo ha due occhielli, come l’8.', esempio: 'ufo' },
     { cifra: 9, lettere: 'P, B', gancio: 'La P è un 9 visto allo specchio.', esempio: 'ape' }
@@ -250,9 +251,9 @@ const Lezioni = (() => {
     sfida: { titolo: 'Dieci cifre, senza trucchi', testo: 'Guarda un numero di dieci cifre e prova a ricordarlo a modo tuo. Alla fine della lezione ci riprovi con la tecnica, su un altro numero.' },
     teoria: {
       titolo: 'I numeri diventano parole',
-      esempio: { numero: '3495', pezzi: [['34', 'mare'], ['95', 'palla']], didascalia: '3495 è difficile. «Una palla nel mare» si vede subito.' },
+      esempio: { numero: '3495', pezzi: [['34', 'mare'], ['95', 'palla']], didascalia: '3495 è difficile. «Il mare lancia una palla» si vede subito.' },
       punti: [
-        ['Ogni cifra ha i suoi suoni.', 'Le consonanti contano. Le vocali e la H non valgono niente.'],
+        ['Ogni cifra ha i suoi suoni.', 'Contano solo le consonanti. Le vocali e la H non valgono niente.'],
         ['Conta il suono, non la scrittura.', 'Le doppie valgono una volta: «palla» è 95. «Gnomo» comincia con il 2, «aglio» ha il 5. «Sci» per noi vale 0: alcuni lo contano come 6, l’importante è non cambiare.'],
         ['Scegli parole che si vedono.', 'Un oggetto o un animale. Poi uniscili in una storia, come nel Link Method.']
       ],
@@ -286,10 +287,10 @@ const Lezioni = (() => {
       [['dako', 'cane'], ['mirta', 'riso'], ['pofo', 'lago'], ['sulbo', 'penna'], ['gerano', 'tavolo'], ['tika', 'luna'], ['brunco', 'letto'], ['fema', 'miele'], ['zaldo', 'ponte'], ['olvi', 'nave']]
     ],
     teoria: {
-      titolo: 'Interrògati, non rileggere',
+      titolo: 'Interrògati invece di rileggere',
       punti: [
         ['Copri la risposta.', 'Con un foglio, con la mano, o chiudendo il libro.'],
-        ['Prova a dirla.', 'Anche se fai fatica. La fatica è la parte che serve.'],
+        ['Prova a dirla.', 'Anche se fai fatica. Anzi, è proprio quella che ti fa ricordare.'],
         ['Controlla subito.', 'Se hai sbagliato, guarda la risposta giusta e riprova più tardi.']
       ],
       studi: [
@@ -301,9 +302,9 @@ const Lezioni = (() => {
       domanda: {
         testo: 'Domani hai una piccola presentazione. Che cosa conviene fare stasera?',
         opzioni: [
-          { testo: 'Rileggere gli appunti tre volte.', perche: 'Sembra di saperli, perché li riconosci. Ma riconoscere non è ricordare.' },
+          { testo: 'Rileggere gli appunti tre volte.', perche: 'Ti sembra di saperli perché li riconosci, ma domani non avrai il foglio davanti.' },
           { testo: 'Chiudere gli appunti e ripetere a voce quello che ricordi, poi controllare.', ok: true, perche: 'Giusto: tiri fuori il ricordo, e scopri che cosa manca.' },
-          { testo: 'Sottolineare le frasi importanti con tre colori.', perche: 'Guardare i colori non allena a ricordare. Chiudi e prova a dire.' }
+          { testo: 'Sottolineare le frasi importanti con tre colori.', perche: 'Guardare i colori non ti aiuta a ricordare. Chiudi e prova a ripetere.' }
         ]
       }
     },
@@ -349,7 +350,7 @@ const Lezioni = (() => {
       punti: [
         ['Non tutto in una sera.', 'Meglio poco per più giorni che tanto in una volta.'],
         ['Allunga le distanze.', 'Domani, poi tra qualche giorno, poi tra settimane. Il ripasso di questo corso fa proprio così.'],
-        ['Più lontano è l’obiettivo, più distanti i ripassi.', 'Per un esame tra una settimana bastano distanze corte. Per ricordare mesi servono distanze lunghe.']
+        ['Se ti serve tra tanto tempo, lascia più giorni in mezzo.', 'Per un esame tra una settimana bastano distanze corte. Per ricordare mesi servono distanze lunghe.']
       ],
       studi: [
         'Una rassegna del 2006 ha raccolto 317 esperimenti: distribuire lo studio nel tempo conta, e la distanza migliore cresce se vuoi ricordare più a lungo.',
@@ -362,7 +363,7 @@ const Lezioni = (() => {
         opzioni: [
           { testo: 'Tre ore di fila l’ultima sera.', perche: 'La mattina dopo qualcosa resta, ma si perde in fretta.' },
           { testo: 'Mezz’ora per sei volte, a giorni distanti.', ok: true, perche: 'Giusto: stesso tempo, ma distribuito.' },
-          { testo: 'Tre ore di fila il primo giorno, e poi basta.', perche: 'In un mese molto svanisce, se non ci torni.' }
+          { testo: 'Tre ore di fila il primo giorno, e poi basta.', perche: 'Se non ci torni più, in un mese ne dimentichi una buona parte.' }
         ]
       }
     },
@@ -371,10 +372,10 @@ const Lezioni = (() => {
         { testo: 'Vuoi ricordare un discorso per la festa di sabato. Oggi è lunedì.', opzioni: [
           { testo: 'Lo leggo dieci volte venerdì sera.', perche: 'Tutto insieme e all’ultimo. Distribuiscilo nella settimana.' },
           { testo: 'Lo ripasso lunedì, martedì, giovedì e venerdì.', ok: true, perche: 'Sì: poche volte, in giorni diversi.' },
-          { testo: 'Lo leggo oggi e non ci torno più.', perche: 'Entro sabato molto svanisce.' }] },
+          { testo: 'Lo leggo oggi e non ci torno più.', perche: 'Entro sabato ne avrai dimenticato una buona parte.' }] },
         { testo: 'Al ripasso del terzo giorno non ricordi una parte. Che cosa fai?', opzioni: [
-          { testo: 'Lascio perdere quella parte.', perche: 'È proprio quella che ha bisogno di te.' },
-          { testo: 'La riguardo e la richiedo presto, domani.', ok: true, perche: 'Giusto: la distanza torna corta, poi cresce di nuovo.' },
+          { testo: 'Lascio perdere quella parte.', perche: 'È proprio quella che devi ripassare.' },
+          { testo: 'La riguardo e domani me la chiedo di nuovo.', ok: true, perche: 'Giusto: la distanza torna corta, poi cresce di nuovo.' },
           { testo: 'Aspetto un mese prima di riguardarla.', perche: 'Troppo tardi: ripartirai quasi da zero.' }] }
       ],
       giorni: [1, 3, 7, 16]
@@ -432,8 +433,8 @@ const Lezioni = (() => {
         testo: 'Al numero 3 (tridente) devi agganciare «pane». Che cosa funziona meglio?',
         opzioni: [
           { testo: 'Il tridente infilza tre pagnotte che saltano e urlano.', ok: true, perche: 'Giusto: piolo e cosa fanno qualcosa insieme.' },
-          { testo: 'Il pane è al numero 3.', perche: 'È solo una frase: non si vede niente.' },
-          { testo: 'Una pagnotta su un tavolo.', perche: 'Qui il tridente non c’è: il gancio si perde.' }
+          { testo: 'Il pane è al numero 3.', perche: 'È solo una frase, non c’è niente da immaginare.' },
+          { testo: 'Una pagnotta su un tavolo.', perche: 'Qui il tridente non c’è, quindi il 3 non ti fa pensare al pane.' }
         ]
       }
     },
@@ -442,7 +443,7 @@ const Lezioni = (() => {
         { n: 0, cosa: 'libro', opzioni: [
           { testo: 'La fiamma della candela scrive parole di fuoco sul libro, che strilla.', ok: true, perche: 'Sì: candela e libro fanno qualcosa insieme.' },
           { testo: 'Il libro è in biblioteca.', perche: 'La candela è sparita. La scena deve stare sul piolo.' },
-          { testo: 'Ripeto: uno, libro. Uno, libro.', perche: 'È ripetere, non immaginare.' }] },
+          { testo: 'Ripeto: uno, libro. Uno, libro.', perche: 'Così stai solo ripetendo.' }] },
         { n: 1, cosa: 'bicicletta', opzioni: [
           { testo: 'C’è un cigno. C’è anche una bicicletta.', perche: 'Sono solo vicini. Falli agire.' },
           { testo: 'Il cigno pedala in bicicletta sull’acqua e fa la linguaccia.', ok: true, perche: 'Sì: strana, in movimento e legata al piolo.' },
@@ -513,23 +514,23 @@ const Lezioni = (() => {
     ],
     teoria: {
       titolo: 'Chiediti perché',
-      didascalia: '«La Torre Eiffel d’estate è più alta.» Perché? Il ferro con il caldo si allunga. Ora il fatto ha un gancio.',
+      didascalia: '«La Torre Eiffel d’estate è più alta.» Perché? Il ferro con il caldo si allunga. Se sai il perché, te lo ricordi meglio.',
       punti: [
         ['Fermati sul fatto.', 'Dopo averlo letto, chiediti: perché è così? Che cosa conosco di simile?'],
         ['Spiegalo con parole tue.', 'Come a un amico. Bastano poche parole, senza copiare la frase.'],
-        ['Controlla.', 'Confronta con una fonte. Una spiegazione inventata e sbagliata si ricorda bene lo stesso: va corretta.']
+        ['Controlla.', 'Cerca la risposta su un libro o su un sito serio. Se la tua spiegazione è sbagliata te la ricordi bene lo stesso, quindi va corretta.']
       ],
       studi: [
-        'Una rassegna del 2013 su dieci tecniche di studio dà al chiedersi perché e allo spiegare a sé stessi un’utilità moderata, cioè media.',
+        'Una rassegna del 2013 ha confrontato dieci tecniche di studio: chiedersi il perché e spiegarsi le cose risultano di utilità media.',
         'La stessa rassegna dice che servono più prove a scuola e con materiali diversi.',
         'Attenzione: funziona meglio se sai già qualcosa dell’argomento. Qui il programma non legge la tua spiegazione: la controlli tu.'
       ],
       fonti: ['dunlosky'],
       domanda: {
-        testo: 'Leggi: «La mela tagliata diventa scura». Qual è il modo migliore per elaborare?',
+        testo: 'Leggi: «La mela tagliata diventa scura». Qual è il modo migliore per ricordarselo?',
         opzioni: [
-          { testo: 'Rileggere la frase cinque volte.', perche: 'Ripetere non collega il fatto a niente.' },
-          { testo: 'Chiedermi perché, rispondere con parole mie e controllare.', ok: true, perche: 'Giusto: il fatto si aggancia a una causa.' },
+          { testo: 'Rileggere la frase cinque volte.', perche: 'Se ripeti e basta, non lo colleghi a niente.' },
+          { testo: 'Chiedermi perché, rispondere con parole mie e controllare.', ok: true, perche: 'Giusto: se sai il perché, il fatto lo ricordi più facilmente.' },
           { testo: 'Copiarla in bella calligrafia.', perche: 'Si può copiare senza pensare.' }
         ]
       }
@@ -577,14 +578,14 @@ const Lezioni = (() => {
       ]
     ],
     teoria: {
-      titolo: 'Mescola, così impari a scegliere',
+      titolo: 'Mescola gli esercizi',
       punti: [
         ['Prima capisci ogni regola.', 'Qualche esercizio uguale di fila serve per cominciare.'],
-        ['Poi mescola.', 'Ogni volta devi chiederti: quale regola serve qui? È la parte che a blocchi salti.'],
-        ['Accetta la fatica.', 'Mescolando sbagli di più durante l’esercizio. Non vuol dire che impari di meno.']
+        ['Poi mescola.', 'Ogni volta devi chiederti: quale regola serve qui? Se fai tanti esercizi uguali di fila, questa domanda non te la fai mai.'],
+        ['Se fai fatica è normale.', 'Mescolando sbagli di più durante l’esercizio. Non vuol dire che impari di meno.']
       ],
       studi: [
-        'Una rassegna del 2013 su dieci tecniche di studio dà alla pratica alternata un’utilità moderata, cioè media.',
+        'Una rassegna del 2013 ha confrontato dieci tecniche di studio: la pratica alternata risulta di utilità media.',
         'La stessa rassegna dice che le ricerche erano ancora agli inizi e che non va bene per tutte le materie.',
         'Attenzione: aiuta soprattutto quando gli argomenti si possono confondere tra loro, come regole simili.'
       ],
@@ -611,7 +612,7 @@ const Lezioni = (() => {
         { testo: 'La parola «metri» compare in tutti e due i problemi di prima. Che cosa ti fa scegliere?', opzioni: [
           { testo: 'Se la cosa sta sul bordo o copre l’interno', ok: true, perche: 'Giusto: guarda che cosa chiede, non le parole che si ripetono.' },
           { testo: 'Il numero più grande', perche: 'I numeri non dicono quale regola serve.' },
-          { testo: 'La regola usata nell’esercizio prima', perche: 'Funziona solo a blocchi. Mescolando inganna.' }] }
+          { testo: 'La regola usata nell’esercizio prima', perche: 'Va bene solo se gli esercizi sono tutti uguali di fila. Se sono mescolati ti fa sbagliare.' }] }
       ]
     },
     usala: { titolo: 'Mescola il tuo studio', testo: 'La prossima volta che ripassi, alterna due o tre cose che si somigliano.',
@@ -631,11 +632,11 @@ const Lezioni = (() => {
       punti: [
         ['Prendi le iniziali.', 'Se formano una parola, sei a posto. Se puoi cambiare l’ordine, cercane uno che aiuta.'],
         ['Oppure fai una frase.', 'Ogni parola della frase comincia con la lettera giusta, nello stesso ordine.'],
-        ['Ripassa parola e lista insieme.', 'La lettera è solo un indizio: la cosa la devi già conoscere.']
+        ['Ripassa parola e lista insieme.', 'La lettera ti aiuta solo se la cosa la conosci già.']
       ],
       studi: [
         'Abbiamo fatto solo una ricerca breve. Le prove sono poche e non tutte uguali.',
-        'In un esperimento del 2019 con un compito a otto passi, chi aveva la sigla ha imparato la sequenza più in fretta. Non ha però fatto chiaramente meno errori.',
+        'In un esperimento del 2019 con un compito a otto passi, chi aveva la sigla ha imparato la sequenza più in fretta. Sugli errori, però, non c’è stata una differenza chiara.',
         'Attenzione: ricordare la sigla non vuol dire aver capito le cose.'
       ],
       fonti: ['radovic'],
@@ -650,7 +651,7 @@ const Lezioni = (() => {
     },
     guidato: {
       parola: { lista: ['biglietto', 'ombrello', 'chiavi', 'cappello', 'acqua'], sigla: 'BOCCA' },
-      frase: { lista: ['sale', 'olio', 'limoni', 'erbe'], idea: 'Sono Ore Liete, Evviva' }
+      frase: { lista: ['burro', 'latte', 'patate', 'cipolle'], idea: 'Bruno Legge Per Carla' }
     },
     // ogni gruppo: cose e una frase di esempio con le stesse iniziali
     gioco: [
@@ -661,13 +662,13 @@ const Lezioni = (() => {
       ],
       [
         [[['pane', 'olio', 'miele', 'arance', 'noci', 'tonno'], 'Poi Oggi Mangio A Napoli, Tranquillo']],
-        [[['farina', 'uova', 'biscotti', 'sale', 'latte', 'carote'], 'Fa Un Bel Sole La Collina']],
+        [[['farina', 'uova', 'biscotti', 'sale', 'latte', 'carote'], 'Fuori Un Bambino Salta La Corda']],
         [[['sapone', 'chiavi', 'ombrello', 'libro', 'torcia', 'acqua'], 'Sono Contento: Oggi La Torta Arriva']]
       ],
       [
-        [[['penna', 'agenda', 'chiavi', 'occhiali', 'telefono'], 'Piero Aspetta Con Ombrello Teso'], [['banana', 'riso', 'uva', 'miele', 'sedano'], 'Buongiorno Rosa, Usciamo Ma Subito']],
+        [[['penna', 'agenda', 'chiavi', 'occhiali', 'telefono'], 'Papà Arriva Con Otto Torte'], [['banana', 'riso', 'uva', 'miele', 'sedano'], 'Buongiorno Rosa, Usciamo Ma Subito']],
         [[['tovaglia', 'forchette', 'bicchieri', 'piatti', 'candele'], 'Tre Fate Ballano Per Casa'], [['pennello', 'vernice', 'scala', 'martello', 'chiodi'], 'Poi Vado Solo Ma Contento']],
-        [[['limoni', 'noci', 'carote', 'pere', 'zucchine'], 'La Nonna Cucina Per Zio'], [['calzini', 'maglione', 'sciarpa', 'guanti', 'berretto'], 'Con Molta Sorpresa Gioco Bene']]
+        [[['limoni', 'noci', 'carote', 'pere', 'zucchine'], 'La Nonna Cucina Per Zio'], [['calzini', 'maglione', 'sciarpa', 'guanti', 'berretto'], 'Carlo Mangia Sempre Gelato Buono']]
       ]
     ],
     usala: { titolo: 'La tua sigla', testo: 'Scegli una lista vera e breve: cose da fare, da portare, punti di un discorso.' }
@@ -687,14 +688,14 @@ const Lezioni = (() => {
       { testo: 'Strana, con le due cose che fanno qualcosa insieme', ok: true, perche: 'Giusto: azione e stranezza tengono unito l’anello.' },
       { testo: 'Con tutte le parole della lista insieme', perche: 'Troppa roba. Si uniscono due parole alla volta.' }] },
     'link-storia': { tecnica: 'link', tipo: 'lista', parole: ['bicicletta', 'orologio', 'albero', 'telefono', 'corona'], domanda: 'La storia comincia con il pesce. Quali sono le altre cinque parole?', aiuto: 'Il pesce pedala. Le ruote suonano. Qualcosa cresce, squilla e comanda.' },
-    'link-rotto': { tecnica: 'link', tipo: 'scelta', domanda: 'Ti sei bloccato: dopo «valigia» non ricordi più niente. Che cosa conviene fare?', opzioni: [
+    'link-rotto': { tecnica: 'link', tipo: 'scelta', domanda: 'Arrivi a «valigia» e poi non ricordi più niente. Che cosa conviene fare?', opzioni: [
       { testo: 'Rifare quella scena, più strana di prima', ok: true, perche: 'Giusto: si è rotto un solo anello, ripari solo quello.' },
-      { testo: 'Ripetere tutta la lista venti volte', perche: 'Costa fatica e non ripara l’anello rotto. Cambia la scena.' },
-      { testo: 'Togliere «valigia» dalla lista', perche: 'La parola non ha colpa: era debole la scena.' }] },
+      { testo: 'Ripetere tutta la lista venti volte', perche: 'Fai tanta fatica e l’anello resta rotto. Cambia la scena.' },
+      { testo: 'Togliere «valigia» dalla lista', perche: 'La parola va bene. Cambia la scena, che era troppo normale.' }] },
     'link-mia': { tecnica: 'link', tipo: 'mia', domanda: 'La tua lista: che cosa c’era?' },
     'chunking-perche': { tecnica: 'chunking', tipo: 'scelta', domanda: 'Chunking: quando un blocco aiuta di più?', opzioni: [
       { testo: 'Quando è il più lungo possibile', perche: 'Un blocco lungo torna a essere difficile. Meglio 2, 3 o 4 cifre.' },
-      { testo: 'Quando è corto e mi ricorda qualcosa che so già', ok: true, perche: 'Giusto: quello che conosci già pesa meno.' },
+      { testo: 'Quando è corto e mi ricorda qualcosa che so già', ok: true, perche: 'Giusto: quello che conosci già si ricorda meglio.' },
       { testo: 'Quando contiene una cifra sola', perche: 'Così non hai raggruppato niente.' }] },
     'chunking-numero': { tecnica: 'chunking', tipo: 'numero', blocchi: ['1861', '1946', '1492'], domanda: 'Scrivi il numero di dodici cifre della lezione. Erano tre date.', numero: '186119461492', aiuto: 'Unità d’Italia, scelta della Repubblica, Colombo in America.' },
     'chunking-spesa': { tecnica: 'chunking', tipo: 'scelta', domanda: 'Hai dodici cose da comprare. Come usi il chunking?', opzioni: [
@@ -722,14 +723,14 @@ const Lezioni = (() => {
       { testo: 'Uno ciascuna', perche: 'Le vocali non contano: contano le consonanti.' },
       { testo: 'Zero, cioè la cifra 0', perche: 'Lo 0 è il suono S o Z. Le vocali non valgono nessuna cifra.' }] },
     'richiamo-come': { tecnica: 'richiamo', tipo: 'scelta', domanda: 'Richiamo attivo: che cosa vuol dire?', opzioni: [
-      { testo: 'Rileggere molte volte', perche: 'Rileggere fa riconoscere, non ricordare.' },
+      { testo: 'Rileggere molte volte', perche: 'Rileggendo riconosci le cose, ma senza il foglio non ti vengono in mente.' },
       { testo: 'Provare a ricordare prima di guardare la risposta', ok: true, perche: 'Giusto: tiri fuori il ricordo con la tua testa.' },
       { testo: 'Farsi leggere il testo da qualcuno', perche: 'Ascolti soltanto. Prova tu a dire la risposta.' }] },
     'richiamo-isola': { tecnica: 'richiamo', tipo: 'lista', parole: ['uovo', 'strada', 'treno', 'finestra'], domanda: 'Lingua dell’isola: che cosa vogliono dire bimo, sarpa, cuvo e lenda?', aiuto: 'Si mangia; ci si cammina; va sui binari; ci si affaccia.' },
     'richiamo-errore': { tecnica: 'richiamo', tipo: 'scelta', domanda: 'Ti interroghi e sbagli. Che cosa significa?', opzioni: [
       { testo: 'Che il metodo non funziona per me', perche: 'Sbagliare è normale e ti dice dove lavorare.' },
-      { testo: 'Che hai trovato che cosa ripassare', ok: true, perche: 'Giusto: controlla la risposta e riprova più tardi.' },
-      { testo: 'Che conviene solo rileggere', perche: 'Rileggere nasconde i buchi. Meglio controllare e richiedersela.' }] },
+      { testo: 'Che adesso so che cosa ripassare', ok: true, perche: 'Giusto: controlla la risposta e riprova più tardi.' },
+      { testo: 'Che conviene solo rileggere', perche: 'Se rileggi e basta non ti accorgi di cosa ti manca. Controlla, poi rifatti la domanda.' }] },
     'richiamo-mie': { tecnica: 'richiamo', tipo: 'coppie', domanda: 'Le tue domande' },
     'dilazionata-quando': { tecnica: 'dilazionata', tipo: 'scelta', domanda: 'Ripetizione dilazionata: come si mettono i ripassi?', opzioni: [
       { testo: 'Tutti lo stesso giorno', perche: 'Così è tutto insieme: si dimentica in fretta.' },
@@ -737,11 +738,11 @@ const Lezioni = (() => {
       { testo: 'Solo quando hai già dimenticato tutto', perche: 'Meglio tornarci prima, quando un po’ ricordi ancora.' }] },
     'dilazionata-sbaglio': { tecnica: 'dilazionata', tipo: 'scelta', domanda: 'Al ripasso non ricordi una cosa. Quando la rivedi?', opzioni: [
       { testo: 'Presto, per esempio domani', ok: true, perche: 'Giusto: la distanza torna corta.' },
-      { testo: 'Tra due mesi', perche: 'Troppo tardi per una cosa che vacilla.' },
+      { testo: 'Tra due mesi', perche: 'È troppo tardi, se già adesso non te la ricordi.' },
       { testo: 'Mai', perche: 'Allora va persa. Rivedila presto.' }] },
     'dilazionata-meta': { tecnica: 'dilazionata', tipo: 'scelta', domanda: 'Vuoi ricordare una cosa per un anno. I ripassi saranno…', opzioni: [
-      { testo: 'Più distanti che per un esame tra una settimana', ok: true, perche: 'Giusto: più lontano è l’obiettivo, più lunghe le distanze.' },
-      { testo: 'Tutti nella prima settimana', perche: 'Poi per mesi non la rivedi, e svanisce.' },
+      { testo: 'Più distanti che per un esame tra una settimana', ok: true, perche: 'Giusto: se ti serve a lungo, i ripassi sono più distanti.' },
+      { testo: 'Tutti nella prima settimana', perche: 'Poi per mesi non la rivedi, e la dimentichi.' },
       { testo: 'Uno solo, alla fine dell’anno', perche: 'Arriva troppo tardi.' }] },
     'dilazionata-mie': { tecnica: 'dilazionata', tipo: 'coppie', domanda: 'Le tue domande da non dimenticare' },
     'pioli-forma': { tecnica: 'pioli', tipo: 'scelta', domanda: 'Pioli: quale oggetto è il numero 7?', opzioni: [
@@ -756,10 +757,10 @@ const Lezioni = (() => {
     'pioli-mia': { tecnica: 'pioli', tipo: 'mia', domanda: 'La tua lista sui pioli: che cosa c’era?' },
     'elaborazione-come': { tecnica: 'elaborazione', tipo: 'scelta', domanda: 'Elaborazione: che cosa fai dopo aver letto un fatto?', opzioni: [
       { testo: 'Lo rileggo finché mi stanco', perche: 'Rileggere non lo collega a niente.' },
-      { testo: 'Mi chiedo perché e lo spiego con parole mie', ok: true, perche: 'Giusto: il fatto si aggancia a una causa.' },
+      { testo: 'Mi chiedo perché e lo spiego con parole mie', ok: true, perche: 'Giusto: se sai il perché, il fatto lo ricordi più facilmente.' },
       { testo: 'Lo sottolineo', perche: 'Sottolineare da solo non fa pensare.' }] },
-    'elaborazione-controllo': { tecnica: 'elaborazione', tipo: 'scelta', domanda: 'Hai trovato da solo un «perché». Che cosa fai?', opzioni: [
-      { testo: 'Lo controllo con una fonte', ok: true, perche: 'Giusto: una spiegazione sbagliata si ricorda bene lo stesso.' },
+    'elaborazione-controllo': { tecnica: 'elaborazione', tipo: 'scelta', domanda: 'Ti è venuto in mente un «perché». Che cosa fai?', opzioni: [
+      { testo: 'Lo controllo su un libro o su un sito serio', ok: true, perche: 'Giusto: una spiegazione sbagliata si ricorda bene lo stesso.' },
       { testo: 'Lo tengo così: l’ho pensato io', perche: 'Potrebbe essere sbagliato. Meglio controllare.' },
       { testo: 'Lo dimentico e rileggo il fatto', perche: 'La spiegazione aiuta, se è giusta.' }] },
     'elaborazione-mie': { tecnica: 'elaborazione', tipo: 'coppie', domanda: 'I tuoi «perché»' },
@@ -773,7 +774,7 @@ const Lezioni = (() => {
       { testo: '(6 + 4) ÷ 2', perche: 'Quella è la media.' }] },
     'alternata-errori': { tecnica: 'alternata', tipo: 'scelta', domanda: 'Mescolando gli esercizi sbagli un po’ di più. Che cosa vuol dire?', opzioni: [
       { testo: 'È normale: la scelta della regola costa fatica', ok: true, perche: 'Giusto: controlla e continua.' },
-      { testo: 'Che conviene fare solo un tipo', perche: 'Tornare a blocchi nasconde la difficoltà.' },
+      { testo: 'Che conviene fare solo un tipo', perche: 'Così sembra più facile, ma non impari a scegliere.' },
       { testo: 'Che non puoi impararle insieme', perche: 'Si può: serve pratica.' }] },
     'acronimi-come': { tecnica: 'acronimi', tipo: 'scelta', domanda: 'Acronimi: che cosa devono rispettare le parole della frase?', opzioni: [
       { testo: 'Le iniziali della lista, nello stesso ordine', ok: true, perche: 'Giusto: ogni parola è un indizio.' },

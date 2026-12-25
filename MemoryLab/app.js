@@ -48,17 +48,17 @@
 
   function prossimaCosa() {
     const due = Dati.daFare(S);
-    if (!S.prova) return { occhiello: 'Si comincia da qui', titolo: 'Quante parole ricordi?', testo: 'Dodici parole, nessun trucco. Bastano tre minuti. Serve solo a sapere da dove parti.', bottone: 'Inizia la prova', dove: 'prova', disegno: true };
-    if (due.length) return { occhiello: 'Prima di tutto', titolo: 'Ripasso del giorno', testo: `${due.length === 1 ? 'C’è una carta' : `Ci sono ${due.length} carte`} da ricordare. Ripassare adesso, un attimo prima di dimenticare, è ciò che fa durare il ricordo.`, bottone: 'Fai il ripasso', dove: 'ripasso' };
+    if (!S.prova) return { occhiello: 'Si comincia da qui', titolo: 'Quante parole ricordi?', testo: 'Leggi dodici parole e provi a ricordarle. Ci vogliono tre minuti, e così sappiamo da dove parti.', bottone: 'Inizia la prova', dove: 'prova', disegno: true };
+    if (due.length) return { occhiello: 'Prima di tutto', titolo: 'Ripasso del giorno', testo: `${due.length === 1 ? 'C’è una carta' : `Ci sono ${due.length} carte`} da ricordare. Se ripassi adesso, prima di dimenticare, il ricordo dura di più.`, bottone: 'Fai il ripasso', dove: 'ripasso' };
     const id = Dati.PRONTE.find(t => !S.tecniche[t].completata);
     if (id) {
       const t = S.tecniche[id], x = L.tecnica(id);
-      return t.passo ? { occhiello: `Passo ${t.passo + 1} di 6: ${L.PASSI[t.passo]}`, titolo: x.nome, testo: 'Riprendi da dove eri rimasto.', bottone: 'Continua la lezione', dove: 'lezione-' + id }
+      return t.passo ? { occhiello: `Passo ${t.passo + 1} di 6: ${L.PASSI[t.passo]}`, titolo: x.nome, testo: 'Riprendi da dove avevi lasciato.', bottone: 'Continua la lezione', dove: 'lezione-' + id }
         : { occhiello: 'La prossima lezione', titolo: x.nome, testo: x.breve + ' Sei passi, circa quindici minuti. Puoi fermarti quando vuoi.', bottone: 'Inizia la lezione', dove: 'lezione-' + id };
     }
-    if (!S.finale) return { occhiello: 'Dieci nodi fatti', titolo: 'Prova finale', testo: 'Dodici parole nuove, con lo stesso tempo della prima prova. Puoi usare le tecniche che vuoi.', bottone: 'Vai alla prova finale', dove: 'finale' };
+    if (!S.finale) return { occhiello: 'Dieci lezioni fatte', titolo: 'Prova finale', testo: 'Dodici parole nuove, con lo stesso tempo della prima prova. Puoi usare le tecniche che vuoi.', bottone: 'Vai alla prova finale', dove: 'finale' };
     const d = Dati.prossimaData(S);
-    return { occhiello: 'Per oggi hai finito', titolo: 'Il nodo tiene', testo: `Le dieci lezioni e la prova finale sono fatte. ${d ? `Il prossimo ripasso è ${fraGiorni(d)}.` : ''} Intanto puoi allenarti con parole nuove.`, bottone: 'Allenati con un gioco', dove: 'lezione-link-gioco', disegno: true };
+    return { occhiello: 'Per oggi hai finito', titolo: 'Hai finito il corso', testo: `Le dieci lezioni e la prova finale sono fatte. ${d ? `Il prossimo ripasso è ${fraGiorni(d)}.` : ''} Intanto puoi allenarti con parole nuove.`, bottone: 'Allenati con un gioco', dove: 'lezione-link-gioco', disegno: true };
   }
 
   function percorso() {
@@ -82,7 +82,7 @@
       azioni(secondo('Scarica la copia', () => { scarica(); percorso(); }), h('button.testo', { type: 'button', onclick: () => { S.copiaRimandata = Dati.oggi(); salva(); percorso(); } }, 'Ricordamelo domani')));
     box.replaceChildren(h('div.casa', {}, h('div.colonna', {}, eroe, numeri,
       h('p.piccolo', {}, s.totale ? `Giorni di allenamento in tutto: ${s.totale}. Serie più lunga: ${s.migliore}. ` : '', 'Se salti un giorno non perdi niente.'), copia),
-      h('section', { 'aria-labelledby': 'tit-mappa' }, h('h2', { id: 'tit-mappa' }, 'Il filo del corso'), h('p.piccolo', {}, 'Dieci tecniche, un nodo alla volta, e una prova alla fine.'), mappa)));
+      h('section', { 'aria-labelledby': 'tit-mappa' }, h('h2', { id: 'tit-mappa' }, 'Il filo del corso'), h('p.piccolo', {}, 'Sono dieci tecniche, da imparare una per volta. Alla fine c’è una prova.'), mappa)));
     window.scrollTo(0, 0); titolo.focus({ preventScroll: true });
   }
 
@@ -91,7 +91,7 @@
   const finaleAperta = () => fatte() === Dati.PRONTE.length;
   function nodoFinale() {
     const aperta = S.finale || finaleAperta();
-    const corpo = [h('span.nome', {}, 'Prova finale'), h('span.breve', {}, 'Altre dodici parole, per vedere la strada fatta.'),
+    const corpo = [h('span.nome', {}, 'Prova finale'), h('span.breve', {}, 'Altre dodici parole, per vedere se adesso ne ricordi di più.'),
       h('span.stato', {}, S.finale ? 'Fatta. Rivedi o rifalla' : aperta ? 'Pronta' : `Si apre con tutte le lezioni: ${fatte()} su ${Dati.PRONTE.length}`)];
     return h('li', { class: ['fine', aperta ? 'pronta' : 'arrivo', S.finale ? 'fatta' : ''].join(' ') }, h('span.nodo', { 'aria-hidden': 'true' }, S.finale ? '✓' : '⚑'),
       aperta ? h('a.tappa', { href: '#finale' }, corpo) : h('div.tappa', {}, corpo));
@@ -121,7 +121,7 @@
       h('ol.elenco', {}, h('li', {}, S.senzaTempo ? 'Guardi 12 parole, con calma.' : 'Guardi 12 parole, per 2 minuti al massimo.'), h('li', {}, 'Fai due piccoli calcoli.'), h('li', {}, 'Scrivi le parole che ricordi, in qualsiasi ordine.')),
       azioni(primo('Mostrami le parole', via)));
     if (!S.finale) return intro();
-    mostra(box, 'La strada che hai fatto', confrontoFinale(), azioni(primo('Rifai la prova', intro), secondo('Torna al percorso', () => vai('percorso'))));
+    mostra(box, 'Prima e dopo il corso', confrontoFinale(), azioni(primo('Rifai la prova', intro), secondo('Torna al percorso', () => vai('percorso'))));
   }
 
   // ---- parole: guarda, calcola, scrivi, risultato
@@ -136,17 +136,17 @@
   function prova() {
     const box = cornice('Prova iniziale', 'blu', { titolo: 'Prova iniziale' });
     if (S.prova) {
-      mostra(box, 'La tua prova iniziale', h('p.voto', {}, h('strong', {}, String(S.prova.giuste)), ` su ${S.prova.totale}`),
+      mostra(box, 'La tua prova iniziale', UI.voto(S.prova.giuste, S.prova.totale),
         h('p.guida', {}, `Fatta il ${dataBella(S.prova.data)}. Resta salvata: alla fine del corso la confronterai con una lista nuova.`), azioni(primo('Torna al percorso', () => vai('percorso'))));
       return;
     }
-    mostra(box, 'Dodici parole, a modo tuo', h('p.guida', {}, 'Non serve essere bravi: è il punto di partenza.'),
+    mostra(box, 'Dodici parole, a modo tuo', h('p.guida', {}, 'Non importa quante ne ricordi, serve solo a vedere da dove parti.'),
       h('ol.elenco', {}, h('li', {}, S.senzaTempo ? 'Guardi 12 parole, con calma.' : 'Guardi 12 parole, per 2 minuti al massimo.'), h('li', {}, 'Fai due piccoli calcoli.'), h('li', {}, 'Scrivi le parole che ricordi, in qualsiasi ordine.')),
       azioni(primo('Mostrami le parole', () => {
         const lista = L.PROVA[S.visteProva % 2]; S.visteProva++; salva();
         giroParole(box, lista, { titolo: 'Guarda queste parole', testo: 'Ricordale come faresti di solito. Non scriverle.' }, (r, salvare) => {
           S.prova = salvare; const p = premia(quota(r, 100));
-          G.esitoParole(box, { titolo: 'Ecco il tuo punto di partenza', lista, r, nota: 'Non è un voto. Dimenticarne molte, senza una tecnica, è normale.', extra: premio(p), avanti: azioni(primo('Vai alla prima lezione', () => vai('lezione-link'))) });
+          G.esitoParole(box, { titolo: 'Ecco il tuo punto di partenza', lista, r, nota: 'Non è un voto. Senza una tecnica è normale dimenticarne molte.', extra: premio(p), avanti: azioni(primo('Vai alla prima lezione', () => vai('lezione-link'))) });
         });
       })));
   }
@@ -168,7 +168,7 @@
   function riepilogo(id) {
     const t = S.tecniche[id], x = L.tecnica(id), box = cornice(x.nome, colore(id), { titolo: x.nome });
     const voce = (ok, testo) => h('li', { class: ok ? 'si' : 'no' }, h('span.segno', { 'aria-hidden': 'true' }, ok ? '★' : '☆'), testo, h('span.solo-voce', {}, ok ? ': presa' : ': da prendere'));
-    mostra(box, x.nome, segniStelle(contaStelle(t), true),
+    mostra(box, x.nome, UI.spiegaDisegno(id), h('p.guida', {}, x.breve), segniStelle(contaStelle(t), true),
       h('ul.corrette.larga', {}, voce(t.stelle.teoria, 'Teoria capita'), voce(t.stelle.gioco, 'Almeno 7 su 10 al livello 3 del gioco'), voce(t.stelle.ripasso, 'Un ripasso riuscito, almeno una settimana dopo la lezione')),
       t.record && h('p.guida', {}, `Il tuo record al livello 3: ${t.record.giuste} su ${t.record.totale}.`),
       azioni(primo('Gioca ancora', () => vai(`lezione-${id}-gioco`)), secondo('Usala di nuovo oggi', () => vai(`lezione-${id}-usala`))),
@@ -179,7 +179,7 @@
     // 1. sfida
     (id, box) => {
       const d = L[id].sfida, t = S.tecniche[id], C = Corsi[id];
-      mostra(box, d.titolo, h('p.guida', {}, d.testo), azioni(primo('Sono pronto', () => {
+      mostra(box, d.titolo, UI.spiegaDisegno(id), h('p.guida', {}, d.testo), azioni(primo('Sono pronto', () => {
         if (C) {
           const giro = t.visteSfida++; salva();
           C.sfida(box, giro, secondi, (r, sec, mostraEsito) => {
@@ -199,7 +199,7 @@
             G.scriviNumero(box, { titolo: 'Che numero era?', n: 12, fine: scritto => {
               const r = Risposte.numero(scritto, numero);
               t.sfida = { giuste: r.giuste, totale: 12, ordine: 0, secondi: sec, data: Dati.oggi() }; passoFatto(id, 0); const p = premia(quota(r, 100));
-              G.esitoNumero(box, { titolo: 'La tua sfida', numero, r, nota: 'Dodici cifre tutte insieme sono tante per chiunque. Vediamo come renderle poche.', extra: premio(p), avanti: azioni(continua(id, 'Impara la tecnica')) });
+              G.esitoNumero(box, { titolo: 'La tua sfida', numero, r, nota: 'Dodici cifre tutte insieme sono tante per chiunque. Adesso vediamo come farle diventare poche.', extra: premio(p), avanti: azioni(continua(id, 'Impara la tecnica')) });
             } }) });
         }
       })));
@@ -209,13 +209,13 @@
       const d = L[id].teoria, x = L.tecnica(id), t = S.tecniche[id];
       const esempio = Corsi[id] ? Corsi[id].esempio(d) : id === 'link'
         ? h('figure.scena', {}, h('div.fila', {}, d.esempio.map(([p, e], i) => [i > 0 && disegno('<svg class="filetto" viewBox="0 0 90 40" aria-hidden="true"><path d="M2 20C18 2 28 4 34 18S52 42 46 22 62 0 88 20"/></svg>'), h('div', {}, UI.figura(e), h('span', {}, p))])), h('figcaption', {}, d.didascalia))
-        : h('figure.scena', {}, h('p.numero', {}, '393275140826'), h('p.freccia', { 'aria-hidden': 'true' }, '↓'), h('div.blocchi.fermi', {}, ['393', '275', '140', '826'].map(b => h('div.blocco', {}, h('span', {}, b)))), h('figcaption', {}, 'Le cifre sono le stesse. Ma i pezzi da tenere a mente sono 4, non 12.'));
+        : h('figure.scena', {}, h('p.numero', {}, '393275140826'), h('p.freccia', { 'aria-hidden': 'true' }, '↓'), h('div.blocchi.fermi', {}, ['393', '275', '140', '826'].map(b => h('div.blocco', {}, h('span', {}, b)))), h('figcaption', {}, 'Le cifre sono sempre quelle, ma adesso i pezzi da tenere a mente sono 4 invece di 12.'));
       mostra(box, d.titolo, esempio, h('ol.regole', {}, d.punti.map(([a, b]) => h('li', {}, h('strong', {}, a), ' ', b))),
         azioni(primo(ripeti ? 'Rifai la domanda' : 'Ho capito, fammi una domanda', () => G.scelta(box, { titolo: d.domanda.testo, opzioni: d.domanda.opzioni, fine: () => {
           if (!t.stelle.teoria) t.stelle.teoria = Dati.oggi();
           const nuovo = t.passo === 1; passoFatto(id, 1); const p = nuovo ? premia(50) : 0; salva();
           if (ripeti) return vai('lezione-' + id);
-          mostra(box, 'Prima stella!', h('p.stella-grande', { 'aria-hidden': 'true' }, '★'), h('p.guida', {}, 'La teoria c’è. Adesso proviamo insieme, un passo alla volta.'), premio(p), azioni(continua(id, 'Proviamo insieme')));
+          mostra(box, 'Prima stella!', h('p.stella-grande', { 'aria-hidden': 'true' }, '★'), h('p.guida', {}, 'La teoria l’hai fatta. Adesso proviamo insieme.'), premio(p), azioni(continua(id, 'Proviamo insieme')));
         } }))),
         h('details', {}, h('summary', {}, 'Funziona davvero? Cosa dicono gli studi'),
           h('p', {}, h('strong', {}, `Efficacia: ${x.stima}% (stima).`), ' È una nostra opinione per confrontare le tecniche tra loro, non il risultato di uno studio.'),
@@ -249,8 +249,8 @@
         const scene = () => ['Il pesce pedala e schizza acqua.', 'La bicicletta ha due orologi al posto delle ruote.', ...t.frasi];
         const ripercorri = () => mostra(box, 'Riguarda la tua storia', h('p.guida', {}, 'Leggila una volta, lentamente, e guarda ogni scena. Poi la rifai senza leggere.'),
           h('ol.regole', {}, scene().map((s, i) => h('li', {}, h('strong', {}, `${P[i][0]} → ${P[i + 1][0]}. `), s))), azioni(primo('Provo senza leggere', ricorda)));
-        const ricorda = () => G.ordina(box, { titolo: 'Segui il filo', parole: P, fine: r => finito(r.giuste === 6 ? 'La catena tiene!' : 'La catena c’è',
-          r.giuste === 6 ? 'Sei parole in ordine, senza ripeterle nemmeno una volta. Ha lavorato la storia.' : `${r.giuste} su 6 al primo colpo. Dove ti sei fermato, la scena era troppo debole: è il segnale che va rifatta più strana.`) });
+        const ricorda = () => G.ordina(box, { titolo: 'Segui il filo', parole: P, fine: r => finito(r.giuste === 6 ? 'La catena tiene!' : 'Manca qualche anello',
+          r.giuste === 6 ? 'Hai ricordato sei parole in ordine senza ripeterle nemmeno una volta. È merito della storia.' : `${r.giuste} su 6 al primo colpo. Nel punto in cui hai esitato la scena era troppo normale. Rifalla più strana.`) });
         scegli(0);
       } else {
         const d = L.chunking.guidato;
@@ -260,7 +260,7 @@
             G.esitoNumero(box, { titolo: r.giuste === 12 ? 'Dodici cifre, tutte giuste' : 'Quasi tutto', numero: d.numero, r, blocchi: ['1861', '1946', '1492'], avanti: azioni(primo('Prova con la spesa', () => G.gruppi(box, { nomi: d.gruppi, cose: d.spesa, fine: () => finito('Da nove a tre', 'Al supermercato pensi «frutta, colazione, bagno». Ogni gruppo ti riporta le sue tre cose.') }))) });
           } });
           const s = d.significati[i];
-          G.scelta(box, { titolo: s.testo, testo: 'Un blocco con un significato pesa meno.', prima: h('div.blocchi.fermi', {}, ['1861', '1946', '1492'].map((x, k) => h(k === i ? 'div.blocco.attivo' : 'div.blocco', {}, h('span', {}, x)))), opzioni: s.opzioni, fine: () => significato(i + 1) });
+          G.scelta(box, { titolo: s.testo, testo: 'Un blocco che ti dice qualcosa si ricorda più facilmente.', prima: h('div.blocchi.fermi', {}, ['1861', '1946', '1492'].map((x, k) => h(k === i ? 'div.blocco.attivo' : 'div.blocco', {}, h('span', {}, x)))), opzioni: s.opzioni, fine: () => significato(i + 1) });
         };
         G.blocchi(box, { titolo: 'Dividi il numero', testo: 'Tocca la cifra dove vuoi che cominci un blocco nuovo. Fai blocchi da 2, 3 o 4 cifre. Tocca di nuovo per riunire.', numero: d.numero, secondi: 0, obbligo: true, bottone: 'Vanno bene così', fine: b => {
           const date = b.join() === '1861,1946,1492';
@@ -303,7 +303,7 @@
           G.storia(box, { parole, fine: () => G.ordina(box, { titolo: `Livello ${n + 1}: rimetti in ordine`, parole, fine: r => {
             const d = dopo(r, chiudi(r));
             mostra(box, r.giuste === r.totale ? 'Catena perfetta' : 'Livello finito', h('p.voto', {}, h('strong', {}, String(r.giuste)), ` su ${r.totale} al primo colpo`),
-              h('p.guida', {}, r.giuste === r.totale ? 'Nessun anello rotto. Il prossimo passo è un po’ più lungo.' : 'Dove hai esitato, la scena era debole. Non serve ripetere di più: serve una scena più strana.'), d.extra, d.avanti);
+              h('p.guida', {}, r.giuste === r.totale ? 'Nessun anello rotto. Il prossimo passo è un po’ più lungo.' : 'Dove hai esitato la scena era troppo normale. Ripetere non basta, cambiala con una più strana.'), d.extra, d.avanti);
           } }) });
         } else if (id === 'link') {
           const lista = L.LINK_GIOCO[2][giro % 3];
@@ -338,7 +338,7 @@
       mostra(box, d > 0 ? `${d} ${cosa} in più` : d === 0 ? 'Come prima, per ora' : 'Questa volta meno di prima',
         h('div.confronto', {}, riga('Prima, a modo tuo', a, 'barra-prima'), riga('Dopo, con la tecnica', b, 'barra-dopo')),
         h('p.guida', {}, C ? (d > 0 ? C.meglio : C.uguale) : d > 0 ? 'Bel passo avanti. Con un po’ di pratica le immagini arrivano più in fretta.' : id === 'link' ? 'Capita spesso all’inizio: inventare scene chiede attenzione. Dopo qualche lista diventa più veloce.' : 'Capita spesso all’inizio: cercare un senso ai blocchi chiede attenzione. Dopo qualche numero diventa più veloce.'),
-        h('p.nota', {}, `Un solo confronto non è una misura scientifica. ${C ? C.diverso : id === 'link' ? 'Le parole erano diverse ma dello stesso tipo' : 'I numeri erano diversi ma fatti con le stesse regole'}; contano però anche la fortuna, la stanchezza e il fatto che la seconda volta sei già più allenato.`),
+        h('p.nota', {}, `Un solo confronto non è una misura scientifica. ${C ? C.diverso : id === 'link' ? 'Le parole erano diverse ma dello stesso tipo' : 'I numeri erano diversi ma fatti con le stesse regole'}; contano però anche la fortuna, la stanchezza e il fatto che la seconda volta hai già fatto un po’ di pratica.`),
         azioni(primo(ripeti ? 'Torna alla lezione' : 'Usala oggi', fatto)));
     },
     // 6. usala oggi
@@ -348,7 +348,7 @@
         if (ripeti) { salva(); return vai('lezione-' + id); }
         t.passo = 6; t.completata = Dati.oggi(); Dati.aggiungiCarte(S, id); const p = premia(50);
         const altra = Dati.PRONTE.find(k => !S.tecniche[k].completata);
-        mostra(box, 'Nodo fatto', segniStelle(contaStelle(t), true), premio(p),
+        mostra(box, 'Lezione finita', UI.spiegaDisegno(id), segniStelle(contaStelle(t), true), premio(p),
           h('p.guida', {}, `Hai finito ${L.tecnica(id).nome}. Domani troverai le prime carte nel ripasso: bastano due minuti, e servono a non dimenticare.`),
           h('p.piccolo', {}, 'La terza stella arriva con un ripasso riuscito, almeno una settimana dopo.'),
           azioni(primo('Torna al percorso', () => vai('percorso')), altra && secondo(`Inizia ${L.tecnica(altra).nome}`, () => vai('lezione-' + altra))));
@@ -374,7 +374,7 @@
     if (!da.length) {
       const box = cornice('Ripasso', 'viola'), d = Dati.prossimaData(S);
       if (!d) return mostra(box, 'Il ripasso si riempie da solo', h('p.guida', {}, 'Quando finisci una lezione, le cose importanti arrivano qui. Le rivedi dopo 1 giorno, poi dopo 3, 7, 16 e 35.'), azioni(primo('Vai al percorso', () => vai('percorso'))));
-      return mostra(box, 'Oggi niente ripasso', h('p.guida', {}, `Il prossimo è ${fraGiorni(d)}, il ${dataBella(d)}. Aspettare fa parte del metodo: ricordare con un po’ di fatica rinforza la memoria.`), calendario(), azioni(primo('Vai al percorso', () => vai('percorso'))));
+      return mostra(box, 'Oggi niente ripasso', h('p.guida', {}, `Il prossimo è ${fraGiorni(d)}, il ${dataBella(d)}. L’attesa c’è apposta, perché se fai un po’ di fatica a ricordare poi ricordi meglio.`), calendario(), azioni(primo('Vai al percorso', () => vai('percorso'))));
     }
     const box = cornice('Ripasso', 'viola', { titolo: 'Ripasso del giorno' }), esiti = [];
     let punti = 0, stelle = 0;
@@ -402,7 +402,7 @@
     };
     const fine = () => {
       const buone = esiti.filter(e => e[1] !== 'male').length;
-      mostra(box, 'Ripasso finito', h('p.voto', {}, h('strong', {}, String(buone)), ` su ${esiti.length}`), premio(punti),
+      mostra(box, 'Ripasso finito', UI.voto(buone, esiti.length), premio(punti),
         stelle > 0 && h('p.guida', {}, `★ ${stelle === 1 ? 'Hai preso la stella' : `Hai preso ${stelle} stelle`} del ripasso: dopo una settimana te ne ricordi ancora.`),
         h('ul.date', {}, esiti.map(([d, e, g]) => h('li', {}, h('span', {}, d), h('strong', {}, e === 'male' ? 'domani' : `tra ${plurale(g, 'giorno', 'giorni')}`)))), azioni(primo('Torna al percorso', () => vai('percorso'))));
     };

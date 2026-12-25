@@ -1,7 +1,7 @@
 'use strict';
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...n) { while (this.lastChild) this.lastChild.remove(); this.append(...n); }; // browser vecchi
 /* Parti comuni delle app Lab: elementi, salvataggio, menu, copia di sicurezza.
    Ogni app chiama lab({...}) una volta sola. I dati restano nel browser. */
-const VENDITA = false; // finché è false tutto è aperto e non compare niente da comprare
 const $ = id => document.getElementById(id);
 function el(tag, props, ...figli) {
   const e = document.createElement(tag);
@@ -11,6 +11,9 @@ function el(tag, props, ...figli) {
   }
   e.append(...figli.flat(4).filter(f => f !== null && f !== undefined && f !== false)); return e;
 }
+/* fascia iniziale: a sinistra le parole, a destra il disegno dell'app (markup scritto da noi, mai testo di chi usa l'app) */
+const disegno = (markup, box, c, altro) => { const t = document.createElement('template'); t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + box + '" class="' + (c || '') + '" aria-hidden="true" focusable="false"' + (altro || '') + '>' + markup + '</svg>'; return t.content.firstChild; };
+const eroe = (parole, arte, c) => el('section', { c: 'eroe' + (c ? ' ' + c : '') }, el('div', { c: 'detto' }, parole), arte ? el('div', { c: 'arte' }, arte) : null);
 const bott = (t, fn, c, altro) => el('button', { type: 'button', c, onclick: fn, ...altro }, t);
 function toast(t) { const x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(x.t); x.t = setTimeout(() => x.hidden = true, 3500); }
 const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7), aspetta = ms => new Promise(r => setTimeout(r, ms));
@@ -24,7 +27,15 @@ let D, APP, vistaOra, puliture = [], _ac;
 const alCambio = fn => puliture.push(fn);                       // da chiamare quando si lascia la schermata
 const audio = () => { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); return _ac; };
 function salva() { try { localStorage.setItem(APP.chiave, JSON.stringify(D)); return true; } catch { toast('Non riesco a salvare: lo spazio del browser è finito.'); return false; } }
-function vai(id, arg) { puliture.splice(0).forEach(f => { try { f(); } catch { } }); vistaOra = [id, arg]; disegna(); scrollTo(0, 0); $('m').focus({ preventScroll: true }); }
+/* Il tasto Indietro del telefono torna alla schermata prima invece di uscire. leggi() fotografa la schermata, rimetti(foto) la ridisegna; restituisce la funzione da chiamare prima di cambiare schermata. */
+function tornaIndietro(leggi, rimetti) {
+  const pila = [], base = (history.state && history.state.passo) || 0;
+  addEventListener('popstate', e => { const n = ((e.state && e.state.passo) || 0) - base; if (n >= pila.length) return; const v = pila[Math.max(0, n)]; pila.length = Math.max(0, n); rimetti(v || null); });
+  return () => { pila.push(leggi()); try { history.pushState({ passo: base + pila.length }, ''); } catch { pila.pop(); } };
+}
+let segnaPasso;
+function vai(id, arg) { if (vistaOra && (vistaOra[0] !== id || vistaOra[1] !== arg)) segnaPasso(); mostraVista(id, arg); }
+function mostraVista(id, arg) { puliture.splice(0).forEach(f => { try { f(); } catch { } }); vistaOra = [id, arg]; disegna(); scrollTo(0, 0); $('m').focus({ preventScroll: true }); }
 function disegna() {
   const m = $('m'), [id, arg] = vistaOra, metti = (...x) => m.append(...x.flat(4).filter(z => z !== null && z !== undefined && z !== false)); m.textContent = '';
   $('nav').replaceChildren(...APP.viste.filter(v => v[1]).concat([['altro', 'Altro']]).map(([k, t]) => bott(t, () => vai(k), k === id ? 'on' : '', { 'aria-current': k === id ? 'page' : null })));
@@ -32,11 +43,12 @@ function disegna() {
   id === 'altro' ? altro(metti) : APP.viste.find(v => v[0] === id)[2](metti, arg);
 }
 function altro(metti) {
-  if (APP.altro) APP.altro(metti);
+  metti(el('h1', {}, 'Altro')); if (APP.altro) APP.altro(metti);
   const f = el('input', { type: 'file', id: 'ric', accept: '.json,application/json', onchange: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; try { const j = JSON.parse(await x.text()); if (j.app !== APP.nome) throw 0; const n = APP.pulisci(j.dati); if (!confirm('Sostituisco i dati che ci sono adesso con quelli della copia?')) return; const p = D; D = n; if (!salva()) { D = p; return; } APP.rotti = false; toast('Copia ricaricata.'); vai(APP.viste[0][0]); } catch { toast('Questo file non è una copia di ' + APP.nome + ': non ho cambiato niente.'); } } });
-  metti(el('h1', {}, 'Altro'), el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'I tuoi dati'), el('p', {}, 'Restano solo in questo browser: niente account, niente invio. Se cancelli i dati di navigazione spariscono, quindi ogni tanto scarica una copia.'),
+  metti(el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'I tuoi dati'), el('p', {}, 'Restano in questo browser e non vengono mandati a nessuno. Se cancelli i dati di navigazione li perdi, quindi ogni tanto scarica una copia.'),
     el('div', { c: 'fila' }, bott('Scarica la copia', () => { scarica(APP.nome.toLowerCase() + '-' + oggi() + '.json', JSON.stringify({ app: APP.nome, dati: D })); toast('Copia scaricata.'); }, 'p')), el('label', { for: 'ric' }, 'Ricarica una copia'), f,
     el('div', { c: 'fila' }, bott('Ricomincia da zero', () => { if (!confirm('Cancello tutto quello che c\'è in ' + APP.nome + '? Non si recupera.')) return; D = APP.pulisci({}); salva(); vai(APP.viste[0][0]); }, 'testo'))),
+    typeof Piu === 'object' ? Piu.riquadro(APP.nome, () => vai('altro')) : null,
     el('p', { c: 'mut' }, APP.nome + ' fa parte della ', el('a', { href: '../index.html' }, 'suite Lab'), '. Versione di prova.'));
 }
 /* ripasso a intervalli crescenti: 1, 3, 7, 16, 35 giorni; se sbagli si riparte */
@@ -45,7 +57,9 @@ const ripassa = (s, ok) => ok ? { g: Math.min(s.g + 1, INTERVALLI.length), quand
 function lab(o) {
   APP = o; const t = localStorage.getItem(o.chiave);
   try { D = o.pulisci(t === null ? {} : JSON.parse(t) || {}); } catch { try { localStorage.setItem(o.chiave + '-rovinati', t); } catch { } o.rotti = true; D = o.pulisci({}); }
-  document.body.prepend(el('a', { c: 'salta', href: '#m' }, 'Vai al contenuto'), el('header', { id: 'testa' }, el('button', { id: 'marchio', type: 'button', onclick: () => vai(o.viste[0][0]) }, o.nome), el('nav', { id: 'nav', 'aria-label': 'Sezioni' })), el('main', { id: 'm', tabindex: '-1' }), el('div', { id: 'toast', role: 'status', hidden: true }));
+  document.body.prepend(el('a', { c: 'salta', href: '#m', onclick: e => { e.preventDefault(); $('m').focus(); } }, 'Vai al contenuto'), el('header', { id: 'testa' }, el('button', { id: 'marchio', type: 'button', onclick: () => vai(o.viste[0][0]) }, o.nome), el('nav', { id: 'nav', 'aria-label': 'Sezioni' })), el('main', { id: 'm', tabindex: '-1' }), el('div', { id: 'toast', role: 'status', hidden: true }));
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('../service-worker.js').catch(() => { });
+  segnaPasso = tornaIndietro(() => vistaOra, v => { try { mostraVista(...(v || [o.viste[0][0]])); } catch { mostraVista(o.viste[0][0]); } });
   vistaOra = [o.viste[0][0]]; disegna();
+  if (typeof Piu === 'object') { Piu.cancello(o.nome, [o.chiave]); if (o.nome !== 'OggiLab') Diario.segui(o.nome); }
 }

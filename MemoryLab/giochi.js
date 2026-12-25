@@ -18,6 +18,53 @@ const UI = (() => {
   // solo per disegni scritti in questo programma, mai per testi di chi usa l'app
   const disegno = codice => { const t = document.createElement('template'); t.innerHTML = codice; return t.content.firstElementChild; };
 
+  // risultato: numero grande su un campo pieno e un nodo per ogni risposta
+  const voto = (giuste, totale, dopo = ` su ${totale}`) => h('div.voto', {}, h('p', {}, h('strong', {}, String(giuste)), dopo),
+    totale <= 12 && h('span.nodi', { 'aria-hidden': 'true' }, Array.from({ length: totale }, (_, i) => h(i < giuste ? 'span.pieno' : 'span'))));
+
+  // ---- un disegno per tecnica, che la spiega
+  const T = (x, y, t, c = '') => `<text x="${x}" y="${y}" class="${c}">${t}</text>`;
+  const R = (x, y, w, a, c = 'dk') => `<rect x="${x}" y="${y}" width="${w}" height="${a}" rx="6" class="${c}"/>`;
+  const C = (x, y, r, c = 'dk') => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+  const P = (d, c = 'df') => `<path d="${d}" class="${c}"/>`;
+  const SPIEGA = {
+    link: ['Tre parole unite da un filo. La prima ti porta alla seconda, la seconda alla terza.', () =>
+      P('M66 60C90 20 110 100 130 60M190 60C214 20 234 100 254 60') + [42, 160, 278].map(x => C(x, 60, 30)).join('') +
+      C(42, 60, 13, 'dp') + P('M160 45l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z', 'dg') + R(266, 48, 24, 24, 'dp') +
+      T(42, 116, 'una') + T(160, 116, 'tira') + T(278, 116, 'l’altra')],
+    chunking: ['Dodici cifre sciolte diventano tre blocchi da quattro.', () =>
+      [...'186119461492'].map((c, i) => T(27 + i * 24, 24, c)).join('') + P('M160 36v24M152 52l8 10 8-10') +
+      ['1861', '1946', '1492'].map((b, i) => R(14 + i * 101, 70, 90, 42, 'dp') + T(59 + i * 101, 98, b, 'su')).join('') + T(160, 134, '12 cose diventano 3')],
+    palazzo: ['Una casa con tre posti numerati, da percorrere sempre nello stesso ordine.', () =>
+      P('M20 62L160 8l140 54', 'df') + R(36, 56, 248, 70) + P('M118 56v70M202 56v70', 'di') + P('M76 92C110 70 130 112 160 92S220 70 244 92') +
+      [76, 160, 244].map((x, i) => C(x, 92, 17, 'dp') + T(x, 98, i + 1, 'su')).join('') + T(77, 143, 'porta') + T(160, 143, 'divano') + T(244, 143, 'tavolo')],
+    richiamo: ['Prima la domanda, poi provi a rispondere, poi controlli.', () =>
+      [0, 1, 2].map(i => R(12 + i * 108, 20, 80, 70, i === 1 ? 'dp' : 'dk')).join('') + T(52, 67, '?', 'grande') + T(160, 67, '…', 'grande su') + P('M250 56l11 11 21-24') +
+      P('M94 55h22M110 49l7 6-7 6M202 55h22M218 49l7 6-7 6') + T(52, 116, 'domanda') + T(160, 116, 'ci provi') + T(268, 116, 'controlli')],
+    dilazionata: ['Una linea del tempo: i ripassi sono sempre più lontani tra loro.', () =>
+      P('M14 80h292', 'di') + P('M24 80Q40 46 56 80Q82 30 108 80Q149 4 190 80Q242 -14 294 80') +
+      [24, 56, 108, 190, 294].map((x, i) => C(x, 80, 9, i ? 'dp' : 'dg')).join('') +
+      T(24, 108, 'oggi') + T(56, 130, '+1') + T(108, 108, '+3') + T(190, 108, '+7') + T(286, 108, '+16') + T(190, 134, 'giorni')],
+    fonetico: ['Il numero 34 diventa la parola mare: 3 è la M, 4 è la R.', () =>
+      R(20, 30, 90, 60, 'dk') + T(65, 72, '34', 'grande') + P('M126 60h56M172 50l12 10-12 10') + R(198, 30, 104, 60, 'dp') + T(250, 56, 'mare', 'grande su') +
+      P('M214 75q9-9 18 0t18 0 18 0 18 0', 'dv') + T(160, 120, '3 = M    4 = R')],
+    pioli: ['Tre ganci fissi, numerati: a ognuno appendi una cosa nuova.', () =>
+      P('M14 22h292', 'di') + [60, 160, 260].map((x, i) => C(x, 22, 15, 'dp') + T(x, 28, i + 1, 'su') + P(`M${x} 37v30`)).join('') +
+      R(49, 76, 22, 34) + P('M60 76v-6', 'di') + P('M60 54c10 10 6 16 0 16s-10-6 0-16z', 'dg') + C(160, 89, 22, 'dg') + P('M236 100l24-34 24 34z', 'dp') +
+      T(60, 134, 'candela') + T(160, 134, 'cigno') + T(260, 134, 'tridente')],
+    elaborazione: ['Un fatto nuovo si aggancia con un perché a cose che sai già.', () =>
+      P('M112 66L214 24M112 66h102M112 66l102 42') + R(8, 40, 104, 52, 'dp') + T(60, 72, 'il fatto', 'su') +
+      [24, 66, 108].map(y => C(232, y, 18)).join('') + T(150, 24, 'perché?') + T(286, 58, 'cose') + T(286, 76, 'che') + T(286, 94, 'sai')],
+    alternata: ['A blocchi le regole sono in fila; mescolate, ogni volta devi scegliere.', () => {
+      const s = (k, x, y) => k === 'A' ? C(x, y, 14, 'dp') : k === 'B' ? R(x - 13, y - 13, 26, 26, 'dg') : P(`M${x - 15} ${y + 12}l15-26 15 26z`);
+      return T(160, 18, 'A blocchi') + [...'AABBCC'].map((k, i) => s(k, 45 + i * 46, 46)).join('') + T(160, 92, 'Mescolate') + [...'BCACAB'].map((k, i) => s(k, 45 + i * 46, 120)).join('');
+    }],
+    acronimi: ['Le iniziali di latte, uova, pane e olio formano la parola LUPO.', () =>
+      ['latte', 'uova', 'pane', 'olio'].map((p, i) => R(10 + i * 77, 14, 70, 36) + T(45 + i * 77, 38, p) + P(`M${45 + i * 77} 54v20`) +
+        R(21 + i * 77, 78, 48, 52, 'dp') + T(45 + i * 77, 114, p[0].toUpperCase(), 'grande su')).join('')]
+  };
+  const spiegaDisegno = id => h('div.spiega-disegno', {}, disegno(`<svg viewBox="0 0 320 146" role="img" aria-label="${SPIEGA[id][0]}">${SPIEGA[id][1]()}</svg>`));
+
   let timer = [];
   const ogni = (f, ms) => { const t = setInterval(f, ms); timer.push(t); return t; };
   const ferma = () => { timer.forEach(clearInterval); timer = []; };
@@ -35,7 +82,7 @@ const UI = (() => {
   const azioni = (...b) => h('div.azioni', {}, ...b);
   const figura = e => h('span.figura', { 'aria-hidden': 'true' }, e);
   const mescola = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  return { h, disegno, ogni, ferma, annuncia, mostra, primo, secondo, azioni, figura, mescola };
+  return { h, disegno, voto, spiegaDisegno, ogni, ferma, annuncia, mostra, primo, secondo, azioni, figura, mescola };
 })();
 
 // ---- confronto delle risposte scritte
@@ -183,7 +230,7 @@ const Giochi = (() => {
     const altre = r.voci.filter(v => v.parola < 0 && !v.doppia), refusi = r.voci.filter(v => v.refuso);
     const rotto = catena ? r.trovata.findIndex((t, i) => i > 0 && !t && r.trovata[i - 1]) : -1;
     mostra(box, titolo,
-      h('p.voto', {}, h('strong', {}, String(r.giuste)), ` su ${r.totale}`),
+      UI.voto(r.giuste, r.totale),
       nota && h('p.guida', {}, nota),
       h('ul.corrette', {}, lista.map((p, i) => h(r.trovata[i] ? 'li.si' : 'li.no', {}, h('span.segno', { 'aria-hidden': 'true' }, r.trovata[i] ? '✓' : '○'), p, h('span.solo-voce', {}, r.trovata[i] ? ': ricordata' : ': dimenticata')))),
       rotto > 0 && h('p.spiega', {}, `L’anello rotto è tra «${lista[rotto - 1]}» e «${lista[rotto]}». Capita quando la scena è troppo normale: la prossima volta falla più strana.`),
@@ -254,7 +301,7 @@ const Giochi = (() => {
   function numeroNuovo(n) {
     const conta = {}; let s = '';
     while (s.length < n) {
-      const c = Math.floor(Math.random() * 10), a = Number(s.at(-1)), b = Number(s.at(-2));
+      const c = Math.floor(Math.random() * 10), a = Number(s[s.length - 1]), b = Number(s.at(-2));
       if (!s && c === 0) continue;
       if (s && (c === a || (s.length > 1 && (c - a === a - b) && Math.abs(c - a) === 1))) continue;
       if ((conta[c] || 0) >= 2) continue;
@@ -313,7 +360,7 @@ const Giochi = (() => {
     let i = 0;
     const primoErrore = r.posti.indexOf(false);
     mostra(box, titolo,
-      h('p.voto', {}, h('strong', {}, String(r.giuste)), ` cifre su ${r.totale}`),
+      UI.voto(r.giuste, r.totale, ` cifre su ${r.totale}`),
       nota && h('p.guida', {}, nota),
       h('p.piccolo', {}, 'Il numero era:'),
       h('div.blocchi.fermi', {}, (b || [numero]).map(x => h('div.blocco', {}, [...x].map(c => { const ok = r.posti[i++]; return h(ok ? 'span.si' : 'span.no', {}, c, h('span.solo-voce', {}, ok ? ' giusta, ' : ' sbagliata, ')); })))),
@@ -327,7 +374,7 @@ const Giochi = (() => {
   function gruppi(box, { nomi, cose, fine }) {
     let k = 0; const esito = h('p.esito', { role: 'status' }), ceste = nomi.map(() => h('ul')), carta = h('div.carta-grande');
     const vedi = () => carta.replaceChildren(figura(cose[k][1]), h('span', {}, cose[k][0]));
-    mostra(box, 'La spesa in tre gruppi', h('p.guida', {}, 'Nove cose sono tante. Tre gruppi sono pochi. Tocca il gruppo giusto.'), carta,
+    mostra(box, 'La spesa in tre gruppi', h('p.guida', {}, 'Nove cose sono tante da ricordare, tre gruppi molto meno. Tocca il gruppo giusto.'), carta,
       h('div.scelte.tre', {}, nomi.map((n, g) => secondo(n, () => {
         const c = cose[k];
         if (c[2] !== g) { esito.className = 'esito male'; esito.textContent = `«${c[0]}» sta meglio in un altro gruppo. Dove la useresti?`; return; }

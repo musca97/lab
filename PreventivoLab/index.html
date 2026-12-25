@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PreventivoLab</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="PreventivoLab"><meta property="og:description" content="Fai preventivi e sai sempre chi deve ancora pagarti."><meta property="og:url" content="https://musca97.github.io/lab/PreventivoLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/PreventivoLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Fai un preventivo pulito, calcola il prezzo giusto e tieni d'occhio gli incassi.">
 <meta name="theme-color" content="#16324f">
 <link rel="icon" href="icona.svg" type="image/svg+xml">
@@ -38,5 +39,6 @@
 <script src="esempio.js"></script>
 <script src="stampa.js"></script>
 <script src="app.js"></script>
+<script>/* prezzi e prova gratuita stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='PreventivoLab';s.dataset.chiavi='preventivolab.v1';document.head.append(s)})</script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 'use strict';
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...n) { while (this.lastChild) this.lastChild.remove(); this.append(...n); }; // browser vecchi
 /* VideoLab: dati, salvataggio e funzioni comuni. I dati restano nel browser. */
-const VENDITA = false;                         // finché è false tutto è aperto e non si vende niente
+const VENDITA = false;                         // lasciare false: gratis o a pagamento si decide in «Cassa Lab (solo PC)»
 const LIMITE_GRATIS = 3;
 const pro = () => !VENDITA;
 const K = 'videolab.v1', MAX_IMMAGINI = 3000000; // caratteri di immagini conservabili: il browser ha poco spazio
@@ -21,11 +22,11 @@ const G = 864e5;
 
 /* ---------- forma dei dati ---------- */
 const PASSI = ['Idea', 'Titolo', 'Copertina', 'Copione', 'Testi', 'Pubblica'];
-const LISTA = ['Titolo e copertina dicono la stessa promessa', 'Ho riguardato i primi 30 secondi', 'L\'audio si sente bene in cuffia', 'I capitoli hanno i tempi veri del montaggio', 'Ho controllato i sottotitoli', 'Musica e immagini le posso usare', 'Se c\'è una pubblicità l\'ho dichiarata', 'Ho messo una schermata finale con un altro video'];
+const LISTA = ['Nel video c\'è quello che dicono titolo e copertina', 'Ho riguardato i primi 30 secondi', 'L\'audio si sente bene in cuffia', 'I capitoli hanno i tempi veri del montaggio', 'Ho controllato i sottotitoli', 'Musica e immagini le posso usare', 'Se c\'è una pubblicità l\'ho dichiarata', 'Ho messo una schermata finale con un altro video'];
 const txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
 const num = (x, max = 1e12) => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= max ? x : null;
 const IMM_OK = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
-const sezioniBase = () => [['Gancio', ''], ['Cosa otterrai', ''], ['Punto 1', ''], ['Punto 2', ''], ['Punto 3', ''], ['Chiusura', '']].map(([t, x]) => ({ t, x }));
+const sezioniBase = () => [['Inizio', ''], ['Cosa vedrai', ''], ['Punto 1', ''], ['Punto 2', ''], ['Punto 3', ''], ['Chiusura', '']].map(([t, x]) => ({ t, x }));
 const nuovoVideo = nome => ({ id: nuovoId(), nome: nome || '', creato: Date.now(), breve: false, idea: { chi: '', problema: '', promessa: '', voti: [0, 0, 0, 0] }, titoli: ['', '', ''], scelto: 0, copertine: [], sezioni: sezioniBase(), capitoli: '', intro: '', link: '', hashtag: '', tag: '', data: '', lista: LISTA.map(() => false), url: '', pubblicato: false, ris: { views: null, imp: null, ctr: null, ret: null, isc: null }, esempio: false });
 function pulisciVideo(v) {
   if (!v || typeof v !== 'object') return null;

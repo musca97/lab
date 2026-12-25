@@ -1,6 +1,6 @@
 // Prima la rete, poi la copia salvata. Tocca solo le memorie di questa app (stesso prefisso).
 const PREFISSO = 'tecnichememoria-';
-const NOME = PREFISSO + '3';
+const NOME = PREFISSO + '4';
 const FILE = ['./', 'index.html', 'styles.css', 'lezioni.js', 'dati.js', 'giochi.js', 'corsi.js', 'app.js',
   'manifest.webmanifest', 'icona.svg', 'icona-192.png', 'icona-512.png'];
 

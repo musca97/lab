@@ -29,10 +29,28 @@ function percVera(p) {
   const x = p * 100;
   return x.toLocaleString('it-IT', x >= 0.01 ? { maximumFractionDigits: x >= 10 ? 1 : 2 } : { maximumSignificantDigits: 2, maximumFractionDigits: 20 }) + '%';
 }
+// disegno della probabilità: 100 caselle, oppure 10.000 quando è molto piccola
+function disegnoProb(p, parole = 'volte') {
+  const piccola = p < 0.02, col = piccola ? 100 : 20, tot = piccola ? 10000 : 100, n = Math.round(p * tot), righe = tot / col, l = 10;
+  const s = document.createElementNS(NS, 'svg'), agg = (dove, tag, a) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); dove.append(e); return e; };
+  s.setAttribute('viewBox', '0 0 ' + col * l + ' ' + righe * l); s.setAttribute('class', 'caselle' + (piccola ? ' tante' : ''));
+  const testoSotto = !piccola ? 'Su 100 ' + parole + ', quelle chiare sono circa ' + n + '.'
+    : n ? 'Qui ci sono 10.000 caselle. Quelle vincenti, di un altro colore, sono ' + n + '.'
+      : 'Qui ci sono 10.000 caselle e nessuna è vincente. In media ce n\'è una ogni ' + Math.round(1 / p / tot).toLocaleString('it-IT') + ' quadrati come questo.';
+  s.setAttribute('role', 'img'); s.setAttribute('aria-label', testoSotto);
+  const casella = (dove, i, classe) => agg(dove, 'rect', { x: i % col * l + 1, y: Math.floor(i / col) * l + 1, width: l - 2, height: l - 2, class: classe });
+  if (piccola) {
+    const id = 'c' + (disegnoProb.n = (disegnoProb.n || 0) + 1), m = agg(agg(s, 'defs', {}), 'pattern', { id, width: l, height: l, patternUnits: 'userSpaceOnUse' });
+    casella(m, 0, 'no'); agg(s, 'rect', { width: col * l, height: righe * l, fill: 'url(#' + id + ')' });
+    for (let i = 0; i < n; i++) casella(s, i, 'si');
+  } else for (let i = 0; i < tot; i++) casella(s, i, i < n ? 'si' : 'no');
+  return el('figure', { c: 'disegno' }, s, el('figcaption', {}, testoSotto));
+}
 function cartaProb(p, messo, vincita, note) {
   const media = messo && vincita ? Math.round(p * vincita - messo) : null;
   return el('div', { c: 'eroe prob' }, el('p', {}, '🎯 Probabilità di vincere'), el('div', { c: 'grande' }, percVera(p)),
-    el('p', {}, p >= 0.5 ? 'Perdi circa ' + Math.round((1 - p) * 100) + ' volte su 100' : 'Circa 1 volta su ' + Math.round(1 / p).toLocaleString('it-IT')),
+    el('p', {}, p >= 0.1 ? 'Perdi circa ' + Math.round((1 - p) * 100) + ' volte su 100' : 'Vinci circa 1 volta su ' + Math.round(1 / p).toLocaleString('it-IT')),
+    disegnoProb(p),
     messo ? el('p', {}, 'Metti ' + eur(messo) + (vincita ? ' · se esce incassi ' + eur(vincita) : '')) : null,
     media === null ? null : el('p', {}, el('b', {}, media < 0 ? 'In media perdi ' + eur(-media) + ' ogni volta che la giochi' : 'Risultato medio ' + segno(media) + ': controlla che le cifre siano giuste')),
     note.filter(Boolean).map(n => el('p', { c: 'piccolo' }, n)));
@@ -41,7 +59,7 @@ function cartaSchedina(ev, messo, vincita) {
   const r = probSchedina(ev);
   if (!r) return null;
   return cartaProb(r.p, messo, vincita || (messo ? Math.round(messo * quotaTotale(ev)) : null), [
-    r.preciso ? 'Calcolata dalle quote di tutti gli esiti, tolto il margine del banco.' : 'Stima: dove mancano le quote di tutti gli esiti suppongo un margine del banco del 6%.',
+    r.preciso ? 'Calcolata dalle quote di tutti gli esiti, togliendo la parte che si tiene il banco.' : 'Stima: dove mancano le quote di tutti gli esiti suppongo che il banco si tenga circa il 6%.',
     'Nello sport la probabilità esatta non la conosce nessuno: questa è quella che si ricava dalle quote.',
     r.doppi ? '⚠️ Due pronostici sulla stessa partita sono legati fra loro: qui il conto è meno affidabile.' : null]);
 }
@@ -68,7 +86,7 @@ function leggiSchedina(testoIntero) {
     // via date e orari, che somigliano a quote
     let t = r.replace(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/g, ' ').replace(/\b\d{1,2}\/\d{1,2}\b/g, ' ').replace(/\b\d{1,2}:\d{2}\b/g, ' ').replace(/^\s*\d+[.)]\s+/, '').replace(/\s+/g, ' ').trim();
     if (!t || /€/.test(t)) return;
-    const m = t.match(/^(.*?)[\s;@|]*(?:quota:?\s*)?(?<![\d.,])(\d{1,4}[.,]\d{1,2})$/i);
+    const m = t.match(/^(|.*[^\d.,])(\d{1,4}[.,]\d{1,2})$/); if (m) m[1] = m[1].replace(/[\s;@|]*(?:quota:?\s*)?$/i, '');
     // "Over 2,5" da solo è un pronostico, non una quota
     const linea = m && /(over|under|handicap|\bu|\bo)\s*$/i.test(m[1]);
     let q = m && !linea ? Number(m[2].replace(',', '.')) : null; if (!quotaOk(q)) q = null;

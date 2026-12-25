@@ -89,7 +89,7 @@ const Corsi = (() => {
     livelli: ['Cinque posti con le figure', 'Otto posti con le figure', 'Dieci posti, solo parole'],
     titoloGioco: 'Riempi la casa', testoGioco: '', riprova: 'Riprova con altre cose',
     cosa: 'parole', tempo: 'per studiare', diverso: 'Le parole erano diverse ma dello stesso tipo',
-    meglio: 'Bel passo avanti. Con un po’ di pratica il giro della casa diventa naturale.',
+    meglio: 'Con un po’ di pratica il giro della casa ti verrà naturale.',
     uguale: 'Capita all’inizio: costruire le scene chiede attenzione. Rifai il giro un’altra volta.',
     esempio: d => h('figure.scena', {}, casa(0), h('figcaption', {}, d.didascalia)),
     sfida(box, giro, secondi, fine) {
@@ -102,8 +102,8 @@ const Corsi = (() => {
       }
       const cose = L.palazzo.gioco[n][giro % 3], luoghi = luoghiCasa(cose.length);
       posa(box, { luoghi, cose, fine: () => camminata(box, { titolo: `Livello ${n + 1}: rifai il giro`, luoghi, cose, fine: r => fine(r, 0, x => {
-        mostra(box, r.giuste === r.totale ? 'Giro perfetto' : x.titolo, h('p.voto', {}, h('strong', {}, String(r.giuste)), ` su ${r.totale} al primo colpo`),
-          h('p.guida', {}, r.giuste === r.totale ? 'Ogni cosa era al suo posto.' : 'Dove hai esitato, la scena era debole: falla più strana.'), x.extra, x.avanti);
+        mostra(box, r.giuste === r.totale ? 'Giro perfetto' : x.titolo, UI.voto(r.giuste, r.totale, ` su ${r.totale} al primo colpo`),
+          h('p.guida', {}, r.giuste === r.totale ? 'Ogni cosa era al suo posto.' : 'Dove hai esitato, prova con una scena più strana.'), x.extra, x.avanti);
       }) }) });
     },
     guidato(box, { t, salva, finito }) {
@@ -118,7 +118,7 @@ const Corsi = (() => {
       const scene = () => ['La mucca resta incastrata nella porta e muggisce.', 'La chitarra indossa il tuo cappotto e suona.', ...t.frasi];
       const ripensa = () => mostra(box, 'Riguarda il giro', h('p.guida', {}, 'Leggi una volta, lentamente. Guarda ogni scena. Poi rifai il giro senza leggere.'),
         h('ol.regole', {}, scene().map((s, i) => h('li', {}, h('strong', {}, `${luoghi[i].nome}: `), s))), azioni(primo('Provo senza leggere', () =>
-          camminata(box, { titolo: 'Rifai il giro', luoghi, cose, fine: r => finito(r.giuste === 5 ? 'Tutto al suo posto!' : 'La casa c’è',
+          camminata(box, { titolo: 'Rifai il giro', luoghi, cose, fine: r => finito(r.giuste === 5 ? 'Tutto al suo posto!' : 'Qualcosa non era al suo posto',
             r.giuste === 5 ? 'Cinque cose, nei cinque posti, senza ripeterle.' : `${r.giuste} su 5 al primo colpo. Dove hai esitato, rendi la scena più strana.`) }))));
       impara(0);
     },
@@ -204,7 +204,7 @@ const Corsi = (() => {
   }
 
   function esitoRighe(box, { titolo, r, nota, extra, avanti }) {
-    mostra(box, titolo, h('p.voto', {}, h('strong', {}, String(r.giuste)), ` su ${r.totale}`), nota && h('p.guida', {}, nota),
+    mostra(box, titolo, UI.voto(r.giuste, r.totale), nota && h('p.guida', {}, nota),
       h('ul.corrette.larga', {}, r.righe.map(x => h(x.ok ? 'li.si' : 'li.no', {}, h('span.segno', { 'aria-hidden': 'true' }, x.ok ? '✓' : '○'), `${x.q}: ${x.a}`,
         h('span.solo-voce', {}, x.ok ? ', giusta' : ', sbagliata'), !x.ok && x.data && h('small', {}, `Hai risposto: ${x.data}`)))), extra, avanti);
   }
@@ -245,7 +245,7 @@ const Corsi = (() => {
     cosa: 'risposte', tempo: 'per studiare', diverso: 'Le parole erano diverse ma dello stesso tipo',
     meglio: 'Bel passo avanti. Il vantaggio più grande di solito si vede dopo alcuni giorni.',
     uguale: 'È normale: subito dopo, rileggere può andare altrettanto bene. Il vantaggio di interrogarsi si vede dopo giorni, nel ripasso.',
-    esempio: () => h('figure.scena', {}, quesito(ISOLA, 'zuki', '?'), h('figcaption', {}, 'Prima prova a rispondere. Solo dopo scopri che vuol dire «gatto».')),
+    esempio: () => h('figure.scena', {}, UI.spiegaDisegno('richiamo'), quesito(ISOLA, 'zuki', '?'), h('figcaption', {}, 'Prima prova a rispondere. Solo dopo scopri che vuol dire «gatto».')),
     sfida(box, giro, secondi, fine) {
       const coppie = L.richiamo.liste[giro % 2];
       G.studia(box, { titolo: 'Leggi e rileggi', testo: 'Parola dell’isola, e il suo significato. Rileggile quante volte vuoi.', etichette: coppie.map(c => c[0]), parole: coppie.map(c => c[1]), secondi: secondi(TEMPO_STUDIO), fine: sec =>
@@ -261,8 +261,8 @@ const Corsi = (() => {
       const frase = i => G.scelta(box, { titolo: d.frasi[i].testo, opzioni: d.frasi[i].opzioni, fine: () => i + 1 < d.frasi.length ? frase(i + 1) : presenta() });
       const presenta = () => mostra(box, 'Ora con le schede', h('p.guida', {}, 'Quattro parole nuove. Le guardi una volta. Poi compare solo la parola: dilla a voce, e dopo scopri la risposta.'),
         azioni(primo('Mostrami le schede', () => schede(box, { coppie: d.coppie, sotto: ISOLA, modo: 'prova', secondi: 0, fine: () =>
-          interroga(box, { coppie: d.coppie, sotto: ISOLA, fine: r => finito(r.giuste === 4 ? 'Le sai tutte!' : 'Hai scoperto i buchi',
-            r.giuste === 4 ? 'Quattro su quattro, tirate fuori dalla tua testa.' : `${r.giuste} su 4. Ora sai quali parole ripassare: il ripasso te le richiederà.`) }) }))));
+          interroga(box, { coppie: d.coppie, sotto: ISOLA, fine: r => finito(r.giuste === 4 ? 'Le sai tutte!' : 'Qualcuna ti è scappata',
+            r.giuste === 4 ? 'Quattro su quattro, e senza guardare.' : `${r.giuste} su 4. Ora sai quali parole ripassare: il ripasso te le richiederà.`) }) }))));
       frase(0);
     },
     usala(box, x) {
@@ -282,7 +282,7 @@ const Corsi = (() => {
     cosa: 'risposte', tempo: 'di studio', diverso: 'I nomi e le cose erano diversi ma dello stesso tipo, e ogni coppia si è vista tre volte',
     meglio: 'Bel risultato. In una sola seduta la differenza è piccola: il vantaggio vero si vede a distanza di giorni.',
     uguale: 'È normale: in pochi minuti la differenza può non vedersi. La ripetizione distanziata conta soprattutto dopo giorni.',
-    esempio: d => h('figure.scena', {}, h('ol.tappe-tempo', {}, d.esempio.map(x => h('li', {}, x))), h('figcaption', {}, 'La stessa cosa, rivista poche volte, con pause sempre più lunghe.')),
+    esempio: d => h('figure.scena', {}, UI.spiegaDisegno('dilazionata'), h('ol.tappe-tempo', {}, d.esempio.map(x => h('li', {}, x))), h('figcaption', {}, 'La stessa cosa, rivista poche volte, con pause sempre più lunghe.')),
     sfida(box, giro, secondi, fine) { giroFesta(box, L.dilazionata.liste[giro % 2], 'fila', false, fine); },
     gioco(box, n, giro, secondi, fine) { giroFesta(box, L.dilazionata.gioco[n][giro % 3], 'giri', n === 0, fine); },
     guidato(box, { finito }) {
@@ -294,7 +294,7 @@ const Corsi = (() => {
           scelti.has(k + 1) ? scelti.delete(k + 1) : scelti.add(k + 1); segna();
         } }, String(k + 1)));
         const segna = () => tasti.forEach((b, k) => b.setAttribute('aria-pressed', String(scelti.has(k + 1))));
-        mostra(box, 'Fai il tuo calendario', h('p.guida', {}, 'Oggi impari una cosa. Tocca 4 giorni per ripassarla. Il primo presto, poi pause sempre più lunghe. Il numero dice tra quanti giorni.'),
+        mostra(box, 'Fai il tuo calendario', h('p.guida', {}, 'Oggi impari una cosa. Tocca i 4 giorni in cui vuoi ripassarla: il numero dice tra quanti giorni. Il primo ripasso fallo presto, poi lascia pause sempre più lunghe.'),
           h('div.calendario', {}, tasti), esito, azioni(primo('Controlla', () => {
             const g = [...scelti].sort((a, b) => a - b), pause = g.map((x, k) => x - (g[k - 1] || 0));
             const errore = g.length !== 4 ? `Servono 4 giorni: ne hai scelti ${g.length}.`
@@ -421,7 +421,7 @@ const Corsi = (() => {
       const tabella = () => mostra(box, 'La tabella dei suoni', h('p.guida', {}, 'Tocca ogni cifra e ripeti il suo suono a voce alta.'), suoni(), azioni(primo('Ora leggiamo una parola', () => leggi(0))));
       const leggi = i => {
         const [parola, numero, scelte] = d.leggi[i];
-        G.scelta(box, { titolo: `Che numero nasconde «${parola}»?`, testo: 'Dì le consonanti, una alla volta.', opzioni: scelte.map(v => ({ testo: v, ok: v === numero,
+        G.scelta(box, { titolo: `Che numero nasconde «${parola}»?`, testo: 'Di’ le consonanti, una alla volta.', opzioni: scelte.map(v => ({ testo: v, ok: v === numero,
           perche: v === numero ? `${[...parola].filter(c => !/[aeiou]/.test(c)).join('').toUpperCase()}: viene ${numero}.` : 'Conta solo i suoni delle consonanti, nell’ordine. Le doppie valgono una volta.' })),
           fine: () => i + 1 < d.leggi.length ? leggi(i + 1) : scrivi(0) });
       };
@@ -442,7 +442,7 @@ const Corsi = (() => {
           esito, dopo, azioni(secondo('Dammi un’idea', () => { campo.value = idea; controlla(); })));
         campo.focus({ preventScroll: true });
       };
-      const storia = () => finito('Sai andare e tornare', 'Hai letto tre parole e ne hai trovate tre. Per ricordare un numero lungo, unisci le parole in una storia.',
+      const storia = () => finito('Lo sai fare nei due sensi', 'Hai letto tre parole e ne hai trovate tre. Per ricordare un numero lungo, unisci le parole in una storia.',
         h('ul.date', {}, d.scrivi.map(([n], i) => h('li', {}, h('span', {}, t.frasi[i] || ''), h('strong', {}, n)))));
       tabella();
     },
@@ -504,7 +504,7 @@ const Corsi = (() => {
     livelli: ['Cinque pioli con le figure, scegli', 'Dieci pioli con le figure, scrivi', 'Dieci pioli, solo parole'],
     titoloGioco: 'Appendi ai pioli', testoGioco: '', riprova: 'Riprova con altre cose',
     cosa: 'risposte', tempo: 'per studiare', diverso: 'Le cose erano diverse ma dello stesso tipo',
-    meglio: 'Bel passo avanti. I pioli restano: la prossima lista è già più facile.',
+    meglio: 'I pioli ormai li hai imparati, quindi con la prossima lista farai meno fatica.',
     uguale: 'Capita all’inizio, perché i pioli sono nuovi. Ripassali e riprova.',
     esempio: d => h('figure.scena', {}, griglia(), h('figcaption', {}, d.didascalia)),
     sfida(box, giro, secondi, fine) { studiaNumerate(box, L.pioli.liste[giro % 2], { titolo: 'Guarda le dieci cose', testo: 'Ognuna ha il suo numero. Ricordale come faresti di solito.' }, secondi, fine); },
@@ -519,7 +519,7 @@ const Corsi = (() => {
         h('ol.regole', {}, L.PIOLI.map(([nome, perche]) => h('li', {}, h('strong', {}, `${nome}. `), perche))),
         azioni(primo('Ora interrogami sui pioli', prova)));
       const prova = () => interroga(box, { coppie: casuali(10, 4).map(i => [String(i + 1), L.PIOLI[i][0].split(' ')[0]]), sotto: 'quale oggetto è il numero', scegli: true, fine: r =>
-        mostra(box, r.giuste === r.totale ? 'I pioli ci sono' : 'Ripassali ancora un momento', h('p.voto', {}, h('strong', {}, String(r.giuste)), ` su ${r.totale}`), griglia(),
+        mostra(box, r.giuste === r.totale ? 'I pioli li sai' : 'Ripassali ancora un momento', UI.voto(r.giuste, r.totale), griglia(),
           azioni(primo('Aggancia le prime cose', () => scegli(0)), r.giuste < r.totale && secondo('Riprova sui pioli', prova))) });
       const scegli = i => {
         const s = d.scelte[i];
@@ -536,8 +536,8 @@ const Corsi = (() => {
             t.frasi[i] = campo.value.trim().slice(0, 200); salva(); i < 2 ? scrivi(i + 1) : ricorda();
           }), secondo('Dammi un’idea', () => { campo.value = d.idee[i]; esito.textContent = 'Puoi tenerla così o cambiarla.'; campo.focus(); })));
       };
-      const ricorda = () => mostra(box, 'Pronto per le domande', h('p.guida', {}, 'Ripensa alle cinque scene. Ti chiedo i numeri in ordine sparso.'), azioni(primo('Interrogami', () =>
-        chiediPioli(box, d.cose, false, r => finito(r.giuste === 5 ? 'Ogni cosa al suo piolo!' : 'I ganci ci sono',
+      const ricorda = () => mostra(box, 'Adesso le domande', h('p.guida', {}, 'Ripensa alle cinque scene. Ti chiedo i numeri in ordine sparso.'), azioni(primo('Interrogami', () =>
+        chiediPioli(box, d.cose, false, r => finito(r.giuste === 5 ? 'Ogni cosa al suo piolo!' : 'Qualcosa si è sganciato',
           r.giuste === 5 ? 'Cinque su cinque, in ordine sparso.' : `${r.giuste} su 5. Dove hai sbagliato, rendi la scena più strana.`)))));
       impara();
     },
@@ -604,9 +604,9 @@ const Corsi = (() => {
     livelli: ['Scegli il perché giusto', 'Spiega cinque fatti con parole tue', 'Dieci fatti: spiega e poi rispondi'],
     titoloGioco: 'Il gioco dei perché', testoGioco: '', riprova: 'Riprova con altri fatti',
     cosa: 'risposte', tempo: 'per studiare', diverso: 'I fatti erano diversi, e spiegando hai usato di solito più tempo',
-    meglio: 'Bel passo avanti. Chiedersi perché richiede tempo, ma dà al fatto un gancio.',
+    meglio: 'Chiedersi il perché porta via un po’ di tempo, però aiuta a ricordare.',
     uguale: 'Può capitare: alcuni fatti li sapevi già, altri no. Riprova con fatti nuovi.',
-    esempio: d => h('figure.scena', {}, h('p.quesito.lungo', {}, 'Perché?'), h('figcaption', {}, d.didascalia)),
+    esempio: d => h('figure.scena', {}, UI.spiegaDisegno('elaborazione'), h('figcaption', {}, d.didascalia)),
     sfida(box, giro, secondi, fine) {
       const fatti = L.elaborazione.liste[giro % 2];
       elencoFatti(box, fatti, secondi(TEMPO_STUDIO), sec => G.pausa(box, () => domandeFatti(box, fatti, r => fine(r, sec, x => esitoRighe(box, { r, ...x })))));
@@ -632,12 +632,12 @@ const Corsi = (() => {
     guidato(box, { t, salva, finito }) {
       const f = L.elaborazione.pratica;
       const scegli = i => G.scelta(box, { titolo: `Perché? ${f[i][0]}`, opzioni: [
-        { testo: f[i][3], ok: true, perche: 'Sì. Ora il fatto ha una causa a cui agganciarsi.' },
+        { testo: f[i][3], ok: true, perche: 'Sì. Adesso sai anche il perché.' },
         ...[f[i][4], f[i][5]].map(v => ({ testo: v, perche: 'Questa non è la causa. Cerca qualcosa che sai già.' }))
       ], fine: () => i ? tocca() : scegli(1) });
       const tocca = () => spiega(box, [f[2]], () => mostra(box, 'Ora rispondi', h('p.guida', {}, 'Tre domande sui fatti appena spiegati.'), azioni(primo('Vai', () =>
-        domandeFatti(box, f.slice(0, 3), r => finito(r.giuste === 3 ? 'Tre su tre!' : 'Il metodo è questo',
-          r.giuste === 3 ? 'Hai dato a ogni fatto un perché, e sono rimasti.' : `${r.giuste} su 3. Dove non ti è venuto, ripeti la causa con parole tue.`))))));
+        domandeFatti(box, f.slice(0, 3), r => finito(r.giuste === 3 ? 'Tre su tre!' : 'Qualcuna da ripassare',
+          r.giuste === 3 ? 'Per ogni fatto hai trovato il perché, e te li sei ricordati.' : `${r.giuste} su 3. Dove non ti è venuto, ripeti la causa con parole tue.`))))));
       scegli(0);
     },
     usala(box, x) {
@@ -674,24 +674,24 @@ const Corsi = (() => {
     livelli: ['A blocchi: due problemi per tipo di fila', 'Mescolati: otto problemi', 'Mescolati: dieci problemi'],
     titoloGioco: 'Prima a blocchi, poi mescolati', testoGioco: '', riprova: 'Riprova con altri problemi',
     cosa: 'risposte', tempo: 'per rispondere', diverso: 'I problemi erano diversi ma delle stesse quattro regole',
-    meglio: 'Bel passo avanti nel riconoscere la regola giusta.',
-    uguale: 'Se conoscevi già bene le regole è normale. Il vantaggio di mescolare si cerca nel tempo, non in pochi minuti.',
-    esempio: () => h('figure.scena', {}, h('div.tappe-tempo', {}, h('p', {}, 'A blocchi: AAA BBB CCC'), h('p', {}, h('strong', {}, 'Mescolati: B C A C A B'))), h('figcaption', {}, 'Le quattro regole di questa lezione:'), regole()),
+    meglio: 'Adesso riconosci meglio quale regola serve.',
+    uguale: 'Se conoscevi già bene le regole è normale. In pochi minuti il vantaggio di mescolare può non vedersi.',
+    esempio: () => h('figure.scena', {}, UI.spiegaDisegno('alternata'), h('figcaption', {}, 'Le quattro regole di questa lezione:'), regole()),
     sfida(box, giro, secondi, fine) {
       conRegole(box, 'Quattro regole', 'Guardale: servono per i dieci problemi mescolati. Il tempo parte quando premi il pulsante.', 'Comincia', () => serie(box, mescolati(10), secondi(TEMPO_DOMANDE), fine));
     },
     gioco(box, n, giro, secondi, fine) {
       const tipi = n === 0 ? mescola([0, 1, 2, 3]).flatMap(t => [t, t]) : mescolati(n === 1 ? 8 : 10);
-      conRegole(box, `Livello ${n + 1}`, n === 0 ? 'Due problemi dello stesso tipo, poi altri due.' : 'Ora sono mescolati. Prima di toccare, chiediti che cosa chiede.', 'Comincia', () => serie(box, tipi, secondi(TEMPO_DOMANDE), fine));
+      conRegole(box, `Livello ${n + 1}`, n === 0 ? 'Due problemi dello stesso tipo, poi altri due.' : 'Ora sono mescolati. Prima di toccare, guarda bene che cosa chiede il problema.', 'Comincia', () => serie(box, tipi, secondi(TEMPO_DOMANDE), fine));
     },
     guidato(box, { finito }) {
       const d = L.alternata.guidato;
       const frase = i => G.scelta(box, { titolo: d.scelte[i].testo, opzioni: d.scelte[i].opzioni, fine: () => i + 1 < d.scelte.length ? frase(i + 1) : blocco() });
       const giro = (tipi, poi) => serie(box, tipi, 0, (r, sec, mostraEsito) => poi(r, mostraEsito));
-      const blocco = () => conRegole(box, 'Prima a blocchi', 'Tre problemi dello stesso tipo. Nota quanto poco devi pensare alla scelta.', 'Comincia', () => { const t = tra2(0, 3); giro([t, t, t], (r, mostraEsito) =>
+      const blocco = () => conRegole(box, 'Prima a blocchi', 'Tre problemi dello stesso tipo. Vedrai che il calcolo lo scegli quasi senza pensarci.', 'Comincia', () => { const t = tra2(0, 3); giro([t, t, t], (r, mostraEsito) =>
         mostraEsito({ titolo: 'Blocco finito', avanti: azioni(primo('Ora mescolati', mix)) })); });
       const mix = () => conRegole(box, 'Ora mescolati', 'Quattro problemi, uno per tipo. Qui la scelta è la parte difficile.', 'Comincia', () => giro(mescola([0, 1, 2, 3]), r =>
-        finito(r.giuste === 4 ? 'Le hai riconosciute tutte' : 'Hai sentito la differenza', `${r.giuste} su 4 mescolati. A ogni problema hai dovuto scegliere la regola: è questo che si allena.`)));
+        finito(r.giuste === 4 ? 'Le hai riconosciute tutte' : 'Mescolati sono più difficili', `${r.giuste} su 4 mescolati. Ogni volta hai dovuto scegliere la regola, ed è proprio quello che si allena qui.`)));
       frase(0);
     },
     usala(box, { finito }) {
@@ -736,9 +736,9 @@ const Corsi = (() => {
     livelli: ['Quattro cose, una parola', 'Sei cose, una frase', 'Dieci cose, due frasi'],
     titoloGioco: 'Crea la sigla', testoGioco: '', riprova: 'Riprova con un’altra lista',
     cosa: 'parole', tempo: 'per studiare', diverso: 'Le cose erano diverse, e per inventare le frasi hai avuto tempo a parte',
-    meglio: 'Bel passo avanti. La sigla ti dice anche quante cose sono.',
+    meglio: 'La sigla ha anche un altro vantaggio: ti dice quante cose sono.',
     uguale: 'Può capitare: inventare una frase chiede attenzione. Le prove su questa tecnica sono poche.',
-    esempio: d => h('figure.scena', {}, h('p.numero', {}, 'LUPO'), h('figcaption', {}, d.didascalia)),
+    esempio: d => h('figure.scena', {}, UI.spiegaDisegno('acronimi'), h('figcaption', {}, d.didascalia)),
     sfida(box, giro, secondi, fine) {
       const lista = L.acronimi.liste[giro % 2];
       G.studia(box, { titolo: 'Guarda le dieci cose', testo: 'Ricordale in ordine, come faresti di solito.', parole: lista, etichette: lista.map((_, i) => String(i + 1)), secondi: secondi(TEMPO_STUDIO), fine: sec =>
@@ -754,7 +754,7 @@ const Corsi = (() => {
         h('ol.parole.uno', {}, d.parola.lista.map(p => h('li', {}, h('strong.iniziale', {}, p[0].toUpperCase()), p.slice(1)))),
         azioni(primo('Nascondi e interrogami', () => ricostruisci(box, d.parola.lista, 0, (r, sec, mostraEsito) => mostraEsito({ titolo: 'La parola ti guida', avanti: azioni(primo('Ora la frase la fai tu', tua)) })))));
       const tua = () => crea(box, { gruppi: [[d.frase.lista, d.frase.idea]], iniziali: t.frasi, scritte: t.frasi, fine: () => { salva(); ricostruisci(box, d.frase.lista, 0, (r, sec, mostraEsito) =>
-        mostraEsito({ titolo: r.giuste === r.totale ? 'Lista ricostruita' : 'Quasi', avanti: azioni(primo('Finisco l’esercizio', () => finito('Due modi, stessa idea', 'Una parola quando le lettere la permettono, una frase quando non la permettono.'))) })); } });
+        mostraEsito({ titolo: r.giuste === r.totale ? 'Lista ricostruita' : 'Quasi', avanti: azioni(primo('Finisco l’esercizio', () => finito('Puoi fare in due modi', 'Se con le iniziali viene fuori una parola, usa quella. Se non viene, inventa una frase.'))) })); } });
       pronta();
     },
     usala(box, { t, salva, finito, carta }) {

@@ -32,7 +32,7 @@ function passoCopertina(v, metti) {
   let scure = false, aspetta = 0;
   const mostra = () => {
     dipingi(cv, L);
-    const n = parole(L.testo); avviso.textContent = n > 5 ? '⚠️ ' + n + ' parole sono tante: sul telefono non si leggono. Prova con 3 o 4.' : 'L\'angolo in basso a destra resta coperto dalla durata: non metterci niente di importante.';
+    const n = parole(L.testo); avviso.textContent = n > 5 ? '⚠️ ' + n + ' parole sono tante: sul telefono non si leggono. Prova con 3 o 4.' : 'Nell\'angolo in basso a destra YouTube scrive la durata, quindi non metterci niente di importante.';
     clearTimeout(aspetta); aspetta = setTimeout(anteprime, 200);
   };
   const anteprime = () => {
@@ -49,7 +49,7 @@ function passoCopertina(v, metti) {
     try { L.img = await createImageBitmap(f); L.zoom = 1; L.x = L.y = .5; disegna(); } catch { toast('Non riesco ad aprire questa foto: prova con un JPG o un PNG.'); }
   } });
   const versioni = el('div', { c: 'versioni' }, v.copertine.map((c, i) => el('figure', {}, el('img', { src: c, alt: 'Versione ' + 'ABC'[i] }), el('figcaption', { c: 'fila', style: 'margin:4px 0' }, el('b', {}, 'ABC'[i]), bott('Togli', () => { if (!confirm('Tolgo questa versione?')) return; v.copertine.splice(i, 1); salva(); disegna(); }, 'testo')))));
-  metti(el('h2', {}, 'La copertina'), el('p', {}, 'Una faccia o un oggetto grande, poche parole, colori che staccano. Si deve capire grande come un francobollo.'),
+  metti(el('h2', {}, 'La copertina'), el('p', {}, 'Metti una faccia o un oggetto grande, poche parole e colori forti. Sul telefono la copertina è piccola come un francobollo e si deve capire lo stesso.'),
     v.breve ? el('p', { c: 'mut' }, 'Per gli Short questo passo è facoltativo.') : null,
     el('div', { c: 'due' },
       el('div', {}, cv, avviso, el('label', { for: 'cfoto' }, L.img ? 'Cambia foto' : 'Scegli una foto'), foto,
@@ -65,7 +65,7 @@ function passoCopertina(v, metti) {
             v.copertine.push(u); if (!salva()) v.copertine.pop(); disegna();
           }, 'p'),
           bott('Scarica per YouTube', () => { if (!L.img && !L.testo.trim()) return toast('Prima carica una foto o scrivi un testo.'); const grande = el('canvas', { width: W * 3, height: H * 3 }); dipingi(grande, L); grande.toBlob(b => { file('copertina-' + nomeFile(titoloDi(v)) + '.jpg', b); toast('Copertina scaricata.'); }, 'image/jpeg', .9); })),
-        el('p', { c: 'mut' }, 'La scarichi a 3840×2160, la misura consigliata da YouTube. Fallo adesso: la foto originale non viene conservata, le versioni salvate qui sono piccole.')),
+        el('p', { c: 'mut' }, 'La scarichi a 3840×2160, la misura consigliata da YouTube. Scaricala adesso, perché qui resta salvata solo una versione piccola.')),
       el('div', {}, el('h3', { style: 'margin-top:0' }, 'Come la vede chi scorre'), ant)),
     v.copertine.length ? [el('h3', {}, 'Le tue versioni'), versioni] : null);
   mostra();

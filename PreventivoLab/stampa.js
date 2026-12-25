@@ -70,9 +70,9 @@
 
   function sollecito(q, dati, inc) {
     return 'Buongiorno' + (q.cliente.nome ? ' ' + q.cliente.nome : '') + ',\n' +
-      'le scrivo per un gentile promemoria: per il preventivo n. ' + numeroDi(q) + (q.titolo ? ' (' + q.titolo + ')' : '') +
+      'le scrivo per ricordarle un pagamento: per il preventivo n. ' + numeroDi(q) + (q.titolo ? ' (' + q.titolo + ')' : '') +
       ' resta da saldare ' + C.euro(inc.residuo) + (q.pagareEntro ? ', con scadenza ' + C.dataIt(q.pagareEntro) : '') + '.\n' +
-      'Se ha già provveduto, non tenga conto di questo messaggio.\nGrazie e buona giornata' + (dati.nome ? '\n' + dati.nome : '');
+      'Se ha già pagato, non tenga conto di questo messaggio.\nGrazie e buona giornata' + (dati.nome ? '\n' + dati.nome : '');
   }
 
   g.Stampa = { foglio, testo, sollecito, numeroDi, pct, AVVISO };

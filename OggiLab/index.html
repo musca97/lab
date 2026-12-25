@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>OggiLab</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="OggiLab"><meta property="og:description" content="Ti propone ogni giorno una cosa piccola da fare."><meta property="og:url" content="https://musca97.github.io/lab/OggiLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/OggiLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../comune/oggi-192.png">
+<meta name="description" content="Ti propone ogni giorno una cosa piccola da fare."><meta name="theme-color" content="#e8e2d3"><link rel="icon" href="../comune/oggi.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<style>
+/* Il calendario da muro a strappo: un foglio al giorno. Finito il compito, il foglio si stacca. */
+:root{--fondo:#e8e2d3;--foglio:#fffefa;--ink:#221d18;--mut:#665d52;--riga:#d3cab8;--forte:#b3231b;--sulforte:#fff;--accento:#b3231b;--tit:"Rockwell","Roboto Slab","Bookman Old Style",Georgia,serif;--r:6px;--largo:1000px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#1d1a17;--foglio:#2b2621;--ink:#f6efe4;--mut:#bdb0a0;--riga:#4a4138;--forte:#ff7d6e;--sulforte:#2a0d09;--accento:#ff7d6e}}
+.blocco{position:relative;max-width:460px;margin:26px auto 30px;background:var(--foglio);border-radius:0 0 8px 8px;box-shadow:0 5px 0 -2px var(--riga),0 10px 0 -4px var(--riga),0 22px 34px rgba(40,25,10,.22)}
+.blocco:before{content:"";position:absolute;left:22%;right:22%;top:-13px;height:20px;background:radial-gradient(circle at 10px 10px,var(--mut) 0 6px,transparent 7px) left/20px 20px no-repeat,radial-gradient(circle at 10px 10px,var(--mut) 0 6px,transparent 7px) right/20px 20px no-repeat}
+.mese{background:#b3231b;color:#fff;text-align:center;font:700 1.15rem var(--tit);letter-spacing:.06em;text-transform:uppercase;padding:14px 10px 12px;border-radius:8px 8px 0 0;border-bottom:3px dotted var(--fondo)}
+.num{text-align:center;font:800 clamp(6rem,32vw,9.2rem)/.95 var(--tit);color:var(--forte);margin:14px 0 0;font-variant-numeric:lining-nums}.sett{text-align:center;font:600 1.2rem var(--tit);margin:0 0 14px}
+.cose{list-style:none;margin:0;padding:0 16px 18px}.cose li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--riga)}.cose img{width:52px;height:52px;border-radius:12px;grid-row:span 2}.cose b{line-height:1.3}.cose .fila{margin:4px 0 0}.fatta b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.b{display:inline-flex;align-items:center;text-decoration:none}.b.p{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}.b.testo{border:0;background:none;text-decoration:underline;padding:8px 0}
+.strappo{animation:strappo .7s cubic-bezier(.5,0,.8,.4) forwards;transform-origin:8% 0}@keyframes strappo{30%{transform:rotate(5deg)}100%{transform:translate(12vw,70vh) rotate(24deg);opacity:0}}
+.scelte{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}.scelte button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2;padding:12px 6px;min-height:110px;min-width:0;overflow-wrap:anywhere}.scelte img{width:52px;height:52px;border-radius:10px;flex:none}.scelte button[aria-pressed=true]{border:3px solid var(--forte);padding:10.5px 4.5px;background:color-mix(in srgb,var(--forte) 14%,var(--foglio))}
+.totale{background:#b3231b;color:#fff;border-radius:10px;padding:18px 16px;margin:0 0 14px}.totale h1{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;margin:0 0 6px}.totale h1 b{font-size:clamp(4.4rem,24vw,7rem);line-height:.95;font-variant-numeric:lining-nums}.totale p{margin:0}
+.sette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 0;padding:0;list-style:none;text-align:center;font-weight:700}.sette i{display:grid;place-items:center;aspect-ratio:1;max-width:58px;margin:0 auto 3px;border-radius:8px;border:2px dashed rgba(255,255,255,.75);font:800 1.3rem var(--tit);font-style:normal}.sette .pieno i{border:0;background:#fffefa;color:#b3231b}
+.griglia{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:470px}.griglia i{aspect-ratio:1;border-radius:3px;background:var(--riga)}.griglia i.un{background:color-mix(in srgb,var(--forte) 55%,var(--foglio))}.griglia i.tu{background:var(--forte)}.griglia i.ora{outline:2px solid var(--ink);outline-offset:1px}.griglia i.dopo{visibility:hidden}
+.righe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 12px;align-items:center}.tappe{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.tappe li{width:84px;text-align:center;border:2px dashed var(--mut);border-radius:8px;padding:10px 4px;color:var(--mut);line-height:1.2}.tappe b{display:block;font:800 1.9rem/1.1 var(--tit);font-variant-numeric:lining-nums}.tappe li.si{border:2px solid var(--forte);border-top-width:14px;color:var(--ink);font-weight:700}
+#attestato{display:none}@media print{body{background:#fff}#testa,main>*:not(#attestato),#toast{display:none!important}#attestato{display:block;border:3mm double #b3231b;padding:22mm 14mm;text-align:center;color:#221d18;margin:10mm 0}#attestato h2{font-size:30pt;margin:0 0 10mm}#attestato .chi{font:700 24pt var(--tit);border-bottom:1px solid #665d52;display:inline-block;padding:0 12mm 2mm}#attestato p{max-width:none;font-size:13pt}}
+.eroe{--ef:#eab63e;--ei:#2a1a06}.eroe.muro{display:block;min-height:0;padding-block:18px 26px;text-align:center}.eroe.muro .detto{padding:0}.eroe.muro p{margin-inline:auto}.eroe .blocco{text-align:left;color:var(--ink);box-shadow:0 5px 0 -2px #d3cab8,0 10px 0 -4px #b9ae98,0 30px 40px -8px rgba(80,50,0,.5)}.eroe .blocco .b,.eroe .blocco button{border-color:var(--ink);color:var(--ink)}.eroe .blocco .b.p{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}
+</style></head><body><script src="../app-lab.js"></script><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/lab.js"></script><script>
+'use strict';
+const OB = {
+  memoria: ['Ricordare meglio', 'MemoryLab', ['Fai un passo di una lezione', 'Ripassa le carte di oggi', 'Impara a memoria cinque cose da comprare', 'Rifai un gioco che ti è venuto male', 'Usa una stanza di casa per ricordare tre impegni']],
+  studio: ['Studiare meglio', 'RipassoLab', ['Scrivi tre schede su quello che studi', 'Ripassa le schede di oggi', 'Spiega un argomento con parole semplici', 'Ripassa le schede che sbagli di più']],
+  leggere: ['Leggere di più', 'LibroLab', ['Leggi dieci minuti con il timer', 'Scrivi una frase che ti ha colpito', 'Racconta in due righe cosa hai letto', 'Controlla una notizia con le domande']],
+  inglese: ['Parlare inglese', 'EnglishLab', ['Ascolta e ripeti cinque frasi', 'Aggiungi una frase che ti serve davvero', 'Ripeti ad alta voce le frasi di ieri', 'Fai un giro intero senza guardare']],
+  parlare: ['Parlare senza paura', 'ParlaLab', ['Fai un gradino della scala', 'Parla un minuto a voce alta su un tema', 'Prepara l\'inizio di un discorso', 'Ripeti un gradino già fatto, più lentamente']],
+  piano: ['Suonare il piano', 'PianoLab', ['Suona una canzone, piano', 'Prova due accordi di fila', 'Riconosci cinque note a orecchio', 'Risuona la canzone di ieri senza errori']],
+  rime: ['Scrivere canzoni', 'RimaLab', ['Scrivi quattro versi su oggi', 'Trova sei rime per una parola', 'Fai un minuto di freestyle', 'Riscrivi il ritornello più corto']],
+  codice: ['Programmare', 'CodiceLab', ['Fai una lezione', 'Cambia un numero in un esempio e guarda cosa succede', 'Scrivi un programma di tre righe', 'Rifai una lezione senza aiuti']],
+  tastiera: ['Scrivere veloce', 'TastieraLab', ['Fai una lezione sui tasti', 'Fai la prova di un minuto', 'Scrivi un testo tuo', 'Allena i tasti che sbagli']],
+  calma: ['Trovare calma', 'RespiroLab', ['Tre minuti di respiro lento', 'Respira prima di guardare il telefono', 'Scrivi come stai prima e dopo', 'Cinque minuti, senza fretta']],
+  computer: ['Usare il computer', 'LearnLab', ['Fai una lezione', 'Rifai una prova pratica', 'Prova sul tuo PC una cosa imparata']],
+  telefono: ['Usare il telefono', 'PhoneLab', ['Fai una lezione', 'Rispondi alle domande del ripasso', 'Prova sul tuo telefono una cosa imparata']]
+};
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'], SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const PC = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const appDi = o => APP_LAB.find(a => a.n === OB[o][1]), dove = a => { const d = PC ? a.qui || a.online : a.online || a.qui; return /^https?:/.test(d) ? d : '../' + encodeURI(d); }, icona = a => '../comune/' + (a.i.includes('.') ? a.i : a.i + '.svg');
+function pulisci(x) {
+  const g = {}; for (const [k, v] of Object.entries(x.giorni || {}).sort().slice(-1500)) if (giornoOk(k) && v && Array.isArray(v.f)) g[k] = { f: v.f.filter(i => typeof i === 'string' && /^[a-z]+\d$/.test(i) && OB[i.slice(0, -1)]).slice(0, 6), n: testo(v.n, 400), t: v.t === true, no: Array.isArray(v.no) ? v.no.filter(i => typeof i === 'string' && i.length < 20).slice(0, 6) : [] };
+  return { ob: Array.isArray(x.ob) ? [...new Set(x.ob.filter(o => typeof o === 'string' && Object.hasOwnProperty.call(OB, o)))].slice(0, 4) : [], quanti: intero(x.quanti, 1, 3, 1), ora: /^([01]\d|2[0-3]):[0-5]\d$/.test(x.ora) ? x.ora : '19:00', nome: testo(x.nome, 60), giorni: g };
+}
+const numeroGiorno = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), MAXOB = () => Piu.aperto() ? 4 : 2;
+/* i compiti girano: ogni giorno cose diverse, mai due volte la stessa nello stesso giorno */
+function compiti(d = new Date()) {
+  const ob = D.ob.slice(0, MAXOB()), n = numeroGiorno(d), out = [];
+  for (let k = 0; k < 12 && ob.length && out.length < D.quanti; k++) { const o = ob[(n + k) % ob.length], l = OB[o][2], i = (n + Math.floor(k / ob.length)) % l.length; if (!out.some(c => c.id === o + i)) out.push({ id: o + i, o, t: l[i] }); }
+  return out;
+}
+const scheda = g => D.giorni[g] || { f: [], n: '', t: false }, fatti = () => Object.keys(D.giorni).filter(g => D.giorni[g].f.length).sort();
+function segna(id, si) { const g = oggi(), s = D.giorni[g] || (D.giorni[g] = { f: [], n: '', t: false, no: [] }); s.no = si ? [] : [...(s.no || []), id]; s.f = si ? [...new Set([...s.f, id])] : s.f.filter(x => x !== id); salva(); }
+function vOggi(metti) {
+  if (!D.ob.length) return vScegli(metti);
+  const d = new Date(), g = oggi(), c = compiti(d), min = Diario.tutto()[g] || {};
+  for (const x of c) if (!scheda(g).f.includes(x.id) && min[OB[x.o][1]] >= 2 && !(scheda(g).no || []).includes(x.id)) segna(x.id, true);
+  const s = scheda(g), tutte = c.every(x => s.f.includes(x.id)), n = fatti().length;
+  if (tutte && s.t) {
+    const no = el('textarea', { id: 'nota', rows: '2', maxlength: '400', placeholder: 'es. Ho capito che…' }); no.value = s.n;
+    return metti(el('h1', {}, 'Per oggi hai finito'), totale(n, 'Domani trovi un foglio nuovo.'),
+      el('section', { c: 'foglio' }, el('label', { for: 'nota', style: 'margin-top:0' }, 'Cosa hai imparato oggi?'), no, el('div', { c: 'fila' }, bott('Salva', () => { D.giorni[g].n = no.value.trim(); if (salva()) toast('Salvato.'); }, 'p'), bott('Rimetti il foglio', () => { D.giorni[g].t = false; salva(); mostraVista('oggi'); }, 'testo'))),
+      el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Vuoi un promemoria?'), promemoria()));
+  }
+  const b = el('div', { c: 'blocco' }, el('div', { c: 'mese' }, MESI[d.getMonth()] + ' ' + d.getFullYear()), el('p', { c: 'num' }, String(d.getDate())), el('p', { c: 'sett' }, SETT[d.getDay()]),
+    el('ul', { c: 'cose' }, c.map(x => { const a = appDi(x.o), si = s.f.includes(x.id); return el('li', { c: si ? 'fatta' : '' }, el('img', { src: icona(a), alt: '' }), el('b', {}, x.t), el('div', { c: 'fila' }, si ? null : el('a', { c: 'b p', href: dove(a) }, 'Apri ' + a.n), bott(si ? '✓ Fatto' : 'Fatto', () => { segna(x.id, !si); mostraVista('oggi'); }, '', { 'aria-pressed': String(si) }))); })));
+  metti(eroe([el('h1', { style: 'position:absolute;left:-9999px' }, 'Oggi'), b, tutte ? el('div', { c: 'fila', style: 'justify-content:center' }, bott('Strappa il foglio', () => { b.classList.add('strappo'); setTimeout(() => { D.giorni[g].t = true; salva(); if (vistaOra[0] === 'oggi') mostraVista('oggi'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 650); }, 'p')) : null,
+    el('p', { style: 'text-align:center;margin-inline:auto' }, tutte ? 'Tutto fatto. Strappa il foglio e buona giornata.' : c.length > 1 ? 'Bastano pochi minuti. Anche una sola va bene.' : 'Bastano pochi minuti.'), el('div', { c: 'fila', style: 'justify-content:center' }, bott('Cambia obiettivi', () => vai('scegli'), 'testo'))], null, 'muro'));
+}
+const CALENDARIO = () => { const d = new Date(); return '<rect x="146" y="70" width="330" height="330" rx="10" fill="#a97c17"/><rect x="140" y="56" width="330" height="330" rx="10" fill="#d9cfba"/><rect x="134" y="44" width="330" height="330" rx="10" fill="#fffefa"/><path d="M464 300v64q0 10-10 10h-70z" fill="#d9cfba"/><path d="M384 374l80-74q-54 6-58 22t-22 52z" fill="#fff" stroke="#d9cfba" stroke-width="2"/><path d="M134 54q0-10 10-10h310q10 0 10 10v62H134z" fill="#b3231b"/><circle cx="200" cy="44" r="13" fill="#5a3f0a"/><circle cx="398" cy="44" r="13" fill="#5a3f0a"/><g text-anchor="middle" font-family="Rockwell,Roboto Slab,Georgia,serif" font-weight="700"><text x="299" y="96" font-size="33" fill="#fff">' + MESI[d.getMonth()].toUpperCase() + '</text><text x="299" y="280" font-size="176" fill="#b3231b" style="font-variant-numeric:lining-nums">' + d.getDate() + '</text><text x="270" y="346" font-size="30" fill="#221d18">' + SETT[d.getDay()] + '</text></g>'; };
+function vScegli(metti) {
+  const scelti = [...D.ob], griglia = el('div', { c: 'scelte' }), q = el('select', { id: 'qt' }, [[1, 'Una'], [2, 'Due'], [3, 'Tre']].map(([v, t]) => el('option', { value: String(v) }, t))), ok = bott('Comincia', () => { if (!scelti.length) return toast('Scegli almeno una cosa.'); D.ob = scelti; D.quanti = Number(q.value); if (salva()) vai('oggi'); }, 'p'); q.value = String(D.quanti);
+  const fai = () => griglia.replaceChildren(...Object.entries(OB).map(([k, [t]]) => bott([el('img', { src: icona(appDi(k)), alt: '' }), t], () => { const i = scelti.indexOf(k); if (i >= 0) scelti.splice(i, 1); else if (scelti.length >= MAXOB()) return toast(MAXOB() === 2 ? 'Puoi sceglierne due. Con Lab Più arrivi a quattro.' : 'Ne puoi tenere quattro. Per aggiungerne un\'altra, prima togline una.'); else scelti.push(k); fai(); }, '', { 'aria-pressed': String(scelti.includes(k)) })));
+  fai(); metti(eroe([el('h1', {}, 'In cosa vuoi migliorare?'), el('p', {}, 'Scegline una o due. Ogni giorno qui trovi una cosa piccola da fare. Tocchi il pulsante e si apre l\'app che serve.')], disegno(CALENDARIO(), '0 0 600 400')), griglia, el('label', { for: 'qt' }, 'Quante cose al giorno?'), q, el('div', { c: 'fila' }, ok));
+}
+function promemoria() {
+  const o = el('input', { type: 'time', id: 'ora', style: 'max-width:170px' }); o.value = D.ora;
+  return [el('label', { for: 'ora' }, 'A che ora?'), o, el('div', { c: 'fila' }, bott('Mettilo nel calendario', () => {
+    if (!o.value) return toast('Scegli un\'ora.'); D.ora = o.value; salva(); const z = D.ora.replace(':', ''), g = oggi().replace(/-/g, '');
+    scarica('promemoria-oggilab.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Suite Lab//OggiLab//IT', 'BEGIN:VEVENT', 'UID:' + nuovoId() + '@oggilab', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART:' + g + 'T' + z + '00', 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:La cosa piccola di oggi', 'DESCRIPTION:https://musca97.github.io/lab/OggiLab/', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:La cosa piccola di oggi', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'), 'text/calendar'); toast('Apri il file scaricato: si aggiunge al calendario.');
+  })), el('p', { c: 'mut' }, 'Si ripete ogni giorno. Per toglierlo, cancellalo dal calendario.')];
+}
+/* il riquadro rosso: quanti giorni fatti e gli ultimi sette, uno per casella */
+function totale(n, sotto) {
+  return el('section', { c: 'totale' }, el('h1', {}, el('b', {}, n), n === 1 ? ' giorno fatto' : ' giorni fatti'), el('p', {}, sotto), el('ol', { c: 'sette', 'aria-label': 'Gli ultimi sette giorni' }, [6, 5, 4, 3, 2, 1, 0].map(i => { const g = piuGiorni(-i), si = scheda(g).f.length > 0, d = new Date(Date.parse(g + 'T12:00:00')); return el('li', { c: si ? 'pieno' : '', 'aria-label': SETT[d.getDay()] + (si ? ': fatto' : ': niente') }, el('i', {}, d.getDate()), SETT[d.getDay()].slice(0, 3)); })));
+}
+function vProgressi(metti) {
+  const f = fatti(), tot = f.length, dia = Diario.tutto(), sett = Piu.aperto() ? 12 : 4, ora = new Date(), lun = (ora.getDay() + 6) % 7, celle = [];
+  for (let i = sett * 7 - 7 + lun; i >= lun - 6; i--) { const g = piuGiorni(-i), n = scheda(g).f.length; celle.push(el('i', { c: (i < 0 ? 'dopo ' : '') + (n > 1 ? 'tu' : n ? 'un' : '') + (i === 0 ? ' ora' : ''), title: g.split('-').reverse().join('/') + ': ' + (n || 'niente') })); }
+  let sette = 0; const min = {}; for (let i = 0; i < 7; i++) { const g = piuGiorni(-i); if (scheda(g).f.length) sette++; for (const [a, m] of Object.entries(dia[g] || {})) min[a] = (min[a] || 0) + m; }
+  const l = Object.entries(min).sort((a, b) => b[1] - a[1]).slice(0, 6), top = l.length ? l[0][1] : 1, note = f.filter(g => D.giorni[g].n).reverse().slice(0, 60);
+  metti(tot ? totale(tot, 'Negli ultimi sette: ' + sette + '. Se salti un giorno non succede niente.') : [el('h1', {}, 'Qui vedi i tuoi progressi'), el('p', {}, 'Fai la prima cosa di oggi e il primo quadratino si colora.')],
+    el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Ultime ' + sett + ' settimane'), el('div', { c: 'griglia', role: 'img', 'aria-label': tot + ' giorni fatti in tutto' }, celle)),
+    l.length ? el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Minuti negli ultimi sette giorni'), el('div', { c: 'righe' }, l.map(([a, m]) => [el('span', {}, a), el('div', { c: 'barra' }, el('i', { style: 'width:' + Math.max(4, m / top * 100) + '%' })), el('b', {}, m < 1 ? '1' : String(Math.round(m)))])), el('p', { c: 'mut', style: 'margin-top:10px' }, 'Contati solo mentre usi le app, e solo su questo dispositivo.')) : null,
+    el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Traguardi'), el('ul', { c: 'tappe' }, [1, 7, 21, 50, 100, 200].map(n => el('li', { c: tot >= n ? 'si' : '' }, el('b', {}, n), n === 1 ? 'giorno' : 'giorni')))),
+    tot >= 21 ? attesta(tot, f) : null, note.length ? el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Cosa ti sei portato a casa'), note.map(g => el('p', { style: 'overflow-wrap:anywhere' }, el('b', {}, g.split('-').reverse().slice(0, 2).join('/') + ' '), D.giorni[g].n))) : null);
+}
+function attesta(tot, f) {
+  if (!Piu.aperto()) return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Il tuo attestato'), el('p', {}, 'È pronto. Per stamparlo serve Lab Più.'));
+  const i = el('input', { id: 'chi', maxlength: '60', autocomplete: 'name' }), chi = el('p', { c: 'chi' }); i.value = D.nome;
+  $('m').append(el('div', { id: 'attestato' }, el('h2', {}, 'Attestato di costanza'), chi, el('p', {}, tot + ' giorni di allenamento, dal ' + f[0].split('-').reverse().join('/') + ' al ' + f[f.length - 1].split('-').reverse().join('/')), el('p', {}, D.ob.map(o => OB[o][0]).join(' · ')), el('p', {}, 'Attestato personale di OggiLab. Non è un titolo ufficiale.')));
+  return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Il tuo attestato'), el('label', { for: 'chi' }, 'Nome da scrivere'), i, el('div', { c: 'fila' }, bott('Stampa l\'attestato', () => { if (!i.value.trim()) { toast('Scrivi il nome.'); return i.focus(); } D.nome = i.value.trim(); salva(); chi.textContent = D.nome; print(); }, 'p')));
+}
+Piu.pronto.then(() => lab({ nome: 'OggiLab', chiave: 'oggilab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['progressi', 'Progressi', vProgressi], ['scegli', '', vScegli]], altro: metti => metti(el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Promemoria'), promemoria())) }));
+</script></body></html>

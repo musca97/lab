@@ -5,32 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>O vinci o smetti</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="O vinci o smetti"><meta property="og:description" content="Vedi quanto ti costa davvero il gioco d’azzardo."><meta property="og:url" content="https://musca97.github.io/lab/OVinciOSmetti/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/OVinciOSmetti.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1747">
 <meta name="description" content="Segna quanto metti e quanto riprendi: vedi i numeri veri del gioco.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona.svg">
 <link rel="apple-touch-icon" href="icona-192.png">
 <style>
-:root{--bg:#eef0fa;--card:#fff;--ink:#181a35;--mut:#636688;--line:#e1e3f2;--acc:#5646e0;--su:#14803c;--giu:#c22f43;--avv:#7a4c00;--avvbg:#fff0cc;--ombra:0 8px 24px rgba(36,30,100,.09)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0d1f;--card:#161a36;--ink:#eceeff;--mut:#9ea2c8;--line:#2a2f55;--acc:#9b8cff;--su:#62d98b;--giu:#ff8592;--avv:#ffd98a;--avvbg:#3b2e0e;--ombra:0 8px 24px rgba(0,0,0,.35)}}
+:root{--bg:#eef0fa;--card:#fff;--ink:#181a35;--mut:#636688;--line:#e1e3f2;--acc:#5646e0;--su:#14803c;--giu:#c22f43;--avv:#7a4c00;--avvbg:#fff0cc;--ombra:0 8px 24px rgba(36,30,100,.09);--btn:#4a3ac4;--btni:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d1f;--card:#161a36;--ink:#eceeff;--mut:#9ea2c8;--line:#2a2f55;--acc:#9b8cff;--su:#62d98b;--giu:#ff8592;--avv:#ffd98a;--avvbg:#3b2e0e;--ombra:0 8px 24px rgba(0,0,0,.35);--btn:#ffc857;--btni:#1b1747}}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,rgba(120,90,255,.22),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px 14px 104px}
 h1{font-size:1.45rem;margin:6px 0 14px;letter-spacing:-.01em}h2{font-size:1.05rem;margin:0 0 10px}p{margin:0 0 10px}
 .logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}.logo svg{width:44px;height:44px;flex:none}
-.logo h1{margin:0;font-weight:800;background:linear-gradient(90deg,var(--acc),#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo h1{margin:0;font-weight:800}
 .grande-logo{flex-direction:column;text-align:center;margin:24px 0}.grande-logo svg{width:96px;height:96px}.grande-logo h1{font-size:2rem}
-.card,.eroe{border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:var(--ombra)}
+.card,.eroe{border-radius:20px;padding:18px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line)}
-.eroe{background:linear-gradient(135deg,#1b1747,#46309a 60%,#8a2f7c);color:#fff}
+.eroe{background:#1b1747;color:#fff}
 .eroe p{margin:0 0 4px;opacity:.9}.eroe .grande{margin:2px 0 6px}.eroe .rosso{color:#ffb4ac}
 .eroe-riga{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .eroe button{margin-top:8px;background:#ffc857;color:#1b1747;border:0;font-weight:700}
-.prob{margin-top:12px}.prob .piccolo{font-size:.82rem;opacity:.8}
+.prob{margin-top:12px}.prob .piccolo{font-size:.85rem}.eroe .grande{font-size:3.4rem;overflow-wrap:anywhere}
+.disegno{margin:12px 0}.disegno figcaption{font-size:.9rem;margin-top:6px}.caselle .si{fill:#ffc857}.caselle .no{fill:var(--vuota,var(--giu))}.eroe .caselle{--vuota:#6b4a7a}.caselle.tante{max-width:340px}
+.card .caselle .si{fill:var(--acc)}.eroe-riga .grande{font-size:clamp(1.9rem,9vw,2.8rem);white-space:nowrap}.eroe-riga{flex-wrap:wrap}
+.aiuto{margin:18px 0 0;text-align:center;font-size:.95rem;color:var(--mut)}
 [hidden]{display:none!important}
 .anello{width:104px;height:104px;flex:none}
 .mut{color:var(--mut);font-size:.9rem}
-.grande{font-size:2.4rem;font-weight:800;line-height:1.1}
+.grande{font-size:2.8rem;font-weight:800;line-height:1.1}
 .su{color:var(--su)}.giu{color:var(--giu)}
 .avviso{background:var(--avvbg);color:var(--avv);border-color:transparent}
 .domanda{border:2px solid var(--acc)}
@@ -38,7 +42,7 @@ h1{font-size:1.45rem;margin:6px 0 14px;letter-spacing:-.01em}h2{font-size:1.05re
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;transition:transform .12s,filter .12s}
 button:hover{filter:brightness(1.06)}button:active{transform:scale(.97)}
 button.b,button.p{display:block;width:100%;margin-top:8px}button.b+.card,button.p+.card{margin-top:12px}
-button.p{background:linear-gradient(90deg,#5646e0,#8b3fc7);color:#fff;border:0;font-weight:700;box-shadow:0 8px 20px rgba(86,70,224,.35)}
+button.p{background:var(--btn);color:var(--btni);border:0;font-weight:700}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;margin:12px 0 4px;font-weight:600;font-size:.95rem}
 input,select,textarea{font:inherit;width:100%;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -46,35 +50,37 @@ input[type=checkbox]{width:22px;min-height:22px;vertical-align:-5px;margin-right
 input[type=range]{padding:0;border:0}
 input[type=file]{padding:8px;font-size:.9rem}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.num b{display:block;font-size:1.3rem}
+.num b{display:block;font-size:clamp(1.25rem,6vw,1.75rem);line-height:1.2;overflow-wrap:anywhere}
 .barra{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:8px}
-.barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),#ffc857);transition:width .5s}
+.barra i{display:block;height:100%;border-radius:9px;background:var(--acc);transition:width .5s}
 .barra.oltre i{background:var(--giu)}
 .riga{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .riga:first-of-type{border-top:0}
 .riga>span:first-child{min-width:0;overflow-wrap:anywhere}
 .riga>span:last-child,.riga>b{flex:none;text-align:right}
-.mini{min-height:40px;padding:6px 10px;font-size:.9rem}
+.mini{min-height:44px;min-width:44px;padding:6px 10px;font-size:.9rem}
 .chip{display:flex;gap:8px;margin-bottom:12px}.chip button{flex:1}
 .chip button.on{background:var(--acc);color:#fff;border-color:transparent}
+a{color:var(--acc)}a[href^="tel:"]{font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.chip button.on{color:#14112e}}
 .riquadro{border:2px dashed var(--line);border-radius:16px;padding:12px;margin-top:12px}
 .evento{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px;display:grid;gap:6px}
 .tre{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}.tre input:first-child{grid-column:1/-1}.evento .mini{justify-self:end}
 .fotine{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fotine img{width:88px;height:88px;object-fit:cover;border-radius:12px;cursor:pointer}
 .fotina{display:grid;gap:4px;justify-items:center;max-width:100%;overflow-wrap:anywhere}
 .velo{position:fixed;inset:0;z-index:9;background:rgba(5,5,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:12px}.velo img{max-width:100%;max-height:85vh}
-.errore{border-left:4px solid var(--giu);padding-left:12px;margin-bottom:12px}.errore p{margin:0}
+.errore{padding:10px 0;border-top:1px solid var(--line)}.errore b{color:var(--giu)}.errore p{margin:0}
 svg{width:100%;height:auto;display:block}
 nav{position:fixed;left:10px;right:10px;bottom:10px;margin:0 auto;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--ombra);display:flex;padding:4px;z-index:5}
 nav[hidden]{display:none}
-nav button{flex:1;min-width:0;border:0;border-radius:18px;background:none;padding:6px 2px;font-size:.75rem;color:var(--mut)}
+nav button{flex:1;min-width:0;border:0;border-radius:18px;background:none;padding:6px 2px;font-size:.82rem;color:var(--mut)}
 nav button span{display:block;font-size:1.3rem}
 nav button.on{background:rgba(120,100,255,.18);color:var(--acc);font-weight:700}
-.medaglia{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;font-size:.9rem}
-.medaglia.si{background:linear-gradient(90deg,#ffe39b,#ffc857);color:#3a2600;border-color:transparent;font-weight:700}
-.medaglia.no{opacity:.45}
+.medaglia{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 6px 6px 0;font-size:.9rem}
+.medaglia.si{background:#ffc857;color:#3a2600;border-color:transparent;font-weight:700}
+.medaglia.no{color:var(--mut);border-style:dashed}
 .orologio{font-size:3.6rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
-summary{cursor:pointer;font-weight:600;padding:8px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;max-width:90vw;z-index:10}
 .griglia{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-bottom:10px}.griglia b{font-size:.75rem;color:var(--mut)}
 .cella{border-radius:9px;border:1px solid var(--line);padding:3px 0;font-size:.75rem;line-height:1.25;color:var(--mut)}.cella i{display:block;font-style:normal;font-weight:800}.cella.no{background:rgba(40,170,90,.16);color:var(--su);border-color:transparent}.cella.si{background:rgba(220,60,80,.16);color:var(--giu);border-color:transparent}
@@ -83,6 +89,7 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
 .card,.eroe{animation:entra .3s ease both}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:900px){main.largo{max-width:1040px;columns:2;column-gap:16px}main.largo>*{break-inside:avoid}main.largo>h1,main.largo>.logo,main.largo>.chip,main.largo>.aiuto{column-span:all}main.largo>button.b,main.largo>button.p{margin-top:0;margin-bottom:8px}main.largo nav{max-width:620px}}
 </style>
 </head>
 <body>
@@ -187,7 +194,14 @@ function segnali() {
 }
 
 /* ---------- viste ---------- */
-function vai(v) { vista = v; if (v !== 'nuova') { modifica = null; bozza = null; } disegna(); scrollTo(0, 0); }
+/* Il tasto Indietro del telefono torna alla schermata prima invece di uscire. leggi() fotografa la schermata, rimetti(foto) la ridisegna; restituisce la funzione da chiamare prima di cambiare schermata. */
+function tornaIndietro(leggi, rimetti) {
+  const pila = [], base = (history.state && history.state.passo) || 0;
+  addEventListener('popstate', e => { const n = ((e.state && e.state.passo) || 0) - base; if (n >= pila.length) return; const v = pila[Math.max(0, n)]; pila.length = Math.max(0, n); rimetti(v || null); });
+  return () => { pila.push(leggi()); try { history.pushState({ passo: base + pila.length }, ''); } catch { pila.pop(); } };
+}
+const segnaPasso = tornaIndietro(() => [vista], v => { vista = v ? v[0] : 'oggi'; modifica = null; bozza = null; disegna(); scrollTo(0, 0); });
+function vai(v) { if (v !== vista) segnaPasso(); vista = v; if (v !== 'nuova') { modifica = null; bozza = null; } disegna(); scrollTo(0, 0); }
 const VOCI = [['oggi', '🏠', 'Oggi'], ['storico', '📒', 'Storico'], ['piano', '🧭', 'Piano'], ['numeri', '📊', 'Numeri'], ['altro', '⚙️', 'Altro']];
 function disegna() {
   clearInterval(timer);
@@ -195,14 +209,18 @@ function disegna() {
   const nav = $('nav'); nav.hidden = !D; nav.textContent = '';
   if (D) VOCI.forEach(([v, i, t]) => nav.append(el('button', { type: 'button', c: vista === v ? 'on' : '', onclick: () => vai(v) }, el('span', {}, i), t)));
   const metti = (...x) => m.append(...x.flat().filter(Boolean));
-  if (!D) return (localStorage.getItem(KC) !== null ? vistaBlocco : vistaInizio)(metti);
+  if (!D) { m.className = ''; (localStorage.getItem(KC) !== null ? vistaBlocco : vistaInizio)(metti); return aiuto(m); }
   ({ oggi: vistaOggi, nuova: vistaNuova, domande: vistaDomande, probabilita: vistaProbabilita, roulette: vistaRoulette, gratta: vistaGratta, esiti: vistaEsiti, macchinetta: vistaMacchinetta, tracker: vistaTracker, analisi: vistaAnalisi, piano: vistaPiano, storico: vistaStorico, numeri: vistaNumeri, freno: vistaFreno, altro: vistaAltro })[vista](metti);
+  // su schermo grande le schermate con tanti riquadri vanno su due colonne
+  m.className = ['oggi', 'numeri', 'analisi', 'altro'].includes(vista) && m.childElementCount > 4 ? 'largo' : '';
+  aiuto(m);
 }
+const aiuto = m => m.append(el('p', { c: 'aiuto' }, 'Il gioco ti pesa? Telefono Verde ', el('a', { href: 'tel:800558822' }, '800 558822'), ', gratuito e anonimo, lun-ven 10-16.'));
 
 function vistaInizio(metti) {
   const p1 = el('input', { type: 'password', id: 'p1', autocomplete: 'new-password' }), p2 = el('input', { type: 'password', id: 'p2', autocomplete: 'new-password' });
   metti(logo(true),
-    card(el('p', {}, 'Segna quanto metti e quanto riprendi: vedi i numeri veri, senza illusioni.'),
+    card(el('p', {}, 'Segna quanto metti e quanto riprendi, così vedi com\'è andata davvero.'),
       el('p', { c: 'mut' }, 'I dati restano solo su questo dispositivo. Nessun account.')),
     el('form', { c: 'card', onsubmit: async e => {
       e.preventDefault();
@@ -318,6 +336,10 @@ function vistaNumeri(metti) {
     n('Vincita più grande', segno(meglio), colore(meglio)), n('Perdita più grande', segno(peggio), colore(peggio)),
     s.min ? n('Ore giocate', (s.min / 60).toLocaleString('it-IT', { maximumFractionDigits: 1 })) : null,
     n('Saldo medio a giocata', segno(Math.round(s.netto / s.n)), colore(s.netto))));
+  if (s.messo && s.netto < 0) {
+    const t = Math.round(s.ripreso / s.messo * 100), d = disegnoProb(t / 100);
+    if (t >= 2) { d.querySelector('figcaption').textContent = 'Di 100 € messi te ne sono tornati circa ' + t + '. Le caselle rosse sono soldi persi.'; d.querySelector('svg').setAttribute('aria-label', d.querySelector('figcaption').textContent); metti(card(el('h2', {}, 'Ogni 100 € messi'), d)); }
+  }
   let c = 0;
   metti(card(el('h2', {}, 'La tua curva'), linea([{ v: [0, ...l.map(g => c += g.ripreso - g.messo)], c: 'var(--acc)' }]), el('p', { c: 'mut' }, 'La riga tratteggiata è lo zero: sotto stai perdendo.')));
   if (s.netto < 0) {
@@ -328,7 +350,7 @@ function vistaNumeri(metti) {
       el('p', { c: 'mut' }, 'Prezzi indicativi.')));
   }
   const prima = ordinate()[0].t, giorni = Math.min(90, Math.max(30, giorniTra(prima, Date.now()) + 1)), rec = somma(D.giocate.filter(g => g.t > Date.now() - giorni * G)).netto;
-  if (rec < 0) metti(card(el('h2', {}, 'Se continui così'), el('p', {}, 'In un anno perderesti circa ', el('b', { c: 'giu' }, eur(Math.round(-rec * 365 / giorni))), '.'), el('p', { c: 'mut' }, 'Stima sugli ultimi ' + giorni + ' giorni: non è una previsione.')));
+  if (rec < 0) metti(card(el('h2', {}, 'Se continui così'), el('p', {}, 'In un anno perderesti circa ', el('b', { c: 'giu' }, eur(Math.round(-rec * 365 / giorni))), '.'), el('p', { c: 'mut' }, 'Stima sugli ultimi ' + giorni + ' giorni. Serve solo a darti un\'idea.')));
   const per = (chiave, nomi) => nomi.map(x => [x, somma(l.filter(g => chiave(g) === x))]).filter(([, q]) => q.n);
   metti(barre('Per gioco', per(g => g.gioco, GIOCHI)), barre('Per giorno della settimana', per(g => GIORNI[new Date(g.t).getDay()], GIORNI)));
   const um = per(g => g.umore, UMORI); if (um.length) metti(barre('Per come ti sentivi', um));
@@ -346,9 +368,9 @@ function vistaFreno(metti) {
     const o = el('div', { c: 'orologio', role: 'timer' });
     const tic = () => { const s = Math.max(0, Math.ceil((D.pausa.fine - Date.now()) / 1000)); o.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
     tic(); timer = setInterval(tic, 1000);
-    metti(card(o, el('p', {}, 'Aspetta che finisca. Bevi un bicchiere d\'acqua, esci, chiama qualcuno: la voglia cala.')), fatti,
+    metti(card(o, el('p', {}, 'Aspetta che finisca. Intanto bevi un bicchiere d\'acqua, esci o chiama qualcuno. Di solito la voglia cala.')), fatti,
       bott('💪 Non gioco' + (D.pausa.importo ? ': salvo ' + eur(D.pausa.importo) : ''), async () => {
-        D.rinunce.push({ t: Date.now(), importo: D.pausa.importo }); D.pausa = null; await salva(); disegna(); toast('Bravo. Segnata nel salvadanaio.');
+        D.rinunce.push({ t: Date.now(), importo: D.pausa.importo }); D.pausa = null; await salva(); disegna(); toast('Fatto, è nel salvadanaio.');
       }, 'p'),
       bott('Gioco lo stesso (segnalo)', async () => {
         if (Date.now() < D.pausa.fine && !confirm('La pausa non è finita. Vuoi davvero giocare adesso?')) return;
@@ -364,16 +386,16 @@ function vistaFreno(metti) {
     } }, el('label', { for: 'q' }, 'Quanto pensavi di mettere? (€)'), q, el('button', { type: 'submit', c: 'p' }, 'Fai 10 minuti di pausa')));
   }
   const tot = salvadanaio(), ob = D.obiettivo;
-  metti(card(el('h2', {}, '🐷 Salvadanaio delle rinunce'), el('div', { c: 'grande su' }, eur(tot)), el('p', { c: 'mut' }, D.rinunce.length + ' volte hai detto no. Mettili davvero da parte.'),
+  metti(card(el('h2', {}, '🐷 Salvadanaio delle rinunce'), el('div', { c: 'grande su' }, eur(tot)), el('p', { c: 'mut' }, D.rinunce.length + ' volte hai detto no. Questi soldi mettili da parte davvero.'),
     ob ? [el('p', {}, 'Obiettivo: ' + (ob.nome || 'il tuo sogno') + ' (' + eur(ob.euro) + ')'), el('div', { c: 'barra' }, el('i', { style: 'width:' + Math.min(100, tot / ob.euro * 100) + '%' }))] : bott('Scegli un obiettivo', () => vai('altro'))));
 }
 
 const MITI = [
   ['«Ho perso tanto, ora tocca a me»', 'No. Nei giochi di fortuna ogni giocata è nuova: le perdite di prima non avvicinano la vincita.'],
   ['«Questa macchinetta sta per pagare»', 'Non si può saperlo. Il risultato è a caso: chi ha giocato prima non cambia niente.'],
-  ['«Ci sono andato vicinissimo»', 'La quasi vincita è una perdita. Spinge a riprovare, ma non dice che vincerai.'],
-  ['«Con il mio metodo si vince»', 'Raddoppiare o scegliere numeri «in ritardo» non cambia le probabilità. Raddoppiando si perde solo più in fretta.'],
-  ['«Ogni tanto vinco, quindi ci guadagno»', 'Si ricordano le vincite più delle perdite. Per questo conta il saldo, non il colpo fortunato.']
+  ['«Ci sono andato vicinissimo»', 'Hai perso e basta. Esserci andato vicino ti fa venire voglia di riprovare, ma non vuol dire che la prossima volta vinci.'],
+  ['«Con il mio metodo si vince»', 'Raddoppiare o scegliere numeri «in ritardo» non cambia le probabilità. Se raddoppi, perdi solo più in fretta.'],
+  ['«Ogni tanto vinco, quindi ci guadagno»', 'Le vincite ce le ricordiamo, le perdite molto meno. Guarda il saldo, lì ci sono tutte e due.']
 ];
 function simulatore() {
   const p = el('input', { id: 'sp', inputmode: 'decimal', value: '1' }), n = el('input', { id: 'sn', type: 'number', min: 10, max: 20000, value: 1000 });

@@ -173,7 +173,7 @@ function vistaNuova(metti) {
       campo('Gioco', gioco), campo('Soldi messi (€)', messo),
       etNome, nome, el('datalist', { id: 'nomi' }, nomi.map(x => el('option', { value: x }))),
       campo('Su quale sito o in quale locale?', sito), el('datalist', { id: 'siti' }, [...new Set(D.giocate.map(x => x.sito).filter(Boolean))].map(x => el('option', { value: x }))),
-      el('label', { for: 'allega' }, '📎 Carica la schedina: PDF o testo si leggono da soli, le foto si conservano'), file, fotine,
+      el('label', { for: 'allega' }, '📎 Carica la schedina. Nelle scommesse sportive leggo PDF e testo, le foto le conservo'), file, fotine,
       sched, numeri, campoVincita, prob,
       campo('Soldi ripresi davvero (€) — vuoto se niente o in attesa', ripreso),
       campo('Quando', quando), campo('Quanti minuti (facoltativo)', min), campo('Come ti sentivi prima', umore),
@@ -215,24 +215,24 @@ function vistaDomande(metti) {
 /* ---------- analisi degli errori ---------- */
 function errori(g) {
   const out = [], add = (k, t, c) => out.push({ k, t, c });
-  if (g.rincorsa) add('rincorsa', 'Inseguivi una perdita', 'La giocata dopo non recupera quella prima. Se perdi, la giornata è chiusa.');
+  if (g.rincorsa) add('rincorsa', 'Inseguivi una perdita', 'Giocare ancora non ti fa recuperare quello che hai perso. Se perdi, per quel giorno basta.');
   if (g.piano === false) add('piano', 'Non avevi deciso prima la cifra', 'Decidi quanto mettere prima di aprire il gioco, e porta solo quella.');
-  if (g.alzato) add('alzato', 'Hai alzato la puntata dopo aver perso', 'Raddoppiare non cambia le probabilità: fa solo perdere più in fretta.');
+  if (g.alzato) add('alzato', 'Hai alzato la puntata dopo aver perso', 'Se raddoppi le probabilità restano uguali, e perdi solo più in fretta.');
   if (g.continuato) add('continuato', 'Hai continuato dopo aver vinto', 'Se vinci, esci: è l\'unico modo per tenere la vincita.');
-  if (g.alcol) add('alcol', 'Avevi bevuto', 'Dopo aver bevuto si decide peggio: niente gioco.');
-  if (['Stressato', 'Arrabbiato', 'Euforico'].includes(g.umore)) add('umore', 'Giocavi da ' + g.umore.toLowerCase(), 'Con le emozioni forti si punta di più. Aspetta che passi.');
-  if (new Date(g.t).getHours() < 6) add('notte', 'Hai giocato di notte', 'La stanchezza fa continuare. Metti un orario oltre il quale non si gioca.');
+  if (g.alcol) add('alcol', 'Avevi bevuto', 'Se hai bevuto non giocare, perché decidi peggio.');
+  if (['Stressato', 'Arrabbiato', 'Euforico'].includes(g.umore)) add('umore', 'Giocavi da ' + g.umore.toLowerCase(), 'Quando sei nervoso o troppo contento punti di più. Aspetta che ti passi.');
+  if (new Date(g.t).getHours() < 6) add('notte', 'Hai giocato di notte', 'Di notte c\'è la stanchezza e vai avanti senza accorgertene. Decidi un\'ora dopo la quale non giochi più.');
   const maxMin = D.budget ? D.budget.minuti : 60;
-  if (g.min > maxMin) add('tempo', 'Sei rimasto ' + g.min + ' minuti', 'Imposta un timer: a ' + maxMin + ' minuti ti alzi.');
+  if (g.min > maxMin) add('tempo', 'Hai giocato per ' + g.min + ' minuti', 'Imposta un timer: a ' + maxMin + ' minuti ti alzi.');
   const p = D.budget ? calcola(D.budget) : null;
   if (p && g.messo > p.volta) add('volta', 'Hai superato la cifra per volta (' + eur(p.volta) + ')', 'Porta solo quella cifra, senza carta.');
   const d = new Date(g.t), inizio = new Date(d.getFullYear(), d.getMonth(), 1).getTime(), lim = limite();
-  if (lim !== null && D.giocate.filter(x => x.t >= inizio && x.t <= g.t).reduce((s, x) => s + x.messo, 0) > lim) add('limite', 'Eri oltre il limite del mese', 'Quando il limite è finito, il mese di gioco è finito.');
+  if (lim !== null && D.giocate.filter(x => x.t >= inizio && x.t <= g.t).reduce((s, x) => s + x.messo, 0) > lim) add('limite', 'Eri oltre il limite del mese', 'Se hai raggiunto il limite, per questo mese non si gioca più.');
   const ev = g.eventi || [], qt = quotaTotale(ev);
-  if (ev.length >= 5) add('lunga', 'Schedina lunga: ' + ev.length + ' eventi', 'Ogni evento in più abbassa la probabilità' + (qt ? ': questa era al massimo ' + percento(100 / qt) : '') + '.');
-  else if (qt > 20) add('quota', 'Quota molto alta (' + decimale(qt) + ')', 'Quota alta vuol dire che esce di rado: al massimo ' + percento(100 / qt) + '.');
+  if (ev.length >= 5) add('lunga', 'Schedina lunga: ' + ev.length + ' eventi', 'Ogni evento in più abbassa la probabilità' + (qt ? '. Secondo le quote questa era al massimo ' + percento(100 / qt) : '') + '.');
+  else if (qt > 20) add('quota', 'Quota molto alta (' + decimale(qt) + ')', 'Se la quota è alta, vuol dire che esce di rado. Secondo le quote, al massimo ' + percento(100 / qt) + '.');
   const perse = ev.filter(v => v.esito === 'persa');
-  if (perse.length === 1 && ev.length > 1) add('uno', 'Persa per un solo evento: ' + (perse[0].e || 'senza nome'), 'Non è «quasi vinta», è persa. È il modo tipico in cui le multiple fanno riprovare.');
+  if (perse.length === 1 && ev.length > 1) add('uno', 'Persa per un solo evento: ' + (perse[0].e || 'senza nome'), 'È persa come tutte le altre. Con le multiple capita spesso, ed è proprio quello che ti fa riprovare.');
   return out;
 }
 function vistaAnalisi(metti) {
@@ -245,9 +245,9 @@ function vistaAnalisi(metti) {
   if (!g.rincorsa) bene.push('Non inseguivi perdite');
   const ev = g.eventi || [];
   const meglio = ev.length
-    ? 'Gli stessi soldi su meno eventi avevano più probabilità di uscire, con una vincita più piccola. Con meno soldi, avresti rischiato meno in ogni caso.'
+    ? 'Con meno eventi è più facile che una schedina esca, anche se paga meno. E se metti meno soldi rischi meno in ogni caso.'
     : g.gioco === 'Poker' ? 'Nel poker conta anche la bravura, ma la perdita massima la decidi tu prima: tavolo più piccolo e un solo ingresso.'
-      : 'Qui non esiste la mossa giusta: poteva andare meglio solo mettendo meno o smettendo prima.';
+      : 'Qui non c\'era una mossa giusta da fare. Potevi solo mettere meno soldi o smettere prima.';
   metti(el('h1', {}, 'Com\'è andata'),
     el('div', { c: 'eroe' }, el('p', {}, (g.nome || g.gioco)), el('div', { c: 'grande' }, segno(netto)), el('p', {}, 'Messi ' + eur(g.messo) + ' · ripresi ' + eur(g.ripreso))),
     ev.length ? card(el('h2', {}, '🎫 La tua schedina'), ev.map(v => el('div', { c: 'riga' }, el('span', {}, ({ presa: '✅ ', persa: '❌ ', attesa: '⏳ ' })[v.esito] + (v.e || 'Evento') + (v.p ? ' · ' + v.p : '')), el('b', {}, v.q ? decimale(v.q) : '—'))),
@@ -276,7 +276,7 @@ function cartaDomanda() {
   if (!D.giocate.length) return null;
   if (ultima && Date.now() - ultima.t < 3 * G) {
     return Date.now() - ultima.t < 60000 && ultima.si && CHECK[ultima.id].allarme
-      ? el('div', { c: 'card avviso' }, el('p', {}, 'È un segnale da non tenere per te. Parlarne aiuta: ', el('a', { href: 'tel:800558822' }, '800 558822'), ', gratuito e anonimo.')) : null;
+      ? el('div', { c: 'card avviso' }, el('p', {}, 'Non tenertelo per te. Parlarne aiuta: ', el('a', { href: 'tel:800558822' }, '800 558822'), ', gratuito e anonimo.')) : null;
   }
   const id = ultima ? (ultima.id + 1) % CHECK.length : 0;
   const rispondi = async si => { D.check.push({ t: Date.now(), id, si }); await salva(); disegna(); toast('Risposta salvata.'); };
@@ -300,7 +300,7 @@ function vistaPiano(metti) {
     const p = calcola(b), speso = somma(D.giocate.filter(g => g.t >= inizioMese())).messo, resta = p.mese - speso;
     const oggi = new Date(), giorni = new Date(oggi.getFullYear(), oggi.getMonth() + 1, 0).getDate() - oggi.getDate() + 1;
     metti(el('div', { c: 'eroe' }, el('p', {}, 'Tetto di gioco consigliato al mese'), el('div', { c: 'grande' }, eur(p.mese)),
-      el('p', {}, p.libero <= 0 ? 'Dopo spese e risparmio non resta nulla: questo mese non si gioca.' : resta < 0 ? 'Sei oltre di ' + eur(-resta) + ': fermati fino al mese prossimo.' : 'Ti restano ' + eur(resta) + ' per ' + giorni + ' giorni.')),
+      el('p', {}, p.libero <= 0 ? 'Tolte le spese e i risparmi non resta niente, quindi questo mese non si gioca.' : resta < 0 ? 'Sei oltre di ' + eur(-resta) + ': fermati fino al mese prossimo.' : 'Ti restano ' + eur(resta) + ' per ' + giorni + ' giorni.')),
       el('div', { c: 'due', style: 'margin-bottom:12px' }, [['Per volta', eur(p.volta)], ['A settimana', eur(p.settimana)], ['Volte al mese', String(b.volte)], ['Minuti per volta', String(b.minuti)]].map(([t, v]) => el('div', { c: 'card num', style: 'margin:0' }, el('span', { c: 'mut' }, t), el('b', {}, v)))),
       card(el('h2', {}, '📋 Le regole del piano'),
         ['Porta solo la cifra per volta: niente carta, niente prelievi.', 'Finita quella cifra, hai finito.', 'Se vinci, metti via la vincita ed esci.', 'Dopo ' + b.minuti + ' minuti ti alzi.', 'Mai per recuperare, mai dopo aver bevuto.'].map(r => el('p', {}, '• ' + r)),
@@ -321,7 +321,7 @@ function vistaPiano(metti) {
     campo('Entrate al mese (€)', ent), campo('Spese fisse al mese: casa, bollette, cibo (€)', spe), campo('Quanto vuoi mettere da parte (€)', ris),
     campo('Quante volte al mese vuoi giocare, al massimo', vol), campo('Minuti massimi per volta', mnt),
     el('button', { type: 'submit', c: 'p' }, 'Calcola il piano'),
-    el('p', { c: 'mut' }, 'Il tetto è il 5% di quello che resta: una soglia prudente scelta dall\'app, non una regola ufficiale. Il meglio resta zero.')));
+    el('p', { c: 'mut' }, 'Il tetto è il 5% di quello che ti resta. È una cifra prudente che abbiamo scelto noi, non una regola ufficiale. La cosa migliore resta non giocare.')));
 }
 
 /* ---------- statistiche: dove va meglio e dove peggio ---------- */
@@ -336,7 +336,7 @@ function altreStatistiche(l, metti) {
   const gruppi = (chiave, nomi) => nomi.map(n => [n, l.filter(g => chiave(g) === n)]);
   const fascia = g => { const h = new Date(g.t).getHours(); return h < 6 ? 'Notte (0-6)' : h < 12 ? 'Mattina (6-12)' : h < 18 ? 'Pomeriggio (12-18)' : 'Sera (18-24)'; };
   metti(el('h1', {}, 'Dove va meglio e dove peggio'),
-    el('p', { c: 'mut' }, 'Racconta il passato: nei giochi di fortuna non dice dove vincerai.' + (l.length < 20 ? ' Con poche giocate le differenze sono solo caso.' : '')),
+    el('p', { c: 'mut' }, 'Qui vedi solo com\'è andata finora. Non ti dice dove vincerai.' + (l.length < 20 ? ' Hai ancora poche giocate, quindi le differenze possono essere solo un caso.' : '')),
     classifica('Slot, schedine e giochi', gruppi(g => g.nome, [...new Set(l.map(g => g.nome).filter(Boolean))])),
     classifica('Siti e locali', gruppi(g => g.sito, [...new Set(l.map(g => g.sito).filter(Boolean))])),
     classifica('A che ora', gruppi(fascia, ['Mattina (6-12)', 'Pomeriggio (12-18)', 'Sera (18-24)', 'Notte (0-6)'])));

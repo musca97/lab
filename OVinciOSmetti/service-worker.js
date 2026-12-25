@@ -1,5 +1,5 @@
 // Prima la rete (così arrivano le correzioni); senza internet si usa la copia salvata.
-const NOME = 'o-vinci-o-smetti-1';
+const NOME = 'o-vinci-o-smetti-2';
 const FILE = ['./', 'index.html', 'dati.js', 'schedina.js', 'macchine.js', 'extra.js', 'piu.js', 'manifest.webmanifest', 'icona.svg', 'icona-192.png', 'icona-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NOME).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('o-vinci-o-smetti-') && x !== NOME).map(x => caches.delete(x)))).then(() => self.clients.claim())));

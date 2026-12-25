@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RipassoLab</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="RipassoLab"><meta property="og:description" content="Ti dice quando ripassare quello che studi."><meta property="og:url" content="https://musca97.github.io/lab/RipassoLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/RipassoLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../comune/ripasso-192.png">
 <meta name="description" content="Schede da ripassare a intervalli e spiegazioni semplici."><meta name="theme-color" content="#123a39"><link rel="icon" href="../comune/ripasso.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
 <style>
-:root{--fondo:#1d4a48;--sufondo:#f6efda;--chiaro:#c9dcd3;--foglio:#fbf4de;--ink:#22211c;--mut:#5d584a;--riga:#d9ceac;--forte:#14504d;--sulforte:#fff;--accento:#f0b44c;--linea:#b9cfe0;--rossa:#c6392f;--testa:#123534;--sutesta:#f6efda;--tit:"Rockwell","Sitka Text",Georgia,serif;--r:5px;--largo:820px}
+:root{--fondo:#1d4a48;--sufondo:#f6efda;--chiaro:#c9dcd3;--foglio:#fbf4de;--ink:#22211c;--mut:#5d584a;--riga:#d9ceac;--forte:#14504d;--sulforte:#fff;--accento:#f0b44c;--linea:#b9cfe0;--rossa:#c6392f;--testa:#123534;--sutesta:#f6efda;--tit:"Rockwell","Sitka Text",Georgia,serif;--r:5px;--largo:1000px}
 @media(prefers-color-scheme:dark){:root{--fondo:#0e2524;--sufondo:#ede6d0;--chiaro:#a9c3b9;--foglio:#29271e;--ink:#f1ead4;--mut:#bcb39a;--riga:#4a4533;--forte:#8fd0c4;--sulforte:#0c201f;--linea:#3c4d59;--rossa:#f0766a;--testa:#081918}}
 body{font-size:18px;color:var(--sufondo)}.foglio,.scheda,.scatola,details{color:var(--ink)}
 main>p.mut,main>.mut{color:var(--chiaro)}.foglio .mut,.scheda .mut{color:var(--mut)}
@@ -13,13 +15,13 @@ main button.p{background:#f0b44c;border-color:#f0b44c;color:#22211c}
 .numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.numeri div{background:var(--foglio);color:var(--ink);border-radius:var(--r);padding:12px 6px;text-align:center;border-top:3px solid var(--rossa)}.numeri b{display:block;font:700 2.2rem/1.1 var(--tit)}.numeri span{font-size:.85rem}
 .scatole{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0;align-items:end}
 .scatola{position:relative;background:var(--foglio);border-radius:0 0 6px 6px;border-top:12px solid var(--c);padding:6px 2px 8px;text-align:center;box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.5);transition:transform .2s}
-.scatola:before{content:"";position:absolute;left:12%;top:-21px;width:42%;height:10px;background:var(--c);border-radius:5px 5px 0 0}.scatola b{display:block;font:700 1.4rem var(--tit)}.scatola span{font-size:.72rem;display:block;line-height:1.25}.scatola.arriva{transform:translateY(-8px)}
+.scatola:before{content:"";position:absolute;left:12%;top:-21px;width:42%;height:10px;background:var(--c);border-radius:5px 5px 0 0}.scatola b{display:block;font:700 1.4rem var(--tit)}.scatola span{font-size:.82rem;display:block;line-height:1.25}.scatola.arriva{transform:translateY(-8px)}
 .scheda{background:var(--foglio);border-radius:6px;box-shadow:0 2px 0 var(--riga),0 6px 0 -1px var(--foglio),0 9px 14px rgba(0,0,0,.35);margin:30px 0 18px;position:relative}
 .linguetta{position:absolute;bottom:100%;left:16px;max-width:80%;background:var(--c,#f0b44c);color:#22211c;border-radius:8px 8px 0 0;padding:2px 14px;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scheda .d{border-bottom:2px solid var(--rossa);padding:20px 18px 10px;font:700 1.4rem/1.35 var(--tit);margin:0;max-width:none}
 .scheda .r{margin:0;max-width:none;padding:0 18px;min-height:7.5em;line-height:2.5em;font-size:1.2rem;white-space:pre-wrap;background:repeating-linear-gradient(transparent 0 calc(2.5em - 1px),var(--linea) calc(2.5em - 1px) 2.5em)}
 .scheda .d,.scheda .r,.carta p,.anteprima li,.spiegato{overflow-wrap:anywhere}
-.voti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.voti button{padding:10px 4px;border-width:0 0 6px}.voti button small{display:block;font-weight:400;font-size:.78rem}
+.voti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.voti button{padding:10px 4px;border-width:0 0 6px}.voti button small{display:block;font-weight:400;font-size:.84rem}
 .voti button:nth-child(1){border-bottom:6px solid #d9534f}.voti button:nth-child(2){border-bottom:6px solid #e8a33d}.voti button:nth-child(3){border-bottom:6px solid #5f9e52}
 .volante{position:fixed;z-index:9;background:#fbf4de;border-top:8px solid #c6392f;border-radius:4px;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .mazzo{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-left:10px solid var(--c)}.mazzo div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.mazzo b{font:700 1.2rem var(--tit)}
@@ -28,11 +30,24 @@ details{background:var(--foglio);border-radius:var(--r);padding:4px 18px;margin:
 .anteprima{padding-left:20px;margin:8px 0}
 .spiegato{white-space:pre-wrap;line-height:2}.lunga{background:rgba(240,180,76,.35);border-bottom:3px solid #d08a1c}.spiegato mark{background:none;color:inherit;border-bottom:3px dotted var(--rossa);font-weight:700}
 @media(max-width:560px){body{font-size:17px}.foglio{padding:14px}.scatole{gap:5px}.scatola span{font-size:.66rem}.voti button{font-size:.95rem}}
-</style></head><body><script src="../comune/lab.js"></script><script>
+.mazzi .foglio+.foglio{margin-top:0}@media(max-width:759px){.mazzi{display:grid;gap:14px;margin-bottom:14px}.mazzi .foglio{margin:0}}
+.eroe{--ef:#f0b44c;--ei:#22211c}main .eroe button.p{background:#22211c;border-color:#22211c;color:#fff6df}
+@media(min-width:760px){.mazzi{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mazzi{margin-bottom:14px}.mazzi .foglio{margin:0}.scatola{padding:14px 2px 16px}.scatola b{font-size:2rem}}
+/* schermate interne */
+#m:focus-visible{outline:0}
+.stretta{max-width:680px;margin:0 auto}.stretta>p.mut{color:var(--chiaro)}.stretta .fila>button.p,.stretta .foglio>button.p{min-height:58px;font-size:1.15rem;flex:1;width:100%}
+.stretta .barra{height:16px;border-radius:8px;background:#0f302f;margin:0 0 6px}.stretta .barra i{background:#f0b44c}
+.stretta .scatole{margin:12px 0}.stretta .scheda .d{font-size:1.6rem;padding-top:26px}.stretta .scheda .r{font-size:1.35rem}
+.voti button{min-height:76px;font-size:1.1rem;font-weight:700;border:0!important;color:#1c1b17}.voti button:nth-child(1){background:#f4a09a}.voti button:nth-child(2){background:#f6c96f}.voti button:nth-child(3){background:#a9d693}.voti button small{font-size:.9rem}
+.finito{text-align:center}.finito svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}.finito h2{font-size:2rem}
+.mazzo{border-left:0;border-top:14px solid var(--c);align-content:flex-start}.mazzo div{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start}.mazzo div p{grid-column:1}.mazzo .quante{grid-column:2;grid-row:1/3;text-align:center;font:700 2.4rem/1 var(--tit)}.mazzo .quante small{display:block;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.mazzo button{flex:1}
+.carta p:first-child{font-size:1.15rem}
+main:has(#ric)>h1{grid-column:1/-1}@media(min-width:760px){main:has(#ric){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start;align-items:start}main:has(#ric)>p.mut,main:has(#ric)>[role=alert]{grid-column:1/-1}}
+</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 const PARTENZA = [
   { id: 'capitali', n: 'Capitali d\'Europa', c: 'Francia:Parigi|Spagna:Madrid|Portogallo:Lisbona|Germania:Berlino|Austria:Vienna|Belgio:Bruxelles|Paesi Bassi:Amsterdam|Regno Unito:Londra|Irlanda:Dublino|Danimarca:Copenaghen|Norvegia:Oslo|Svezia:Stoccolma|Finlandia:Helsinki|Polonia:Varsavia|Repubblica Ceca:Praga|Ungheria:Budapest|Grecia:Atene|Romania:Bucarest|Bulgaria:Sofia|Croazia:Zagabria'.split('|').map(x => x.split(':')).map(([p, c]) => ['Capitale: ' + p, c]) },
-  { id: 'tecniche', n: 'Tecniche di studio', c: [['Che cos\'è il ripasso a intervalli?', 'Rivedere la stessa cosa a distanza di giorni sempre più lunghi.'], ['Che cos\'è il richiamo attivo?', 'Provare a ricordare senza guardare, prima di controllare.'], ['Qual è l\'idea della tecnica di Feynman?', 'Spiegare un argomento con parole semplici, come a un bambino, per scoprire cosa non hai capito.'], ['Come funziona la tecnica del pomodoro?', '25 minuti di lavoro su una cosa sola, poi 5 di pausa.'], ['Che cos\'è il sistema Leitner?', 'Schede in scatole: se la sai passa avanti e la rivedi più di rado, se la sbagli torna all\'inizio.'], ['Che cosa vuol dire alternare gli argomenti?', 'Mescolare tipi diversi di esercizi invece di farne tanti uguali di fila.'], ['Che cos\'è il palazzo della memoria?', 'Immaginare le cose da ricordare dentro un luogo che conosci bene, lungo un percorso.'], ['Perché dividere in gruppetti aiuta?', 'Pochi gruppi si ricordano meglio di tanti pezzi sciolti, come un numero di telefono.'], ['Che cosa funziona di più, rileggere o interrogarsi?', 'Interrogarsi: rileggere dà l\'impressione di sapere.'], ['Perché dormire aiuta lo studio?', 'Durante il sonno il cervello consolida i ricordi.']] }];
+  { id: 'tecniche', n: 'Tecniche di studio', c: [['Che cos\'è il ripasso a intervalli?', 'Rivedere la stessa cosa a distanza di giorni sempre più lunghi.'], ['Che cos\'è il richiamo attivo?', 'Provare a ricordare senza guardare, prima di controllare.'], ['Qual è l\'idea della tecnica di Feynman?', 'Spiegare un argomento con parole semplici, come a un bambino, per scoprire cosa non hai capito.'], ['Come funziona la tecnica del pomodoro?', '25 minuti di lavoro su una cosa sola, poi 5 di pausa.'], ['Che cos\'è il sistema Leitner?', 'Schede in scatole: se la sai passa avanti e la rivedi più di rado, se la sbagli torna all\'inizio.'], ['Che cosa vuol dire alternare gli argomenti?', 'Mescolare tipi diversi di esercizi invece di farne tanti uguali di fila.'], ['Che cos\'è il palazzo della memoria?', 'Immaginare le cose da ricordare dentro un luogo che conosci bene, lungo un percorso.'], ['Perché dividere in gruppetti aiuta?', 'Pochi gruppi si ricordano meglio di tanti pezzi sciolti, come un numero di telefono.'], ['Che cosa funziona di più, rileggere o interrogarsi?', 'Interrogarsi. Quando rileggi ti sembra di sapere già tutto, ma spesso non è vero.'], ['Perché dormire aiuta lo studio?', 'Durante il sonno il cervello consolida i ricordi.']] }];
 const MAX_NUOVE = 20, MAX_CARTE = 5000, COL = ['#d9534f', '#e8a33d', '#d9c23f', '#6fa85a', '#4f8fcb'];
 const nuova = (z, m, d) => ({ id: nuovoId(), z, m: m.slice(0, 300), d: d.slice(0, 1000), g: 0, quando: '', e: 0 });
 function pulisci(x) {
@@ -61,33 +76,35 @@ function vota(c, v) {
 const scatole = () => el('div', { c: 'scatole', role: 'group', 'aria-label': 'Le cinque scatole' }, [1, 2, 3, 4, 5].map(n => { const q = D.carte.filter(c => scatola(c) === n).length; return el('div', { c: 'scatola', style: '--c:' + COL[n - 1], 'data-n': n }, el('b', {}, q), el('span', {}, 'scatola ' + n), el('span', {}, ['1 giorno', '3 giorni', '7 giorni', '16 giorni', '35-90 giorni'][n - 1])); }));
 const giorni = n => n === 1 ? '1 giorno' : n + ' giorni';
 /* ---- oggi e ripasso ---- */
+const SCHEDE = [[-15, '#c6392f', 70, 96], [-7, '#3f8a5a', 88, 74], [2, '#2f6db0', 104, 66]].map(([g, c, x, y], i) => '<g transform="rotate(' + g + ' 300 420)"><path d="M' + (x + 26) + ' ' + y + 'v-22q0-12 12-12h96q12 0 12 12v22z" fill="' + c + '"/><rect x="' + x + '" y="' + y + '" width="410" height="262" rx="12" fill="#22211c" opacity=".16" transform="translate(6 9)"/><rect x="' + x + '" y="' + y + '" width="410" height="262" rx="12" fill="' + ['#efe2bd', '#f6ecce', '#fffaea'][i] + '"/>' + (i === 2 ? '<path d="M104 146h410" stroke="#c6392f" stroke-width="4"/>' + [192, 236, 280].map(k => '<path d="M104 ' + k + 'h410" stroke="#b9cfe0" stroke-width="2.5"/>').join('') + '<text x="130" y="122" font-size="29" font-weight="700" font-family="Rockwell,Georgia,serif" fill="#22211c">Capitale del Portogallo?</text><text x="130" y="226" font-size="38" font-family="Segoe Print,Bradley Hand,cursive" fill="#2f4f8f">Lisbona</text>' : '') + '</g>').join('');
 function vOggi(metti) {
   const k = conti();
-  metti(el('h1', {}, k.oggi ? (k.oggi === 1 ? 'Oggi hai 1 scheda' : 'Oggi hai ' + k.oggi + ' schede') : 'Per oggi hai finito'),
+  metti(eroe([el('h1', {}, k.oggi ? (k.oggi === 1 ? 'Oggi hai 1 scheda' : 'Oggi hai ' + k.oggi + ' schede') : 'Per oggi hai finito'),
+    k.oggi ? el('p', {}, 'Leggi la domanda, rispondi a mente, poi guarda la risposta. Bastano pochi minuti.') : null,
+    k.oggi ? el('div', { c: 'fila' }, bott('Comincia il ripasso', () => vai('sessione', ''), 'p')) : el('p', {}, D.carte.length ? 'Per oggi basta. Torna domani, perché ripassare poco e spesso funziona meglio.' : 'Non ci sono schede. Aprine un mazzo e scrivi la prima.')], disegno(SCHEDE, '0 0 600 370')),
     el('div', { c: 'numeri' }, [[k.oggi, 'oggi'], [k.domani, 'domani'], [k.settimana, 'in 7 giorni']].map(([n, t]) => el('div', {}, el('b', {}, n), el('span', {}, t)))),
-    k.oggi ? el('div', { c: 'fila' }, bott('Comincia il ripasso', () => vai('sessione', ''), 'p')) : el('p', {}, D.carte.length ? 'Torna domani: ripassare poco e spesso funziona meglio.' : 'Non ci sono schede. Aprine un mazzo e scrivi la prima.'),
     el('p', { c: 'mut' }, 'Al massimo ' + MAX_NUOVE + ' schede nuove al giorno. Nuove ancora da vedere: ' + k.nuove + '.'), scatole(),
-    D.mazzi.length ? D.mazzi.map(m => riga(m)) : el('div', { c: 'fila' }, bott('Crea un mazzo', () => vai('mazzi'), 'p')));
+    D.mazzi.length ? el('div', { c: 'mazzi' }, D.mazzi.map(m => riga(m))) : el('div', { c: 'fila' }, bott('Crea un mazzo', () => vai('mazzi'), 'p')));
 }
 function riga(m) {
   const k = conti(m.id), t = carte(m.id).length;
-  return el('div', { c: 'foglio mazzo', style: '--c:' + colore(m.id) }, el('div', {}, el('b', {}, m.n), el('p', { c: 'mut', style: 'margin:0' }, t + (t === 1 ? ' scheda' : ' schede') + ', ' + k.oggi + ' per oggi')), k.oggi > 0 && bott('Ripassa', () => vai('sessione', m.id), 'p', { 'aria-label': 'Ripassa ' + m.n }), bott('Apri', () => vai('mazzo', m.id), '', { 'aria-label': 'Apri ' + m.n }));
+  return el('div', { c: 'foglio mazzo', style: '--c:' + colore(m.id) }, el('div', {}, el('b', {}, m.n), el('p', { c: 'mut', style: 'margin:0' }, t + (t === 1 ? ' scheda' : ' schede')), el('span', { c: 'quante' }, k.oggi, el('small', {}, 'per oggi'))), k.oggi > 0 && bott('Ripassa', () => vai('sessione', m.id), 'p', { 'aria-label': 'Ripassa ' + m.n }), bott('Apri', () => vai('mazzo', m.id), '', { 'aria-label': 'Apri ' + m.n }));
 }
 function vSessione(metti, z) {
-  const t = carte(z), coda = [...mescola(t.filter(c => c.quando && c.quando <= oggi())), ...t.filter(c => !c.quando).slice(0, nuoveRimaste())], totale = coda.length, zona = el('div'), dove = el('p', { c: 'mut', role: 'status' }), sopra = el('div');
+  const t = carte(z), coda = [...mescola(t.filter(c => c.quando && c.quando <= oggi())), ...t.filter(c => !c.quando).slice(0, nuoveRimaste())], totale = coda.length, zona = el('div'), dove = el('p', { c: 'mut', role: 'status' }), sopra = el('div'), piena = el('i', { style: 'width:0' }), barra = el('div', { c: 'barra', 'aria-hidden': 'true' }, piena);
   let c, aperta = false, occupato = false, fatte = 0;
   const tasti = e => { if (!aperta || occupato || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const v = ['1', '2', '3'].indexOf(e.key); if (v >= 0) { e.preventDefault(); giudica(v); } };
   document.addEventListener('keydown', tasti); alCambio(() => { document.removeEventListener('keydown', tasti); document.querySelectorAll('.volante').forEach(x => x.remove()); });
   function carta() {
     sopra.replaceChildren(scatole()); c = coda[0]; aperta = false;
-    if (!c) { zona.replaceChildren(el('div', { c: 'foglio' }, el('h2', {}, totale ? 'Finito!' : 'Niente da ripassare qui'), el('p', {}, totale ? 'Hai ripassato ' + (totale === 1 ? '1 scheda' : totale + ' schede') + '.' : 'Torna domani o aggiungi schede.'), bott('Torna a oggi', () => vai('oggi'), 'p'))); return; }
+    if (!c) { barra.hidden = !totale; piena.style.width = '100%'; dove.textContent = ''; zona.replaceChildren(el('div', { c: 'foglio finito' }, totale ? disegno('<g transform="rotate(-8 170 90)"><rect x="80" y="30" width="180" height="120" rx="10" fill="#efe2bd"/></g><rect x="80" y="30" width="180" height="120" rx="10" fill="#fffaea" stroke="#d9ceac" stroke-width="2"/><path d="M80 62h180" stroke="#c6392f" stroke-width="3"/><circle cx="170" cy="108" r="34" fill="#3f8a5a"/><path d="M153 108l12 12 23-25" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', '0 0 340 180') : null, el('h2', {}, totale ? 'Finito!' : 'Niente da ripassare qui'), el('p', {}, totale ? 'Hai ripassato ' + (totale === 1 ? '1 scheda' : totale + ' schede') + '.' : 'Torna domani o aggiungi schede.'), bott('Torna a oggi', () => vai('oggi'), 'p'))); return; }
     const r = el('p', { c: 'r', tabindex: '-1', 'aria-live': 'polite' }), sotto = el('div'), mostra = bott('Mostra la risposta', () => {
       aperta = true; r.textContent = c.d; const n = c.g; r.focus({ preventScroll: true });
       sotto.replaceChildren(el('div', { c: 'voti' }, [['Non la sapevo', 'torna oggi'], ['A fatica', 'tra ' + giorni(INTERVALLI[Math.max(1, n) - 1])], ['La sapevo', 'tra ' + giorni(INTERVALLI[Math.min(n, INTERVALLI.length - 1)])]].map(([a, b], v) => bott([a, el('small', {}, b)], () => giudica(v), '', { 'aria-keyshortcuts': String(v + 1) }))));
     }, 'p');
     sotto.append(el('div', { c: 'fila' }, mostra));
     zona.replaceChildren(el('div', { c: 'scheda' }, el('span', { c: 'linguetta', style: '--c:' + colore(c.z) }, mazzo(c.z).n), el('p', { c: 'd' }, c.m), r), c.e >= 4 ? el('div', { c: 'foglio' }, el('span', { c: 'etic' }, 'Riscrivila più semplice'), el('p', { style: 'margin:8px 0' }, 'Questa ti è sfuggita ' + c.e + ' volte.'), bott('Riscrivi ora', e => e.target.parentNode.replaceChildren(modulo(c, carta)))) : '', sotto);
-    dove.textContent = 'Fatte ' + fatte + ' di ' + totale; mostra.focus({ preventScroll: true });
+    dove.textContent = 'Fatte ' + fatte + ' di ' + totale; piena.style.width = fatte / totale * 100 + '%'; mostra.focus({ preventScroll: true });
   }
   async function giudica(v) {
     if (occupato) return; occupato = true; const da = zona.querySelector('.scheda').getBoundingClientRect();
@@ -102,7 +119,7 @@ function vSessione(metti, z) {
     }
     occupato = false; if (zona.isConnected) carta();
   }
-  metti(el('h1', {}, z ? mazzo(z).n : 'Ripasso di oggi'), sopra, dove, zona, el('div', { c: 'fila' }, bott('Smetti', () => vai('oggi'), 'testo')), el('p', { c: 'mut' }, 'Con la tastiera: Invio mostra, poi 1, 2 o 3.'));
+  metti(el('div', { c: 'stretta' }, el('h1', {}, z ? mazzo(z).n : 'Ripasso di oggi'), barra, dove, zona, sopra, el('div', { c: 'fila' }, bott('Smetti', () => vai('oggi'), 'testo')), el('p', { c: 'mut' }, 'Con la tastiera premi Invio per vedere la risposta, poi 1 se non la sapevi, 2 se l\'hai detta a fatica, 3 se la sapevi.')));
   setTimeout(() => zona.isConnected && carta());
 }
 /* ---- mazzi e schede ---- */
@@ -114,7 +131,7 @@ function modulo(c, dopo) {
 function creaMazzo(n) { const m = { id: nuovoId(), n: n.trim().slice(0, 80) }; D.mazzi.push(m); return m; }
 function vMazzi(metti) {
   const i = el('input', { maxlength: 80, autocomplete: 'off' });
-  metti(el('h1', {}, 'I tuoi mazzi'), D.mazzi.map(riga),
+  metti(el('h1', {}, 'I tuoi mazzi'), el('div', { c: 'mazzi' }, D.mazzi.map(riga)),
     el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); if (!i.value.trim()) return toast('Scrivi il nome del mazzo.'); const m = creaMazzo(i.value); salva(); vai('mazzo', m.id); } }, campo('nm', 'Nome del nuovo mazzo', i), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Crea il mazzo'))),
     D.carte.length > 0 && el('div', { c: 'fila' }, bott('Cerca in tutte le schede', () => vai('mazzo', ''))));
 }
@@ -198,11 +215,11 @@ function vSpiega(metti) {
       el('form', { c: 'foglio', onsubmit: e => {
         e.preventDefault(); const q = dom.value.trim(); if (!q) return toast('Scrivi la domanda.'); if (D.carte.length >= MAX_CARTE) return toast('Troppe schede.');
         let z = dove.value || creato; if (!mazzo(z)) { z = creato = creaMazzo(tema.value).id; }
-        D.carte.push(nuova(z, q, ris.value.trim() || 'Da cercare: completa la risposta.')); salva(); fatte.append(el('li', {}, q)); dom.value = ris.value = ''; dom.focus(); toast('Buco trasformato in scheda.');
+        D.carte.push(nuova(z, q, ris.value.trim() || 'Da cercare. Scrivi qui la risposta quando la trovi.')); salva(); fatte.append(el('li', {}, q)); dom.value = ris.value = ''; dom.focus(); toast('Buco trasformato in scheda.');
       } }, el('h2', {}, 'Trasforma i buchi in schede'), campo('bd', 'Che cosa non sai spiegare? Scrivilo come domanda', dom), campo('br', 'Risposta (se non la sai, lascia vuoto)', ris), campo('bm', 'Mazzo', dove), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Crea la scheda')), fatte));
     out.scrollIntoView({ block: 'start' });
   }
-  metti(el('h1', {}, 'Spiegalo semplice'), el('p', {}, 'Scegli un argomento e spiegalo come a un bambino. Dove ti inceppi, lì c\'è da studiare.'),
+  metti(el('h1', {}, 'Spiegalo semplice'), el('p', {}, 'Scegli un argomento e spiegalo come a un bambino. Il punto in cui ti inceppi è quello da studiare.'),
     el('div', { c: 'foglio' }, campo('tm', 'Argomento', tema), el('datalist', { id: 'temi' }, D.mazzi.map(m => el('option', { value: m.n }))), campo('sp', 'La tua spiegazione', t),
       el('p', { c: 'mut' }, 'Preferisci parlare? Usa il microfono della tastiera del telefono, o i tasti Windows + H sul computer.'),
       el('div', { c: 'fila' }, bott('Controlla', controlla, 'p'), bott('Ricomincia', () => { if (t.value && !confirm('Cancello la spiegazione?')) return; D.spiega = { tema: '', t: '' }; salva(); vai('spiega'); }, 'testo'))), out);
