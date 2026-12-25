@@ -33,11 +33,19 @@ footer{background:var(--foglio);padding:26px 0 40px}footer h2{font:800 1.4rem "B
 @media(max-width:420px){#muro{grid-template-columns:1fr 1fr;gap:30px 10px}nav .dentro{gap:0;padding:0 6px;justify-content:space-between}nav button{padding:0 7px;font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .copie{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 10px}footer button,footer input::file-selector-button{font:inherit;font-weight:700;min-height:46px;padding:0 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}footer input[type=file]{font:inherit;max-width:100%}footer label{font-weight:700}.fuori{font-size:.92em;opacity:.85}#esito:empty{display:none}
+.mini{font:800 1.12rem "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;margin:20px 0 8px}.subito{display:grid;gap:8px;margin:0 0 14px}
+.subito a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 10px;color:var(--ink);text-decoration:none;font-weight:600;border:2px solid var(--sagoma);border-radius:8px}.subito a:hover{border-color:var(--ink)}.subito img{border-radius:9px;flex:none}
+.tasto{font:inherit;font-weight:700;min-height:50px;padding:0 20px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--foglio);cursor:pointer}.vuota{background:none;color:var(--ink)}
+dialog{width:min(360px,calc(100vw - 28px));border:0;border-radius:8px;padding:22px;text-align:center;background:var(--foglio);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(10,20,26,.7)}dialog h2{font:800 1.4rem "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;margin:0 0 14px}dialog img{width:100%;max-width:260px;height:auto;border-radius:6px}.ind{font-weight:700;margin:10px auto 4px;user-select:all}.due{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+@media(min-width:640px){.subito{grid-template-columns:repeat(3,1fr)}.subito a{flex-direction:column;text-align:center;padding:12px 8px}}
 </style></head><body>
 <header><div class="dentro"><div class="cartone"><h1>Un attrezzo per ogni cosa</h1>
 <p>App piccole, ognuna fa bene un lavoro solo. Si aprono subito, senza account, e quello che scrivi resta sul tuo dispositivo.</p>
 <ul class="legenda"><li class="nastro gratis">Gratis</li><li class="nastro una">Paghi una volta</li><li class="nastro mese">Abbonamento</li></ul>
-<p style="margin:12px 0 0" id="prova">Adesso sono tutte in prova: le apri senza pagare.</p></div></div></header>
+<p style="margin:12px 0 0" id="prova">Adesso sono tutte in prova: le apri senza pagare.</p>
+<h2 class="mini">Hai un minuto? Comincia da qui</h2><div class="subito" id="subito"></div>
+<button type="button" class="tasto" id="mostra">Mostrala a qualcuno</button></div></div></header>
+<dialog id="qr" aria-labelledby="qrt"><h2 id="qrt">Inquadra con la fotocamera</h2><img src="comune/qr.svg" alt="Codice da inquadrare: apre musca97.github.io/lab" width="260" height="260"><p class="ind">musca97.github.io/lab</p><p id="qre" role="status"></p><div class="due"><button type="button" class="tasto" id="manda">Manda il link</button><button type="button" class="tasto vuota" id="chiudi">Chiudi</button></div></dialog>
 <nav aria-label="Scegli per bisogno"><div class="dentro" id="filtri"></div></nav>
 <main><h2 id="cosa" style="position:absolute;left:-999px">Tutte le app</h2><ul id="muro" class="dentro" aria-labelledby="cosa"></ul></main>
 <footer><div class="dentro"><h2>I tuoi dati</h2><p>Ogni app salva solo nel browser che stai usando. Con una copia sola li metti al sicuro tutti, o li porti su un altro dispositivo.</p>
@@ -60,6 +68,17 @@ function appendi(g) {
   document.getElementById('cosa').textContent = GRUPPI.find(x => x[0] === g)[1] + ' le app';
 }
 GRUPPI.forEach(([id, t]) => { const b = nodo('button', '', t); b.type = 'button'; b.onclick = () => appendi(id); document.getElementById('filtri').append(b); }); appendi('');
+/* tre assaggi per chi apre la vetrina la prima volta, e il codice da far inquadrare agli altri */
+[['PianoLab', 'Suona una canzone vera'], ['MemoryLab', 'Prova la tua memoria'], ['O vinci o smetti', 'Quanto è difficile vincere?']].forEach(([n, t]) => {
+  const a = APP_LAB.find(x => x.n === n), d = a && dove(a); if (!d) return; const l = nodo('a'), im = nodo('img'); l.href = encodeURI(d);
+  im.src = 'comune/' + (a.i.includes('.') ? a.i : a.i + '.svg'); im.alt = ''; im.width = im.height = 44; l.append(im, nodo('span', '', t)); document.getElementById('subito').append(l);
+});
+const LINK = 'https://musca97.github.io/lab/', qr = document.getElementById('qr'), qre = document.getElementById('qre');
+document.getElementById('mostra').onclick = () => { qre.textContent = ''; qr.showModal(); }; document.getElementById('chiudi').onclick = () => qr.close(); qr.onclick = e => { if (e.target === qr) qr.close(); };
+document.getElementById('manda').onclick = async () => {
+  if (navigator.share) { try { await navigator.share({ title: 'Suite Lab', text: 'App piccole e utili, senza account:', url: LINK }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(LINK); qre.textContent = 'Link copiato: incollalo in un messaggio.'; } catch { qre.textContent = 'Non riesco a copiarlo: scrivi l\'indirizzo qui sopra.'; }
+};
 /* copia unica: solo le chiavi scritte in app-lab.js, mai tutto il browser */
 const chiaviDi = a => [a.chiave, a.chiave2].filter(Boolean), $ = i => document.getElementById(i);
 const dici = (x, ...altro) => $('esito').replaceChildren(x + ' ', ...altro), elenca = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l.at(-1) : l[0];
