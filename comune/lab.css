@@ -1,0 +1,25 @@
+/* Base comune delle app Lab. Ogni app cambia colori e caratteri nel proprio <style>. */
+:root{--fondo:#f4f4f2;--foglio:#fff;--ink:#1b1b1b;--mut:#5f5f5f;--riga:#d6d6d2;--forte:#1b1b1b;--sulforte:#fff;--accento:#b8860b;--testa:var(--fondo);--sutesta:var(--ink);--tit:system-ui,"Segoe UI",sans-serif;--r:8px;--largo:900px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--fondo);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+.salta{position:absolute;left:-999px}.salta:focus{left:8px;top:8px;z-index:9;background:var(--foglio);color:var(--ink);padding:10px}
+#testa{background:var(--testa);color:var(--sutesta);display:flex;flex-wrap:wrap;align-items:center;padding:0 max(16px,calc((100vw - var(--largo))/2))}
+#marchio{font:700 1.35rem var(--tit);color:inherit;background:none;border:0;padding:0;min-height:54px;cursor:pointer}
+#nav{display:flex;margin-left:auto}#nav button{background:none;border:0;border-radius:0;color:inherit;opacity:.75;min-height:54px;padding:0 13px;font-weight:600;cursor:pointer}#nav button.on{opacity:1;box-shadow:inset 0 -4px var(--accento)}
+main{max-width:var(--largo);margin:0 auto;padding:26px 16px 80px;outline:0}
+h1{font:700 clamp(1.8rem,6vw,2.7rem)/1.1 var(--tit);margin:0 0 10px;text-wrap:balance;overflow-wrap:anywhere}h2{font:700 1.3rem/1.2 var(--tit);margin:24px 0 10px}h3{font-size:1rem;margin:16px 0 6px}
+p{margin:0 0 12px;max-width:64ch}.mut{color:var(--mut);font-size:.93rem}a{color:inherit}
+button,.b{font:inherit;font-weight:600;min-height:48px;padding:10px 17px;border-radius:var(--r);border:1.5px solid var(--ink);background:var(--foglio);color:var(--ink);cursor:pointer}
+button.p{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}button.testo{border:0;background:none;text-decoration:underline;padding:8px 4px}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accento);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}
+.foglio{background:var(--foglio);border:1px solid var(--riga);border-radius:var(--r);padding:18px;margin:0 0 14px}
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:700px){.due{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;margin:14px 0 5px}input,textarea,select{font:inherit;width:100%;min-width:0;border:1px solid var(--mut);border-radius:var(--r);background:var(--foglio);color:var(--ink);padding:10px 12px;min-height:48px}textarea{resize:vertical;line-height:1.55}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--forte)}input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:22px;accent-color:var(--forte);flex:none;margin:0}.riga{display:flex;gap:10px;align-items:center}
+.barra{height:10px;background:var(--riga);border-radius:5px;overflow:hidden}.barra i{display:block;height:100%;background:var(--forte)}
+.si{color:#17693f;font-weight:600}.no{color:#a92a1d;font-weight:600}
+@media(prefers-color-scheme:dark){.si{color:#7bdba9}.no{color:#ff9d8c}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--fondo);padding:12px 18px;border-radius:var(--r);z-index:20;width:max-content;max-width:92vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:560px){#testa{padding:0 14px}#nav{margin:0;width:100%;justify-content:space-between}#nav button{padding:0 5px;min-height:46px;font-size:.96rem}#marchio{min-height:46px}}

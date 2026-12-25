@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecniche di memoria</title>
+<meta name="description" content="Corso interattivo sulle tecniche di memoria: si impara facendo. Funziona senza internet e senza account.">
+<meta name="author" content="Antonio">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2440c4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10152e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" id="testata">
+  <a class="marchio" href="#percorso"><img src="icona.svg" alt="" width="40" height="40"><span>Tecniche di memoria</span></a>
+  <nav aria-label="Menu" id="menu">
+    <a href="#percorso">Percorso</a>
+    <a href="#ripasso">Ripasso<span class="bollo" id="bollo" hidden></span></a>
+    <a href="#altro">Altro</a>
+  </nav>
+</header>
+<div id="avvisi"></div>
+<main id="contenuto" tabindex="-1">
+  <noscript><p>Per usare questo corso bisogna attivare JavaScript nel browser.</p></noscript>
+</main>
+<p id="annunci" class="solo-voce" aria-live="polite"></p>
+<script src="lezioni.js"></script>
+<script src="dati.js"></script>
+<script src="giochi.js"></script>
+<script src="corsi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

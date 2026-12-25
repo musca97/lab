@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ViaggioLab</title>
+<meta name="description" content="Prepara il viaggio senza fretta: cose da fare, valigia, giorni e spese."><meta name="theme-color" content="#0a1f44"><link rel="icon" href="../comune/viaggio.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<style>
+:root{--fondo:#1756c4;--foglio:#fff;--ink:#0a1f44;--mut:#48577a;--riga:#c5d0e6;--forte:#0a1f44;--sulforte:#fff;--accento:#ff8a1f;--testa:#0a1f44;--sutesta:#fff;--tit:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--mono:Consolas,"SF Mono","Roboto Mono",monospace;--r:6px;--largo:820px;--timbro:#c22c18}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#07102b;--foglio:#14244a;--ink:#eef2ff;--mut:#aebbdc;--riga:#31467a;--forte:#ffb14a;--sulforte:#171003;--testa:#030918;--timbro:#ff8f7a}}
+body{color:#fff;font-size:18px;background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.045) 38px 76px),var(--fondo)}
+#testa{border-bottom:6px solid var(--accento)}#marchio{text-transform:uppercase;letter-spacing:.08em}
+h1,h2{letter-spacing:.02em}.foglio,.pass{color:var(--ink)}.foglio{box-shadow:0 4px 0 rgba(3,10,35,.35)}.foglio>h2:first-child{margin-top:0}
+.mut{color:#dbe6ff}.foglio .mut,.pass .mut{color:var(--mut)}button.testo{color:inherit;min-width:44px}#toast{color:#fff}@media(prefers-color-scheme:dark){#toast{color:#07102b}}
+a{text-underline-offset:3px}a.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.pass{background:var(--foglio);border-radius:16px;margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) 232px;box-shadow:0 8px 0 rgba(3,10,35,.35);position:relative}
+.pass .striscia{grid-column:1/-1;background:var(--accento);color:#1b0d00;font:700 .9rem var(--mono);letter-spacing:.18em;padding:8px 18px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pass .corpo{padding:16px 18px;min-width:0}.pass h1{text-transform:uppercase;font-size:clamp(2rem,8vw,3.4rem);margin-bottom:14px}
+.campi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0}.campi dt{font:700 .72rem var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}.campi dd{margin:0;font:700 1.25rem var(--tit);overflow-wrap:anywhere}
+.codice{height:38px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 17px)}
+.matrice{border-left:3px dashed var(--riga);padding:16px 10px;text-align:center;display:grid;place-content:center;gap:8px;position:relative}
+.matrice::before,.matrice::after{content:"";position:absolute;left:-13px;width:23px;height:23px;border-radius:50%;background:var(--fondo)}.matrice::before{top:-12px}.matrice::after{bottom:-12px}
+.matrice small{font:700 .85rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.tabellone{display:flex;gap:5px;justify-content:center;perspective:400px}.flap{display:grid;place-items:center;width:54px;height:78px;border-radius:7px;background:linear-gradient(#242a33 0 49%,#000 49% 51%,#161b22 51%);color:#ffd84d;font:700 3.4rem/1 var(--tit);font-variant-numeric:tabular-nums;animation:gira .5s ease-out both}
+.flap:nth-child(2){animation-delay:.12s}.flap:nth-child(3){animation-delay:.24s}@keyframes gira{0%{transform:rotateX(-90deg)}60%{transform:rotateX(25deg)}100%{transform:none}}
+@media(max-width:620px){.pass{grid-template-columns:minmax(0,1fr)}.matrice{border-left:0;border-top:3px dashed var(--riga)}.matrice::before,.matrice::after{top:-13px;bottom:auto;left:-12px}.matrice::after{left:auto;right:-12px}}
+.timbro{display:inline-block;border:4px double var(--timbro);color:var(--timbro);border-radius:10px;padding:3px 12px;font:700 1rem var(--mono);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-7deg)}
+.voce{display:flex;gap:6px;align-items:center;border-top:1px dashed var(--riga);padding:4px 0}.voce label{display:flex;gap:12px;align-items:center;margin:0;flex:1;min-width:0;min-height:48px;cursor:pointer;font-weight:500;overflow-wrap:anywhere}.voce input[type=checkbox]{width:28px;height:28px}.voce label>span{min-width:0}.voce.fatto .nome{text-decoration:line-through;color:var(--mut)}.voce .quando{display:block;font:600 .85rem var(--mono);color:var(--mut)}.voce .tardi{color:var(--timbro)}
+.voce button{min-width:44px;min-height:44px;padding:4px 8px;border-color:var(--riga)}.voce output{min-width:2ch;text-align:center;font:700 1.2rem var(--mono)}
+.conta{display:flex;gap:4px;align-items:center;flex:none}.valigia .voce{flex-wrap:wrap;justify-content:flex-end}.valigia .voce label{flex:1 1 104px;hyphens:auto}@media(max-width:420px){.foglio.valigia{padding:16px 9px}.valigia .voce label{gap:8px;font-size:.95rem}}
+.testata{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cartellini{display:flex;flex-wrap:wrap;gap:12px}.cartellino{background:var(--accento);color:#1b0d00;border:0;border-radius:4px 12px 12px 4px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);padding:10px 18px 10px 44px;text-align:left;min-height:62px;font-family:var(--tit);max-width:100%;overflow-wrap:anywhere;position:relative}.cartellino::before{content:"";position:absolute;left:18px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;background:var(--fondo);border:2px solid #fff}.cartellino b{display:block;font-size:1.2rem;text-transform:uppercase}.cartellino:focus-visible{outline-offset:-6px;outline-color:#0a1f44}
+.schede{display:flex;gap:8px;margin:0 0 14px}.schede button{flex:1}.schede button[aria-pressed=true]{background:var(--accento);color:#1b0d00;border-color:var(--accento)}
+details.foglio{padding:0 18px}details summary{cursor:pointer;min-height:56px;display:flex;align-items:center;column-gap:10px;font:700 1.2rem var(--tit);flex-wrap:wrap;padding:6px 0}details summary .mut{font-size:.9rem;overflow-wrap:anywhere;min-width:0}details[open]{padding-bottom:16px}
+.spunta{display:flex;gap:10px;align-items:center;margin:0;min-height:44px;overflow-wrap:anywhere}
+.grande{font:700 clamp(1.7rem,8vw,2.5rem)/1.1 var(--tit);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.num{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--riga);padding:8px 0;flex-wrap:wrap}.num span{min-width:0;overflow-wrap:anywhere}.num b{font-variant-numeric:tabular-nums;margin-left:auto;text-align:right;overflow-wrap:anywhere;min-width:0}
+.barra{height:14px}.barra.oltre i{background:var(--timbro)}
+.persona{display:flex;gap:8px;margin-bottom:8px}.persona button{min-width:48px}
+</style></head><body><script src="../comune/lab.js"></script><script>
+'use strict';
+/* date in giorni interi (UTC): l'ora legale non conta */
+const gg = s => Date.UTC(+s.slice(0, 4), s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+const piu = (s, n) => new Date((gg(s) + n) * 864e5).toISOString().slice(0, 10);
+const tra = (a, b) => gg(b) - gg(a);
+const dataOk = x => giornoOk(x) && x > '1999' && x < '2101' && piu(x, 0) === x ? x : '';
+const data = (s, o = { day: 'numeric', month: 'short' }) => new Date(gg(s) * 864e5).toLocaleDateString('it-IT', { timeZone: 'UTC', ...o });
+const quanti = t => tra(t.dal, t.al) + 1;
+/* soldi in centesimi interi */
+const euro = c => (c / 100).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+const numero = s => { s = String(s).replace(/[\s€]/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return /^\d+(\.\d+)?$|^\.\d+$/.test(s) ? Number(s) : NaN; };
+const inEuro = (t, s) => s.loc ? Math.round(s.cent / t.cambio) : s.cent;
+/* quote uguali: i centesimi che avanzano girano fra le persone, la somma torna sempre */
+function quote(tot, n, giro = 0) { const b = Math.floor(tot / n), r = tot - b * n; return Array.from({ length: n }, (_, i) => b + (((i - giro) % n + n) % n < r ? 1 : 0)); }
+function conti(t) {
+  const c = Object.fromEntries(t.persone.map(p => [p.id, { pagato: 0, quota: 0 }])); let tot = 0;
+  t.spese.forEach((s, k) => { const e = inEuro(t, s); tot += e; c[s.chi].pagato += e; quote(e, s.per.length, k).forEach((q, i) => c[s.per[i]].quota += q); });
+  const deb = [], cred = []; for (const [id, x] of Object.entries(c)) { const d = x.pagato - x.quota; if (d < 0) deb.push([id, -d]); if (d > 0) cred.push([id, d]); }
+  deb.sort((a, b) => b[1] - a[1]); cred.sort((a, b) => b[1] - a[1]);
+  const passa = []; let i = 0, j = 0; while (i < deb.length && j < cred.length) { const v = Math.min(deb[i][1], cred[j][1]); passa.push([deb[i][0], cred[j][0], v]); deb[i][1] -= v; cred[j][1] -= v; if (!deb[i][1]) i++; if (!cred[j][1]) j++; }
+  return { tot, c, passa };
+}
+/* cose da fare: [chiave, gruppo, testo, giorni prima della partenza] */
+const COSE = [['doc', 'Documenti', 'Il documento è valido? Guarda la scadenza', 60], ['regole', 'Documenti', 'Visto, vaccini e regole di ingresso: controlla su Viaggiare Sicuri', 60], ['assic', 'Assicurazione', 'Assicurazione di viaggio: decidi e, se serve, falla', 30], ['salute', 'Assicurazione', 'Informati su come funzionano le cure dove vai', 30],
+  ['trasp', 'Prenotazioni', 'Prenota il viaggio di andata e ritorno', 45], ['dormire', 'Prenotazioni', 'Prenota dove dormire', 30], ['bigl', 'Prenotazioni', 'Salva biglietti e conferme sul telefono', 3],
+  ['carte', 'Banca e carte', 'Controlla che le carte funzionino dove vai, e quanto costano', 14], ['contanti', 'Banca e carte', 'Prendi un po\' di contanti', 3],
+  ['med', 'Medicine personali', 'Medicine per tutti i giorni, più qualche giorno di scorta', 14], ['medico', 'Medicine personali', 'Chiedi al medico o al farmacista se serve un foglio per le medicine', 14],
+  ['dati', 'Telefono e dati', 'Controlla quanto costano chiamate e internet dove vai', 7], ['mappe', 'Telefono e dati', 'Scarica le mappe per usarle senza internet', 2], ['carica', 'Telefono e dati', 'Carica telefono e batteria di riserva', 1],
+  ['piante', 'Casa', 'Chi pensa a piante, animali e posta?', 7], ['frigo', 'Casa', 'Svuota il frigo', 2], ['gas', 'Casa', 'Chiudi acqua, gas, luci e finestre', 0]];
+function cose(t) { return COSE.filter(c => !t.tolte.includes(c[0])).map(([k, gr, x, g]) => ({ k, gr, x, g, fatto: !!t.fatte[k] })).concat(t.mie.map(m => ({ k: m.id, gr: 'Aggiunte da te', x: m.t, g: m.g, fatto: !!t.fatte[m.id], mia: true }))).map(c => ({ ...c, entro: piu(t.dal, -c.g) })); }
+/* valigia: [chiave, gruppo, nome, quantità] */
+function calcola(t) {
+  const n = quanti(t), cap = t.mano ? 5 : 8, g = Math.min(n, cap), terzo = Math.min(Math.ceil(n / 3), t.mano ? 2 : 3), cl = t.clima, v = [];
+  const m = (gr, k, nome, q) => q > 0 && v.push({ k, gr, nome, q });
+  m('Vestiti', 'mutande', 'Mutande', g + 1); m('Vestiti', 'calze', 'Calze (paia)', g + 1);
+  m('Vestiti', 'magliette', 'Magliette', cl === 'caldo' ? g : cl === 'freddo' ? Math.ceil(g / 2) : Math.ceil(g * 2 / 3));
+  if (cl !== 'caldo') m('Vestiti', 'maglie', 'Maglie pesanti', cl === 'freddo' ? terzo : Math.min(Math.ceil(n / 4), 2));
+  m('Vestiti', 'pantaloni', 'Pantaloni', cl === 'caldo' ? Math.min(Math.ceil(n / 7), 2) : terzo);
+  if (cl === 'caldo') m('Vestiti', 'corti', 'Pantaloncini o gonne', terzo);
+  m('Vestiti', 'pigiama', 'Pigiama', Math.min(Math.ceil(n / 7), 2));
+  m('Vestiti', 'scarpe', 'Scarpe comode (paia)', 1); if (n > 1) m('Vestiti', 'ciabatte', 'Ciabatte', 1);
+  if (cl === 'freddo') { m('Vestiti', 'cappotto', 'Giaccone', 1); m('Vestiti', 'berretto', 'Berretto, sciarpa e guanti', 1); }
+  if (cl === 'misto') { m('Vestiti', 'giacca', 'Giacca leggera', 1); m('Vestiti', 'ombrello', 'Ombrello piccolo', 1); }
+  if (cl === 'caldo') m('Vestiti', 'cappello', 'Cappello per il sole', 1);
+  if (cl === 'caldo' || t.mare) { m('Bagno', 'crema', 'Crema solare', 1); m('Bagno', 'occhiali', 'Occhiali da sole', 1); }
+  m('Bagno', 'spazzolino', 'Spazzolino e dentifricio', 1); m('Bagno', 'sapone', t.mano ? 'Sapone e shampoo (flaconi piccoli)' : 'Sapone e shampoo', 1); m('Bagno', 'deo', 'Deodorante', 1); m('Bagno', 'medicine', 'Medicine personali', 1);
+  m('Da non dimenticare', 'documento', 'Documento', 1); m('Da non dimenticare', 'biglietti', 'Biglietti e prenotazioni', 1); m('Da non dimenticare', 'soldi', 'Carte e contanti', 1); m('Da non dimenticare', 'telefono', 'Telefono e caricabatterie', 1); m('Da non dimenticare', 'chiavi', 'Chiavi di casa', 1); if (n > 2) m('Da non dimenticare', 'presa', 'Adattatore, se la presa è diversa', 1);
+  if (t.lavoro) { m('Lavoro', 'abito', 'Vestito da lavoro completo', Math.min(Math.ceil(n / 3), 2)); m('Lavoro', 'camicie', 'Camicie o maglie da lavoro', Math.min(n, 5)); m('Lavoro', 'computer', 'Computer e caricabatterie', 1); }
+  if (t.mare) { m('Mare', 'costume', 'Costumi', n > 1 ? 2 : 1); m('Mare', 'telo', 'Telo mare', 1); }
+  if (t.montagna) { m('Montagna', 'scarponi', 'Scarponi (paia)', 1); m('Montagna', 'zaino', 'Zaino piccolo', 1); m('Montagna', 'pioggia', 'Giacca da pioggia', 1); m('Montagna', 'borraccia', 'Borraccia', 1); }
+  return v;
+}
+const valigia = t => calcola(t).concat(t.extra.map(x => ({ k: x.id, gr: 'Aggiunte da te', nome: x.n, q: 1, mia: true }))).map(x => ({ ...x, q: t.q[x.k] ?? x.q }));
+/* dati */
+const lista = x => Array.isArray(x) ? x : [], ogg = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+const chiaveOk = k => /^[a-z0-9]{1,30}$/i.test(k) && !(k in {});
+const idOk = x => typeof x === 'string' && chiaveOk(x) ? x : nuovoId();
+const spunte = x => Object.fromEntries(Object.entries(ogg(x)).filter(([k, v]) => v === true && chiaveOk(k)).slice(0, 500));
+function pulisciViaggio(v) {
+  v = ogg(v); const dal = dataOk(v.dal) || oggi(), al = dataOk(v.al) && v.al >= dal && tra(dal, v.al) < 120 ? v.al : dal;
+  const persone = lista(v.persone).slice(0, 20).map(p => ({ id: idOk(ogg(p).id), n: testo(ogg(p).n, 30) || 'Senza nome' }));
+  if (!persone.length) persone.push({ id: nuovoId(), n: 'Io' });
+  const ids = persone.map(p => p.id);
+  return { id: idOk(v.id), dest: testo(v.dest, 60) || 'Viaggio', dal, al, persone, budget: intero(v.budget, 0, 1e11, 0), valuta: testo(v.valuta, 12), cambio: Number.isFinite(v.cambio) && v.cambio > 0 && v.cambio < 1e7 ? v.cambio : 1,
+    clima: ['caldo', 'freddo', 'misto'].includes(v.clima) ? v.clima : 'misto', mano: v.mano === true, lavoro: v.lavoro === true, mare: v.mare === true, montagna: v.montagna === true,
+    fatte: spunte(v.fatte), tolte: lista(v.tolte).filter(k => COSE.some(c => c[0] === k)), mie: lista(v.mie).slice(0, 100).map(m => ({ id: idOk(ogg(m).id), t: testo(ogg(m).t, 120), g: intero(ogg(m).g, 0, 400, 7) })).filter(m => m.t),
+    q: Object.fromEntries(Object.entries(ogg(v.q)).filter(([k, n]) => chiaveOk(k) && Number.isInteger(n) && n >= 0 && n <= 99)), andata: spunte(v.andata), ritorno: spunte(v.ritorno), extra: lista(v.extra).slice(0, 200).map(x => ({ id: idOk(ogg(x).id), n: testo(ogg(x).n, 60) })).filter(x => x.n),
+    giorni: Object.fromEntries(Object.entries(ogg(v.giorni)).filter(([k]) => dataOk(k)).slice(0, 400).map(([k, x]) => [k, { m: testo(ogg(x).m, 200), p: testo(ogg(x).p, 200), s: testo(ogg(x).s, 200), note: testo(ogg(x).note, 1000) }])),
+    spese: lista(v.spese).slice(0, 3000).filter(s => Number.isInteger(ogg(s).cent) && s.cent > 0 && s.cent <= 1e11).map(s => { const per = [...new Set(lista(s.per))].filter(i => ids.includes(i)); return { id: idOk(s.id), cosa: testo(s.cosa, 80) || 'Spesa', cent: s.cent, loc: s.loc === true, g: dataOk(s.g) || dal, chi: ids.includes(s.chi) ? s.chi : ids[0], per: per.length ? per : [...ids] }; }) };
+}
+function pulisci(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d) || d.viaggi !== undefined && !Array.isArray(d.viaggi)) throw new Error('dati non validi');
+  const viaggi = lista(d.viaggi).slice(0, 100).map(pulisciViaggio);
+  return { viaggi, ora: viaggi.some(v => v.id === d.ora) ? d.ora : viaggi[0]?.id || '' };
+}
+/* schermate */
+const ora = () => D.viaggi.find(v => v.id === D.ora) || D.viaggi[0];
+/* ridisegna tenendo il punto in cui si era con la tastiera */
+function rifai() { const f = document.activeElement?.dataset?.f, y = scrollY; disegna(); scrollTo(0, y); if (f) document.querySelector('[data-f="' + f + '"]')?.focus({ preventScroll: true }); }
+const cambia = () => { salva(); rifai(); };
+const conViaggio = fn => (metti, arg) => { const t = ora(); if (!t) return vViaggio(metti, 'nuovo'); fn(metti, t, arg); };
+const titolo = (t, x) => el('div', { c: 'testata' }, el('h1', {}, x), el('p', { c: 'mut', style: 'margin:0 0 10px' }, t.dest + ' · ' + data(t.dal) + ' – ' + data(t.al)));
+const timbro = x => el('span', { c: 'timbro' }, x);
+const attenzione = () => el('p', { c: 'mut' }, 'Non scrivere qui numeri di passaporto, di documento o di carta.');
+const sicuri = () => el('a', { c: 'link', href: 'https://www.viaggiaresicuri.it', target: '_blank', rel: 'noopener noreferrer' }, 'Apri viaggiaresicuri.it');
+const spunta = (fatto, al, nome, sotto, f) => el('label', {}, el('input', { type: 'checkbox', checked: fatto, 'data-f': f, onchange: e => al(e.target.checked) }), el('span', {}, el('span', { c: 'nome' }, nome), sotto));
+function voceCosa(t, c) {
+  const n = tra(oggi(), c.entro), q = el('span', { c: 'quando' + (!c.fatto && n < 0 ? ' tardi' : '') }, c.fatto ? 'Fatto' : n < 0 ? 'Era per il ' + data(c.entro) + ': fallo appena puoi' : n === 0 ? 'Da fare oggi' : 'Entro il ' + data(c.entro));
+  return el('div', { c: 'voce' + (c.fatto ? ' fatto' : '') }, spunta(c.fatto, v => { v ? t.fatte[c.k] = true : delete t.fatte[c.k]; cambia(); }, c.x, q, 'c' + c.k), bott('✕', () => { if (c.mia) t.mie = t.mie.filter(m => m.id !== c.k); else t.tolte.push(c.k); delete t.fatte[c.k]; cambia(); }, '', { 'aria-label': 'Togli: ' + c.x, title: 'Non mi serve' }));
+}
+function vOggi(metti) {
+  const t = ora(); if (!t) return vViaggio(metti, 'nuovo');
+  const manca = tra(oggi(), t.dal), dopo = tra(t.al, oggi()), inCorso = manca <= 0 && dopo <= 0, num = manca > 0 ? manca : 1 - manca;
+  const sopra = manca > 0 ? 'Si parte tra' : inCorso ? 'Giorno' : 'Viaggio finito', sotto = manca > 0 ? (manca === 1 ? 'giorno' : 'giorni') : inCorso ? 'di ' + quanti(t) : 'bentornato';
+  const l = cose(t), da = l.filter(c => !c.fatto).sort((a, b) => a.entro.localeCompare(b.entro)), v = valigia(t).filter(x => x.q), dentro = v.filter(x => t.andata[x.k]).length, c = conti(t);
+  const campo = (a, b) => el('div', {}, el('dt', {}, a), el('dd', {}, b)), parola = manca === 0 ? 'OGGI' : dopo > 0 ? 'FINE' : '';
+  metti(el('section', { c: 'pass' }, el('div', { c: 'striscia' }, el('span', {}, 'CARTA D\'IMBARCO'), el('span', {}, 'VIAGGIOLAB')),
+    el('div', { c: 'corpo' }, el('h1', {}, t.dest), el('dl', { c: 'campi' }, campo('Partenza', data(t.dal, { weekday: 'short', day: 'numeric', month: 'short' })), campo('Ritorno', data(t.al, { weekday: 'short', day: 'numeric', month: 'short' })), campo('Durata', quanti(t) + (quanti(t) === 1 ? ' giorno' : ' giorni')), campo('Chi parte', t.persone.map(p => p.n).join(', '))), el('div', { c: 'codice', 'aria-hidden': 'true' })),
+    el('div', { c: 'matrice', role: 'img', 'aria-label': manca === 0 ? 'Si parte oggi' : dopo > 0 ? 'Viaggio finito, bentornato' : sopra + ' ' + num + ' ' + sotto }, el('small', {}, manca === 0 ? 'Si parte' : sopra), el('div', { c: 'tabellone' }, (parola || String(num)).split('').map(x => el('span', { c: 'flap', style: parola ? 'width:42px;font-size:2.6rem' : null }, x))), el('small', {}, manca === 0 ? 'buon viaggio' : sotto))));
+  if (inCorso) metti(el('section', { c: 'foglio' }, el('h2', {}, 'Oggi in programma'), [['m', 'Mattina'], ['p', 'Pomeriggio'], ['s', 'Sera']].map(([k, n]) => el('div', { c: 'num' }, el('span', {}, n), el('b', {}, t.giorni[oggi()]?.[k] || '—'))), el('div', { c: 'fila' }, bott('Scrivi il programma', () => vai('giorni'), 'p'), bott('Segna una spesa', () => vai('spese')))));
+  if (dopo > 0) metti(el('section', { c: 'foglio' }, el('h2', {}, 'Sei tornato'), el('p', {}, 'Totale speso: ' + euro(c.tot) + '.'), el('div', { c: 'fila' }, bott('Guarda le spese', () => vai('spese'), 'p'))));
+  else if (manca >= 0) metti(el('section', { c: 'foglio' }, el('h2', {}, 'La prossima cosa'), da.length ? [voceCosa(t, da[0]), da[0].k === 'regole' ? sicuri() : null, el('div', { c: 'fila' }, bott('Tutte le cose da fare (' + da.length + ')', () => vai('prima'), 'p'))] : [el('p', {}, 'Hai fatto tutto quello che c\'era in lista.'), timbro('Pronto')]));
+  const stato = (n, a, b, dove, az) => el('div', {}, el('div', { c: 'num' }, el('span', {}, n), el('b', {}, a + ' di ' + b)), el('div', { c: 'barra', 'aria-hidden': 'true' }, el('i', { style: 'width:' + (b ? a / b * 100 : 0) + '%' })), bott(az, () => vai(dove), 'testo'));
+  metti(el('section', { c: 'foglio' }, el('h2', {}, 'A che punto sei'), stato('Cose fatte', l.length - da.length, l.length, 'prima', 'Apri la lista'), stato('In valigia', dentro, v.length, 'valigia', 'Apri la valigia')),
+    el('div', { c: 'fila' }, bott('Modifica questo viaggio', () => vai('viaggio', t.id))),
+    el('h2', {}, 'I tuoi viaggi'), el('div', { c: 'cartellini' }, D.viaggi.filter(x => x !== t).sort((a, b) => a.dal.localeCompare(b.dal)).map(x => bott([el('b', {}, x.dest), data(x.dal, { day: 'numeric', month: 'short', year: 'numeric' })], () => { D.ora = x.id; salva(); vai('oggi'); }, 'cartellino')), bott([el('b', {}, '+ Nuovo viaggio'), 'Prepara il prossimo'], () => vai('viaggio', 'nuovo'), 'cartellino')));
+}
+function vViaggio(metti, id) {
+  const t = D.viaggi.find(v => v.id === id), b = t || { dest: '', dal: piu(oggi(), 30), al: piu(oggi(), 36), persone: [{ id: nuovoId(), n: 'Io' }], budget: 0, valuta: '', cambio: 1, clima: 'misto' };
+  const gente = b.persone.map(p => ({ ...p }));
+  const campo = (id2, nome, props) => [el('label', { for: id2 }, nome), el('input', { id: id2, ...props })];
+  const righe = el('div'), disegnaGente = () => righe.replaceChildren(...gente.map((p, i) => el('div', { c: 'persona' }, el('input', { 'aria-label': 'Nome della persona ' + (i + 1), maxlength: 30, value: p.n, oninput: e => p.n = e.target.value }), gente.length > 1 ? bott('✕', () => { if (t && t.spese.some(s => s.chi === p.id || s.per.includes(p.id))) return toast('Questa persona è in una spesa: prima elimina quella spesa.'); gente.splice(i, 1); disegnaGente(); }, '', { 'aria-label': 'Togli la persona ' + (i + 1) }) : null)));
+  disegnaGente();
+  const chk = (k, n) => el('label', { c: 'spunta' }, el('input', { type: 'checkbox', id: 'f' + k, checked: b[k] }), n);
+  const form = el('form', { c: 'foglio', novalidate: true, onsubmit: e => {
+    e.preventDefault(); const v = k => form.querySelector('#f' + k), dest = v('dest').value.trim(), dal = dataOk(v('dal').value), al = dataOk(v('al').value), bud = v('budget').value.trim(), valuta = v('valuta').value.trim(), cambio = valuta ? numero(v('cambio').value) : 1;
+    const no = (k, m) => { toast(m); v(k).focus(); };
+    if (!dest) return no('dest', 'Scrivi dove vai.'); if (!dal) return no('dal', 'Scegli il giorno di partenza.'); if (!al || al < dal) return no('al', 'Il ritorno non può venire prima della partenza.'); if (tra(dal, al) >= 120) return no('al', 'Al massimo 120 giorni.');
+    if (bud && !(numero(bud) >= 0 && numero(bud) <= 1e8)) return no('budget', 'Il budget deve essere un numero.'); if (!(cambio > 0 && cambio < 1e7)) return no('cambio', 'Scrivi quanto vale 1 euro nella moneta del posto.');
+    const n = pulisciViaggio({ ...(t || {}), id: t?.id, dest, dal, al, persone: gente.map((p, i) => ({ id: p.id, n: p.n.trim() || 'Persona ' + (i + 1) })), budget: bud ? Math.round(numero(bud) * 100) : 0, valuta, cambio, clima: v('clima').value, mano: v('mano').checked, lavoro: v('lavoro').checked, mare: v('mare').checked, montagna: v('montagna').checked });
+    if (!valuta && t) n.spese.forEach(s => { if (s.loc) { s.cent = Math.round(s.cent / t.cambio) || 1; s.loc = false; } });
+    if (t) D.viaggi[D.viaggi.indexOf(t)] = n; else D.viaggi.push(n); D.ora = n.id; if (salva()) vai('oggi');
+  } },
+    campo('fdest', 'Dove vai?', { maxlength: 60, value: b.dest, placeholder: 'es. Lisbona' }), el('div', { c: 'due' }, el('div', {}, campo('fdal', 'Parto il', { type: 'date', value: b.dal })), el('div', {}, campo('fal', 'Torno il', { type: 'date', value: b.al }))),
+    el('h2', {}, 'Chi parte'), righe, bott('+ Aggiungi una persona', () => { if (gente.length >= 20) return; gente.push({ id: nuovoId(), n: '' }); disegnaGente(); righe.lastChild.querySelector('input').focus(); }),
+    el('h2', {}, 'Per la valigia'), el('label', { for: 'fclima' }, 'Che tempo farà?'), el('select', { id: 'fclima' }, [['caldo', 'Caldo'], ['freddo', 'Freddo'], ['misto', 'Un po\' e un po\'']].map(([k, n]) => el('option', { value: k, selected: b.clima === k }, n))),
+    chk('mano', 'Solo bagaglio a mano'), chk('lavoro', 'Vado per lavoro'), chk('mare', 'Vado al mare'), chk('montagna', 'Vado in montagna'),
+    el('h2', {}, 'Soldi'), campo('fbudget', 'Budget di tutto il viaggio in euro (puoi lasciare vuoto)', { inputmode: 'decimal', value: b.budget ? String(b.budget / 100).replace('.', ',') : '' }),
+    el('div', { c: 'due' }, el('div', {}, campo('fvaluta', 'Moneta del posto, se non è l\'euro', { maxlength: 12, value: b.valuta, placeholder: 'es. yen' })), el('div', {}, campo('fcambio', '1 euro = quanta moneta del posto?', { inputmode: 'decimal', value: b.valuta ? String(b.cambio).replace('.', ',') : '', placeholder: 'es. 165' }))),
+    el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p' }, t ? 'Salva' : 'Crea il viaggio'), D.viaggi.length ? bott('Annulla', () => vai('oggi'), 'testo') : null, t ? bott('Elimina il viaggio', () => { if (!confirm('Elimino il viaggio «' + t.dest + '» con valigia, giorni e spese?')) return; D.viaggi = D.viaggi.filter(x => x !== t); D.ora = D.viaggi[0]?.id || ''; salva(); vai('oggi'); }, 'testo') : null));
+  metti(el('h1', {}, t ? 'Modifica il viaggio' : 'Dove andiamo?'), t ? null : el('p', {}, 'Pochi dati, poi preparo la lista delle cose da fare e la valigia.'), form);
+}
+const vPrima = conViaggio((metti, t) => {
+  const l = cose(t), gruppi = [...new Set(l.map(c => c.gr))], nuova = el('input', { id: 'nc', maxlength: 120, placeholder: 'es. ritirare gli occhiali' }), quando = el('select', { id: 'nq' }, [[60, 'due mesi prima'], [30, 'un mese prima'], [14, 'due settimane prima'], [7, 'una settimana prima'], [2, 'due giorni prima'], [0, 'il giorno della partenza']].map(([g, n]) => el('option', { value: g, selected: g === 7 }, n)));
+  metti(titolo(t, 'Prima di partire'), el('p', {}, 'Le date si contano all\'indietro dal giorno della partenza. Spunta quello che hai fatto; con ✕ togli quello che non ti serve.'),
+    gruppi.map(g => { const x = l.filter(c => c.gr === g); return el('section', { c: 'foglio' }, el('div', { c: 'testata' }, el('h2', { style: 'margin:0 0 6px' }, g), x.every(c => c.fatto) ? timbro('Fatto') : null), x.map(c => [voceCosa(t, c), c.k === 'regole' ? [el('p', { c: 'mut', style: 'margin:0' }, 'Le regole cambiano: guarda il sito ufficiale, per ognuno di quelli che partono.'), sicuri()] : null])); }),
+    el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); const x = nuova.value.trim(); if (!x) return nuova.focus(); t.mie.push({ id: nuovoId(), t: x, g: +quando.value }); cambia(); } }, el('h2', {}, 'Aggiungi una cosa'), el('label', { for: 'nc' }, 'Cosa devi fare?'), nuova, el('label', { for: 'nq' }, 'Quando?'), quando, attenzione(), el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'agg' }, 'Aggiungi'), t.tolte.length ? bott('Rimetti le voci tolte', () => { t.tolte = []; cambia(); }, 'testo') : null)));
+});
+let verso = 'andata';
+const vValigia = conViaggio((metti, t) => {
+  const v = valigia(t), su = v.filter(x => x.q), segni = t[verso], fatti = su.filter(x => segni[x.k]).length, gruppi = [...new Set((verso === 'andata' ? v : su).map(x => x.gr))];
+  const q = (x, n) => { t.q[x.k] = Math.max(0, Math.min(99, n)); if (!t.q[x.k]) { delete t.andata[x.k]; delete t.ritorno[x.k]; } cambia(); };
+  const nuova = el('input', { id: 'nv', maxlength: 60, placeholder: 'es. macchina fotografica' });
+  metti(titolo(t, 'La valigia'), el('div', { c: 'schede', role: 'group', 'aria-label': 'Quale viaggio' }, [['andata', 'Andata'], ['ritorno', 'Ritorno']].map(([k, n]) => bott(n, () => { verso = k; rifai(); }, '', { 'aria-pressed': String(verso === k), 'data-f': k }))),
+    el('div', { c: 'foglio' }, el('div', { c: 'num', style: 'border:0' }, el('span', {}, verso === 'andata' ? 'Messe in valigia' : 'Rimesse in valigia per tornare'), el('b', {}, fatti + ' di ' + su.length)), el('div', { c: 'barra', 'aria-hidden': 'true' }, el('i', { style: 'width:' + (su.length ? fatti / su.length * 100 : 0) + '%' })), su.length && fatti === su.length ? el('p', { style: 'margin:14px 0 0' }, timbro(verso === 'andata' ? 'Valigia chiusa' : 'C\'è tutto')) : null,
+      el('p', { c: 'mut', style: 'margin:10px 0 0' }, 'Calcolata per ' + quanti(t) + (quanti(t) === 1 ? ' giorno' : ' giorni') + ', per una persona.' + (quanti(t) > (t.mano ? 5 : 8) ? ' Conto che tu possa lavare qualcosa.' : '') + (t.mano ? ' Per liquidi e misure del bagaglio controlla le regole della compagnia.' : ''))),
+    gruppi.map(g => el('section', { c: 'foglio valigia' }, el('h2', {}, g), (verso === 'andata' ? v : su).filter(x => x.gr === g).map(x => el('div', { c: 'voce' + (segni[x.k] ? ' fatto' : '') }, spunta(!!segni[x.k], si => { si ? segni[x.k] = true : delete segni[x.k]; cambia(); }, x.nome + (verso === 'ritorno' && x.q > 1 ? ' × ' + x.q : ''), x.q ? null : el('span', { c: 'quando' }, 'non la porto'), 'v' + x.k),
+      verso === 'andata' ? el('span', { c: 'conta' }, bott('−', () => q(x, x.q - 1), '', { 'aria-label': 'Uno in meno: ' + x.nome, 'data-f': 'm' + x.k, disabled: !x.q }), el('output', {}, x.q), bott('+', () => q(x, x.q + 1), '', { 'aria-label': 'Uno in più: ' + x.nome, 'data-f': 'p' + x.k }), x.mia ? bott('✕', () => { t.extra = t.extra.filter(y => y.id !== x.k); delete t.q[x.k]; delete t.andata[x.k]; delete t.ritorno[x.k]; cambia(); }, '', { 'aria-label': 'Elimina: ' + x.nome }) : null) : null)))),
+    verso === 'andata' ? el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); const n = nuova.value.trim(); if (!n) return nuova.focus(); t.extra.push({ id: nuovoId(), n }); cambia(); } }, el('label', { for: 'nv', style: 'margin-top:0' }, 'Manca qualcosa?'), nuova, el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'agg' }, 'Aggiungi'))) : null);
+});
+const vGiorni = conViaggio((metti, t) => {
+  metti(titolo(t, 'Giorno per giorno'), attenzione(), Array.from({ length: quanti(t) }, (_, i) => {
+    const g = piu(t.dal, i), x = t.giorni[g] || { m: '', p: '', s: '', note: '' }, riass = el('span', { c: 'mut' });
+    const vedi = () => { const r = [x.m, x.p, x.s].filter(Boolean).join(' · '); riass.textContent = r.length > 60 ? r.slice(0, 60) + '…' : r; }; vedi();
+    const scrivi = (k, val) => { x[k] = val; t.giorni[g] = x; salva(); vedi(); };
+    const campo = (k, n) => [el('label', { for: k + i }, n), el(k === 'note' ? 'textarea' : 'input', { id: k + i, maxlength: k === 'note' ? 1000 : 200, rows: k === 'note' ? 3 : null, value: x[k], oninput: e => scrivi(k, e.target.value) })];
+    return el('details', { c: 'foglio', open: g === oggi() || i === 0 && (oggi() < t.dal || oggi() > t.al) }, el('summary', {}, 'Giorno ' + (i + 1) + ' · ' + data(g, { weekday: 'short', day: 'numeric', month: 'short' }), riass), campo('m', 'Mattina'), campo('p', 'Pomeriggio'), campo('s', 'Sera'), campo('note', 'Note'));
+  }));
+});
+const vSpese = conViaggio((metti, t) => {
+  const c = conti(t), nome = id => t.persone.find(p => p.id === id).n, gruppo = t.persone.length > 1, n = quanti(t);
+  const cosa = el('input', { id: 'sc', maxlength: 80, placeholder: 'es. cena' }), quanto = el('input', { id: 'sq', inputmode: 'decimal', autocomplete: 'off' }), moneta = el('select', { id: 'sm' }, t.valuta ? [el('option', { value: 'l' }, t.valuta), el('option', { value: 'e' }, 'euro')] : el('option', { value: 'e' }, 'euro')),
+    quando = el('input', { id: 'sg', type: 'date', value: oggi() }), chi = el('select', { id: 'sp' }, t.persone.map(p => el('option', { value: p.id }, p.n))), per = t.persone.map(p => el('input', { type: 'checkbox', checked: true, value: p.id }));
+  const form = el('form', { c: 'foglio', novalidate: true, onsubmit: e => { e.preventDefault(); const v = Math.round(numero(quanto.value) * 100), dentro = per.filter(x => x.checked).map(x => x.value); if (!(v > 0 && v <= 1e11)) { toast('Scrivi quanto hai speso.'); return quanto.focus(); } if (!dentro.length) return toast('Scegli per chi è la spesa.'); t.spese.push({ id: nuovoId(), cosa: cosa.value.trim() || 'Spesa', cent: v, loc: moneta.value === 'l', g: dataOk(quando.value) || oggi(), chi: chi.value, per: dentro }); toast('Spesa segnata.'); cambia(); } },
+    el('h2', {}, 'Nuova spesa'), el('label', { for: 'sc' }, 'Cosa?'), cosa, el('div', { c: 'due' }, el('div', {}, el('label', { for: 'sq' }, 'Quanto?'), quanto), el('div', {}, el('label', { for: 'sm' }, 'In che moneta?'), moneta)), el('label', { for: 'sg' }, 'Quando?'), quando,
+    gruppo ? [el('label', { for: 'sp' }, 'Chi ha pagato?'), chi, el('fieldset', { style: 'border:0;padding:0;margin:14px 0 0;min-width:0' }, el('legend', { style: 'font-weight:600;padding:0' }, 'Per chi era?'), t.persone.map((p, i) => el('label', { c: 'spunta' }, per[i], p.n)))] : null,
+    el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'agg' }, 'Segna la spesa')), attenzione());
+  const resta = t.budget - c.tot, prima = t.spese.filter(s => s.g < t.dal).reduce((a, s) => a + inEuro(t, s), 0), alGiorno = Math.max(0, Math.floor((t.budget - prima) / n));
+  const giorni = {}; t.spese.filter(s => s.g >= t.dal).forEach(s => giorni[s.g] = (giorni[s.g] || 0) + inEuro(t, s)); const massimo = Math.max(1, alGiorno, ...Object.values(giorni));
+  metti(titolo(t, 'Spese'), el('section', { c: 'foglio' }, el('div', { c: 'mut' }, 'Speso finora' + (gruppo ? ', in tutto' : '')), el('div', { c: 'grande' }, euro(c.tot)), t.budget ? [el('div', { c: 'barra' + (resta < 0 ? ' oltre' : ''), 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.min(100, c.tot / t.budget * 100) + '%' })), el('p', { style: 'margin:8px 0 0' }, resta >= 0 ? 'Restano ' + euro(resta) + ' su ' + euro(t.budget) + '.' : 'Sei oltre il budget di ' + euro(-resta) + '.')] : bott('Metti un budget', () => vai('viaggio', t.id), 'testo'),
+    t.valuta ? [el('label', { for: 'cam' }, '1 euro = quanti ' + t.valuta + '?'), el('input', { id: 'cam', inputmode: 'decimal', value: String(t.cambio).replace('.', ','), onchange: e => { const k = numero(e.target.value); if (k > 0 && k < 1e7) { t.cambio = k; cambia(); } else { toast('Scrivi un numero, per esempio 165.'); e.target.value = String(t.cambio).replace('.', ','); } } }), el('p', { c: 'mut', style: 'margin:6px 0 0' }, 'Il cambio lo scrivi tu: i totali in euro sono una stima.')] : null),
+    form,
+    gruppo && t.spese.length ? el('section', { c: 'foglio' }, el('h2', {}, 'Chi deve a chi'), c.passa.length ? c.passa.map(([da, a, v]) => el('div', { c: 'num' }, el('span', {}, nome(da) + (/^a/i.test(nome(a)) ? ' dà ad ' : ' dà a ') + nome(a)), el('b', {}, euro(v)))) : el('p', {}, 'Siete pari.'), el('h3', {}, 'La parte di ognuno'), t.persone.map(p => el('div', { c: 'num' }, el('span', {}, p.n + ' (ha pagato ' + euro(c.c[p.id].pagato) + ')'), el('b', {}, euro(c.c[p.id].quota))))) : null,
+    t.spese.length ? [el('section', { c: 'foglio' }, el('h2', {}, 'Quanto al giorno'), t.budget ? el('p', { c: 'mut' }, 'Con il budget puoi spendere circa ' + euro(alGiorno) + ' al giorno.') : null, prima ? el('div', { c: 'num' }, el('span', {}, 'Prima di partire'), el('b', {}, euro(prima))) : null,
+      Object.keys(giorni).sort().map(g => { const oltre = t.budget && giorni[g] > alGiorno; return el('div', {}, el('div', { c: 'num' }, el('span', {}, data(g) + (oltre ? ' · più del previsto' : '')), el('b', {}, euro(giorni[g]))), el('div', { c: 'barra' + (oltre ? ' oltre' : ''), 'aria-hidden': 'true' }, el('i', { style: 'width:' + giorni[g] / massimo * 100 + '%' }))); })),
+      el('section', { c: 'foglio' }, el('h2', {}, 'Tutte le spese'), [...t.spese].sort((a, b) => b.g.localeCompare(a.g)).map(s => el('div', { c: 'voce' }, el('span', { style: 'flex:1;min-width:0;overflow-wrap:anywhere' }, s.cosa, el('span', { c: 'quando' }, data(s.g) + (gruppo ? ' · paga ' + nome(s.chi) + ' · per ' + (s.per.length === t.persone.length ? 'tutti' : s.per.map(nome).join(', ')) : ''))), el('b', { style: 'text-align:right;min-width:0;max-width:45%;overflow-wrap:anywhere' }, euro(inEuro(t, s)), s.loc ? el('span', { c: 'quando' }, (s.cent / 100).toLocaleString('it-IT') + ' ' + t.valuta) : null), bott('✕', () => { if (!confirm('Elimino la spesa «' + s.cosa + '»?')) return; t.spese = t.spese.filter(x => x !== s); cambia(); }, '', { 'aria-label': 'Elimina la spesa ' + s.cosa }))))] : null);
+});
+lab({ nome: 'ViaggioLab', chiave: 'viaggiolab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['prima', 'Prima', vPrima], ['valigia', 'Valigia', vValigia], ['giorni', 'Giorni', vGiorni], ['spese', 'Spese', vSpese], ['viaggio', '', vViaggio]] });
+</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PreventivoLab</title>
+<meta name="description" content="Fai un preventivo pulito, calcola il prezzo giusto e tieni d'occhio gli incassi.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#vista">Salta al contenuto</a>
+<div id="guscio">
+  <header class="marchio"><a href="#home"><img src="icona.svg" alt="" width="34" height="34"><span>Preventivo<b>Lab</b></span></a></header>
+  <nav class="principale" aria-label="Sezioni">
+    <a href="#home">Oggi</a>
+    <a href="#preventivi">Preventivi</a>
+    <a href="#incassi">Incassi</a>
+    <a href="#listino">Listino</a>
+    <a href="#clienti" class="solo-largo">Clienti</a>
+    <a href="#prezzo" class="solo-largo">Prezzo giusto</a>
+    <a href="#dati" class="solo-largo">I miei dati</a>
+    <a href="#altro">Altro</a>
+  </nav>
+  <main>
+    <p id="avviso-dati" class="banda rossa" role="alert" hidden></p>
+    <div id="banda-esempio" class="banda" hidden><span>Stai vedendo un <b>esempio con dati inventati</b>.</span> <button type="button" class="b" id="togli-esempio">Togli l’esempio</button></div>
+    <div id="vista" tabindex="-1"></div>
+    <noscript><p class="banda rossa">Per usare PreventivoLab serve JavaScript.</p></noscript>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<div id="stampa"></div>
+<script src="calcoli.js"></script>
+<script src="dati.js"></script>
+<script src="esempio.js"></script>
+<script src="stampa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

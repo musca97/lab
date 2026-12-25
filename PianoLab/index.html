@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PianoLab</title>
+<meta name="description" content="Impara a suonare la pianola un tasto alla volta."><meta name="theme-color" content="#1a1210"><link rel="icon" href="../comune/piano.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<style>
+:root{--fondo:#efe9dd;--foglio:#fbf8f1;--ink:#1a1210;--mut:#65584d;--riga:#d8cdba;--forte:#8c1c24;--sulforte:#fff;--accento:#c08a2e;--testa:#1a1210;--sutesta:#e9d3a4;--tit:"Bodoni MT","Didot","Bodoni 72",Georgia,serif;--r:3px;--largo:980px}
+@media(max-width:619px){.piano:before,.tasti{min-width:0!important}.piano{padding:18px 8px 12px}}
+@media(prefers-color-scheme:dark){:root{--fondo:#191311;--foglio:#241c18;--ink:#f3e9d8;--mut:#b7a793;--riga:#41342c;--testa:#0d0908}}
+h1{font-weight:400}#marchio{font-weight:400;font-size:1.6rem}
+.piano{background:#0f0b0a;padding:22px 14px 16px;border-radius:4px 4px 0 0;margin:14px -4px;overflow-x:auto;box-shadow:inset 0 2px #4a3a33}
+.piano:before{content:"";display:block;height:7px;background:#8c1c24;min-width:560px}
+.tasti{position:relative;height:210px;min-width:560px;display:flex;touch-action:none;user-select:none}
+.tasti button{border-radius:0 0 5px 5px;min-height:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.8rem;transition:none}.tasti button:active{transform:none}
+.bi{flex:1;background:linear-gradient(#e9e1d2,#fffdf7 12%);color:#1a1210;border:1px solid #b5a893;border-top:0;padding-bottom:10px!important}.bi b{font-weight:600}.bi small{color:#75685a}
+.ne{position:absolute;top:0;height:128px;background:linear-gradient(#3a322e,#0f0b0a 85%);border:1px solid #000;color:#cbbfae;z-index:2;padding-bottom:7px!important;transform:translateX(-50%)!important}
+.tasti .giu{background:#e6c882;color:#1a1210}.tasti .chiama{background:#8c1c24;color:#fff;box-shadow:0 0 0 3px #e6c882}.tasti .chiama small{color:#fff}
+.rigo{display:block;width:100%;height:auto;background:var(--foglio);border:1px solid var(--riga);color:var(--ink)}
+.brano{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid var(--riga);border-radius:0;background:none;padding:15px 2px;font-weight:400}.brano b{font:400 1.25rem var(--tit);flex:1}.brano:last-of-type{border-bottom:1px solid var(--riga)}
+.ora{font:400 clamp(2.4rem,11vw,4rem)/1 var(--tit);margin:6px 0}
+.giro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}.giro button{padding:8px 3px;min-height:56px;line-height:1.15;overflow-wrap:anywhere}
+</style></head><body><script src="../comune/lab.js"></script><script>
+'use strict';
+const NOMI = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'], TASTI = 'awsedftgyhujkolp', DA = 60, STRETTO = innerWidth < 620, A = STRETTO ? 72 : 76, PER = STRETTO ? 5 : 8;
+const nome = n => NOMI[n % 12], nero = n => [1, 3, 6, 8, 10].includes(n % 12);
+/* melodie di pubblico dominio: nota MIDI e durata in quarti */
+const m = s => s.trim().split(/\s+/).map(x => { const [n, d] = x.split(':'); return [+n, +(d || 1)]; });
+const BRANI = [
+  { id: 'cinque', n: 'Cinque dita', l: 'Primo passo', b: 80, v: m('60 62 64 65 67 65 64 62 60:2 60 64 67 64 60:2'), t: 'Pollice sul Do, un dito per tasto. Non spostare la mano.' },
+  { id: 'gioia', n: 'Inno alla gioia', l: 'Facile', b: 100, v: m('64 64 65 67 67 65 64 62 60 60 62 64 64:1.5 62:.5 62:2 64 64 65 67 67 65 64 62 60 60 62 64 62:1.5 60:.5 60:2'), t: 'Beethoven. Si suona tutta con cinque dita: pollice sul Do.' },
+  { id: 'frammartino', n: 'Fra Martino', l: 'Facile', b: 105, v: m('60 62 64 60 60 62 64 60 64 65 67:2 64 65 67:2 67:.5 69:.5 67:.5 65:.5 64 60 67:.5 69:.5 67:.5 65:.5 64 60'), t: 'Ogni pezzetto si ripete due volte: imparane uno, ne sai due.' },
+  { id: 'stella', n: 'Brilla brilla la stellina', l: 'Facile', b: 95, v: m('60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2 67 67 65 65 64 64 62:2 67 67 65 65 64 64 62:2 60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2'), t: 'Il salto da Do a Sol è il primo da allenare: pollice e mignolo.' },
+  { id: 'campane', n: 'Jingle Bells', l: 'Un po\' più su', b: 120, v: m('64 64 64:2 64 64 64:2 64 67 60:1.5 62:.5 64:4 65 65 65:1.5 65:.5 65 64 64 64:.5 64:.5 64 62 62 64 62:2 67:2'), t: 'È Natale. Occhio alle note corte: sono le due vicine alla fine.' },
+  { id: 'santi', n: 'Oh When the Saints', l: 'Un po\' più su', b: 115, v: m('60 64 65 67:4 60 64 65 67:4 60 64 65 67:2 64:2 60:2 64:2 62:4 64 64 62 60:3 60 64:2 67 67 67 65:3 64 65 67:2 64:2 60:2 62:2 60:4'), t: 'Comincia in levare: le prime tre note portano alla quarta.' }];
+const suona = (n, d = .9) => { const c = audio(), t = c.currentTime, g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .008); g.gain.exponentialRampToValueAtTime(.11, t + .25); g.gain.exponentialRampToValueAtTime(.0005, t + d + .5); g.connect(c.destination); [[1, .8, 'triangle'], [2, .22, 'sine'], [3, .08, 'sine']].forEach(([k, v, tipo]) => { const o = c.createOscillator(), h = c.createGain(); o.type = tipo; o.frequency.value = 440 * 2 ** ((n - 69) / 12) * k; h.gain.value = v; o.connect(h).connect(g); o.start(t); o.stop(t + d + .6); }); };
+let ascolta = () => { }, piano = null;                    // chi riceve le note suonate
+function premi(n) { if (n < 36 || n > 96) return; suona(n); const b = piano?.querySelector('[data-n="' + n + '"]'); if (b) { b.classList.add('giu'); setTimeout(() => b.classList.remove('giu'), 180); } ascolta(n); }
+function pianoforte(chiama = null) {
+  const t = el('div', { c: 'tasti', role: 'group', 'aria-label': 'Tastiera' }), bianchi = []; for (let n = DA; n <= A; n++) if (!nero(n)) bianchi.push(n);
+  const tasto = (n, st) => el('button', { type: 'button', c: (nero(n) ? 'ne' : 'bi') + (n === chiama ? ' chiama' : ''), 'data-n': n, 'aria-label': nome(n) + (n >= 72 ? ' alto' : ''), style: st, onpointerdown: e => { e.preventDefault(); premi(n); }, onclick: e => { if (e.detail === 0) premi(n); } }, !nero(n) && el('b', {}, nome(n)), el('small', { 'aria-hidden': 'true' }, (TASTI[n - DA] || '').toUpperCase()));
+  bianchi.forEach(n => t.append(tasto(n))); for (let n = DA; n <= A; n++) if (nero(n)) t.append(tasto(n, 'left:' + bianchi.filter(b => b < n).length / bianchi.length * 100 + '%;width:' + 62 / bianchi.length + '%'));
+  piano = t; return el('div', { c: 'piano' }, t);
+}
+const chiama = n => piano?.querySelectorAll('button').forEach(b => b.classList.toggle('chiama', +b.dataset.n === n));
+/* rigo: otto note per volta (cinque sul telefono), quella da suonare è rossa */
+function rigo(v, i) {
+  const S = 'http://www.w3.org/2000/svg', s = document.createElementNS(S, 'svg'), e = (t, a, x) => { const k = document.createElementNS(S, t); for (const q in a) k.setAttribute(q, a[q]); if (x) k.textContent = x; s.append(k); };
+  const largo = 112 + PER * 56; s.setAttribute('viewBox', '0 0 ' + largo + ' 130'); s.setAttribute('class', 'rigo'); s.setAttribute('role', 'img'); const da = Math.floor(i / PER) * PER, pezzo = v.slice(da, da + PER); s.setAttribute('aria-label', 'Note: ' + pezzo.map(x => nome(x[0])).join(', '));
+  for (let k = 0; k < 5; k++) e('path', { d: 'M20 ' + (34 + k * 12) + 'H' + (largo - 20), stroke: 'currentColor', 'stroke-width': 1, opacity: .55 }); e('text', { x: 24, y: 80, 'font-size': 56, fill: 'currentColor', 'font-family': 'serif' }, '𝄞');
+  const g = n => [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][n % 12] + Math.floor(n / 12) * 7 - 35;
+  pezzo.forEach(([n, d], k) => { const x = 105 + k * 56, y = 94 - g(n) * 6, ora = da + k === i, col = ora ? '#c1272d' : 'currentColor', op = da + k < i ? .35 : 1; if (g(n) === 0) e('path', { d: 'M' + (x - 14) + ' 94h28', stroke: 'currentColor' }); e('ellipse', { cx: x, cy: y, rx: 8, ry: 6, fill: d >= 2 ? 'none' : col, stroke: col, 'stroke-width': 2, opacity: op, transform: 'rotate(-18 ' + x + ' ' + y + ')' }); if (d < 4) e('path', { d: 'M' + (x + 7.5) + ' ' + y + 'v-34' + (d < 1 ? 'q2 10 9 14' : ''), stroke: col, 'stroke-width': 2, fill: 'none', opacity: op }); e('text', { x, y: 124, 'text-anchor': 'middle', 'font-size': 14, fill: col, opacity: op, 'font-weight': ora ? 700 : 400 }, nome(n)); });
+  return s;
+}
+function vBrani(metti) {
+  ascolta = () => { }; const f = BRANI.filter(b => D.fatti[b.id]).length;
+  metti(el('h1', {}, f ? 'Hai imparato ' + f + (f === 1 ? ' brano' : ' brani') : 'Suona la tua prima melodia'), el('p', {}, 'Il tasto rosso è quello da suonare. Va al tuo passo: aspetta che lo premi.'), BRANI.map(b => bott([el('b', {}, b.n), el('span', { c: 'mut' }, D.fatti[b.id] ? (D.fatti[b.id] === 100 ? 'Perfetto' : D.fatti[b.id] + '% giuste') : b.l)], () => vai('brano', b.id), 'brano')), pianoforte(), el('p', { c: 'mut' }, 'Puoi usare il dito, il mouse o le lettere della tastiera. Se colleghi la pianola con il cavo USB, vai in «Altro».'));
+}
+function vBrano(metti, id) {
+  const b = BRANI.find(x => x.id === id); let i = 0, errori = 0, gira = 0, fine = false; const r = el('div'), o = el('p', { c: 'ora', 'aria-live': 'polite' }), stato = el('p', { c: 'mut' });
+  const mostra = () => { r.replaceChildren(rigo(b.v, Math.min(i, b.v.length - 1))); if (!fine) { o.textContent = nome(b.v[i][0]); chiama(b.v[i][0]); stato.textContent = 'Nota ' + (i + 1) + ' di ' + b.v.length; } };
+  const ferma = () => gira++; alCambio(ferma); alCambio(() => ascolta = () => { });
+  ascolta = n => { if (fine) return; ferma(); if (n === b.v[i][0]) { i++; if (i === b.v.length) { fine = true; const q = Math.round(b.v.length / (b.v.length + errori) * 100); D.fatti[b.id] = Math.max(D.fatti[b.id] || 0, q); salva(); o.textContent = q === 100 ? 'Perfetta!' : 'Finita!'; stato.textContent = q + '% di note giuste' + (errori ? ', ' + errori + (errori === 1 ? ' sbaglio.' : ' sbagli.') + ' Rifalla: la seconda viene meglio.' : '.'); chiama(-1); } else mostra(); } else { errori++; stato.textContent = 'Quello è ' + nome(n) + (n % 12 === b.v[i][0] % 12 ? ', ma dell\'altra ottava' : '') + '. Cerca ' + nome(b.v[i][0]) + ', il tasto rosso.'; } };
+  const senti = async () => { const io = ++gira; for (let k = 0; k < b.v.length && io === gira; k++) { const [n, d] = b.v[k]; chiama(n); suona(n, d * 60 / b.b); await aspetta(d * 60000 / b.b); } if (io === gira && !fine) chiama(b.v[i][0]); };
+  metti(el('h1', {}, b.n), el('p', {}, b.t), r, o, stato, el('div', { c: 'fila' }, bott('Ascolta', senti, 'p'), bott('Ricomincia', () => vai('brano', id)), bott('Tutti i brani', () => vai('brani'), 'testo')), pianoforte()); mostra();
+}
+function vOrecchio(metti) {
+  let giusta, serie = 0, provato = false; const o = el('p', { 'aria-live': 'polite', style: 'font-size:1.2rem;min-height:1.6em' }, 'Premi «Senti la nota», poi cercala sulla tastiera.'), note = [60, 62, 64, 65, 67];
+  alCambio(() => ascolta = () => { }); const nuova = () => { giusta = caso(note); provato = false; suona(60); setTimeout(() => suona(giusta), 800); o.textContent = 'Prima un Do, poi la nota misteriosa. Qual è?'; };
+  ascolta = n => { if (!giusta) return; if (n === giusta) { if (!provato) serie++; D.serie = Math.max(D.serie, serie); salva(); o.textContent = 'Sì, è ' + nome(n) + '. Di fila: ' + serie + '. Record: ' + D.serie; giusta = 0; setTimeout(() => { if (piano?.isConnected && vistaOra[0] === 'orecchio') nuova(); }, 1300); } else { provato = true; serie = 0; o.textContent = n < giusta ? 'Più in alto, cioè più a destra.' : 'Più in basso, cioè più a sinistra.'; } };
+  metti(el('h1', {}, 'Indovina la nota'), el('p', {}, 'Allena l\'orecchio con cinque note: Do, Re, Mi, Fa, Sol.'), o, el('div', { c: 'fila' }, bott('Senti la nota', nuova, 'p'), bott('Risentila', () => giusta ? suona(giusta) : nuova())), pianoforte());
+}
+/* accordi: gradi della scala, in semitoni dalla nota di partenza; m = minore. Posizioni vicine, così la mano si sposta poco. */
+const GIRI = [['Pop', '0 7 9m 5', 'Quattro accordi, mille canzoni.'], ['Ballata', '9m 5 0 7', 'Gli stessi, ma parte triste.'], ['Giro di Do', '0 9m 5 7', 'Quello dei falò, anni Sessanta.'], ['Rap scuro', '0m 8 3 10', 'Minore: buono sotto una strofa.'], ['Malinconico', '0m 5m 8 7', 'L\'ultimo accordo tira verso il primo.']], TONI = [0, 2, 4, 5, 7, 9], BEM = ['Do', 'Re♭', 'Re', 'Mi♭', 'Mi', 'Fa', 'Sol♭', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
+function accordi(giro, tono) { const g = GIRI[giro][1].split(' '), min = g[0] === '0m', bem = min ? [0, 2, 5, 7].includes(tono) : tono === 5; return g.map(x => { const r = (tono + parseInt(x)) % 12, mi = x.endsWith('m'); return { r, n: (bem ? BEM : NOMI)[r] + (mi ? ' minore' : ''), note: [0, mi ? 3 : 4, 7].map(i => 60 + (r + i) % 12).sort((a, b) => a - b) }; }); }
+function vAccordi(metti) {
+  let a, k = 0, presi = new Set(), corre = false, turno = 0; const r = el('div', { c: 'giro', role: 'group', 'aria-label': 'Accordi del giro' }), o = el('p', { 'aria-live': 'polite', style: 'min-height:3em' });
+  const accendi = () => { piano?.querySelectorAll('button').forEach(b => b.classList.toggle('chiama', a[k].note.includes(+b.dataset.n))); [...r.children].forEach((b, i) => { b.classList.toggle('p', i === k); b.setAttribute('aria-pressed', String(i === k)); }); };
+  const vaiA = (i, muto) => { k = i; presi.clear(); accendi(); if (!muto) { a[k].note.forEach(n => suona(n, 1.4)); suona(a[k].r + 48, 1.6); } }, bem = () => a.some(x => /♭/.test(x.n)) ? BEM : NOMI;
+  const ferma = () => { corre = false; turno++; via.textContent = 'Fallo girare'; }, rifai = () => { ferma(); a = accordi(D.giro, D.tono); r.replaceChildren(...a.map((x, i) => bott(x.n, () => { ferma(); vaiA(i); dillo(); }))); vaiA(0, true); dillo(); }, dillo = () => o.textContent = a[k].n + ': ' + a[k].note.map(n => bem()[n % 12]).join(', ') + '. Mano sinistra: ' + bem()[a[k].r] + ' basso.';
+  ascolta = n => { if (corre) return; if (!a[k].note.some(x => x % 12 === n % 12)) { o.textContent = bem()[n % 12] + ' non fa parte di ' + a[k].n + '. Cerca i tasti rossi.'; return; } presi.add(n % 12); if (presi.size === 3) { const f = a[k].n; vaiA((k + 1) % a.length, true); o.textContent = f + ', giusto. Adesso ' + a[k].n + '.'; } };
+  const via = bott('Fallo girare', async () => { if (corre) { ferma(); dillo(); return; } corre = true; const io = ++turno; via.textContent = 'Ferma'; for (let q = k * 4; io === turno; q++) { const b = q % 4; if (b === 0) { vaiA(Math.floor(q / 4) % a.length, true); dillo(); suona(a[k].r + 48, 1.2); } if (b === 0 || b === 2) a[k].note.forEach(n => suona(n, .8)); if (b === 3) suona(a[k].r + 48, .4); await aspetta(60000 / D.bpm); } }, 'p');
+  alCambio(() => { ferma(); ascolta = () => { }; });
+  const sc = (id, v, l, f) => el('select', { id, onchange: e => { f(+e.target.value); salva(); rifai(); } }, l.map(([x, n]) => el('option', { value: x, selected: x === v }, n))), out = el('output', {}, D.bpm + ' battiti'), spiega = el('p', { c: 'mut' }, GIRI[D.giro][2]);
+  metti(el('h1', {}, 'Accompagna una canzone'), el('p', {}, 'Un giro di quattro accordi basta per cantarci o rapparci sopra. Premi i tre tasti rossi insieme.'), el('div', { c: 'due' }, el('div', {}, el('label', { for: 'gi', style: 'margin-top:0' }, 'Giro'), sc('gi', D.giro, GIRI.map((g, i) => [i, g[0]]), v => { D.giro = v; spiega.textContent = GIRI[v][2]; })), el('div', {}, el('label', { for: 'to', style: 'margin-top:0' }, 'Parte da'), sc('to', D.tono, TONI.map(x => [x, NOMI[x]]), v => D.tono = v))), spiega, r, o, pianoforte(), el('div', { c: 'fila' }, via), el('label', { for: 'bp' }, 'Velocità: ', out), el('input', { id: 'bp', type: 'range', min: 50, max: 150, value: D.bpm, oninput: e => { D.bpm = +e.target.value; out.textContent = D.bpm + ' battiti'; salva(); } }), el('p', { c: 'mut' }, 'Se la canzone è troppo alta o bassa per la tua voce, cambia «Parte da».')); rifai();
+}
+document.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const k = TASTI.indexOf(e.key.toLowerCase()); if (k >= 0 && piano?.isConnected) premi(DA + k); });
+async function midi() { if (!navigator.requestMIDIAccess) return toast('Questo browser non legge le pianole: prova con Chrome sul computer.'); try { const a = await navigator.requestMIDIAccess(), v = [...a.inputs.values()]; if (!v.length) return toast('Non vedo nessuna pianola: controlla il cavo e che sia accesa.'); v.forEach(x => x.onmidimessage = q => { const [s, n, f] = q.data; if ((s & 240) === 144 && f) premi(n); }); toast('Collegata: ' + v[0].name); } catch { toast('Il browser non ha dato il permesso.'); } }
+lab({ nome: 'PianoLab', chiave: 'pianolab.v1', pulisci: d => ({ fatti: Object.fromEntries(BRANI.map(b => [b.id, intero(d.fatti?.[b.id], 1, 100, 0)]).filter(x => x[1])), serie: intero(d.serie, 0, 1e6, 0), giro: intero(d.giro, 0, GIRI.length - 1, 0), tono: TONI.includes(d.tono) ? d.tono : 0, bpm: intero(d.bpm, 50, 150, 80) }), viste: [['brani', 'Brani', vBrani], ['accordi', 'Accordi', vAccordi], ['orecchio', 'Orecchio', vOrecchio], ['brano', '', vBrano]],
+  altro: metti => metti(el('div', { c: 'foglio', style: 'margin-top:0' }, el('h2', { style: 'margin-top:0' }, 'Collega la tua pianola'), el('p', {}, 'Se ha una presa USB o MIDI, collegala al computer, accendila e premi il pulsante. Poi suoni su quella e l\'app ti segue.'), bott('Collega', midi, 'p'))) });
+</script></body></html>

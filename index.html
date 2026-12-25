@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Suite Lab</title>
+<meta name="description" content="Tante app piccole, una per ogni cosa da fare. Senza account."><meta name="theme-color" content="#8fb0bd"><link rel="icon" href="icona.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+/* Pannello forato d'officina: ogni app è un attrezzo appeso, la sagoma bianca dietro dice dove va rimesso. */
+:root{--muro:#8fb0bd;--foro:#5d7f8d;--sagoma:#dfeaee;--ink:#132229;--mut:#2b444f;--foglio:#f5f2ea;--gancio:#4a4f52;--verde:#1f7a46;--blu:#1f4f96;--rosso:#a8261c;--nastro:#fff}
+@media(prefers-color-scheme:dark){:root{--muro:#22333b;--foro:#141f25;--sagoma:#3a515c;--ink:#edf3f4;--mut:#b7c8cf;--foglio:#1a272e;--gancio:#c5ccd0}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 14px 14px,var(--foro) 0 2.6px,transparent 3.2px) 0 0/28px 28px var(--muro)}
+.dentro{max-width:1120px;margin:0 auto;padding:0 14px}
+header .dentro{padding-top:30px}
+.cartone{background:var(--foglio);border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 22px rgba(0,0,0,.18);padding:22px 22px 18px;position:relative;max-width:700px}
+.cartone:before,.cartone:after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:var(--gancio)}.cartone:before{left:10px}.cartone:after{right:10px}
+h1{font:800 clamp(2.1rem,8vw,3.5rem)/1 "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;letter-spacing:-.02em;margin:6px 0 12px;text-wrap:balance}
+p{margin:0 0 10px;max-width:56ch}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.nastro{display:inline-block;font:700 .84rem/1 Consolas,"Courier New",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--nastro);padding:7px 10px 6px;border-radius:2px;background:linear-gradient(rgba(255,255,255,.2),transparent 24%,transparent 80%,rgba(0,0,0,.22)),var(--c);text-shadow:0 0 1px #fff;overflow-wrap:anywhere}
+.gratis{--c:var(--verde)}.una{--c:var(--blu)}.mese{--c:var(--rosso)}
+nav{position:sticky;top:0;z-index:3;background:var(--muro);margin-top:22px;border-block:2px solid var(--foro)}
+nav .dentro{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{font:700 1.02rem "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;color:var(--ink);background:none;border:0;min-height:54px;padding:0 14px;cursor:pointer;white-space:nowrap}nav button[aria-pressed=true]{box-shadow:inset 0 -5px var(--ink)}
+#muro{list-style:none;margin:0 auto;padding-block:34px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 16px}
+.att{display:flex;flex-direction:column;align-items:center;text-align:center;color:inherit;text-decoration:none;gap:12px;height:100%;border-radius:6px}
+.app{position:relative;width:112px;height:128px;padding-top:22px;transform-origin:50% 6px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.app:before{content:"";position:absolute;left:50%;top:0;width:12px;height:24px;margin-left:-6px;border:4px solid var(--gancio);border-top-color:transparent;border-right-color:transparent;border-radius:0 0 0 10px;z-index:1}
+.sag{position:absolute;inset:16px -7px -7px;background:var(--sagoma);border-radius:22px}
+.app img{position:relative;display:block;width:112px;height:112px;border-radius:18px;box-shadow:0 7px 10px rgba(10,25,32,.38);transform:translateY(-6px)}
+a.att:hover .app{transform:rotate(-3.5deg)}a.att:active .app{transform:rotate(2deg)}
+.att small{font-size:.95rem;line-height:1.35;background:var(--muro);color:var(--mut);border-radius:4px;padding:1px 5px}.att small b{color:var(--ink)}
+.vuoto .app img{display:none}.vuoto .sag{border:3px dashed var(--mut);background:none}.vuoto .nastro{opacity:.85}
+footer{background:var(--foglio);padding:26px 0 40px}footer h2{font:800 1.4rem "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;margin:0 0 8px}footer a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+@media(max-width:420px){#muro{grid-template-columns:1fr 1fr;gap:30px 10px}nav .dentro{gap:0;padding:0 6px;justify-content:space-between}nav button{padding:0 7px;font-size:.96rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.copie{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 10px}footer button,footer input::file-selector-button{font:inherit;font-weight:700;min-height:46px;padding:0 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}footer input[type=file]{font:inherit;max-width:100%}footer label{font-weight:700}.fuori{font-size:.92em;opacity:.85}#esito:empty{display:none}
+</style></head><body>
+<header><div class="dentro"><div class="cartone"><h1>Un attrezzo per ogni cosa</h1>
+<p>App piccole, ognuna fa bene un lavoro solo. Si aprono subito, senza account, e quello che scrivi resta sul tuo dispositivo.</p>
+<ul class="legenda"><li class="nastro gratis">Gratis</li><li class="nastro una">Paghi una volta</li><li class="nastro mese">Abbonamento</li></ul>
+<p style="margin:12px 0 0" id="prova">Adesso sono tutte in prova: le apri senza pagare.</p></div></div></header>
+<nav aria-label="Scegli per bisogno"><div class="dentro" id="filtri"></div></nav>
+<main><h2 id="cosa" style="position:absolute;left:-999px">Tutte le app</h2><ul id="muro" class="dentro" aria-labelledby="cosa"></ul></main>
+<footer><div class="dentro"><h2>I tuoi dati</h2><p>Ogni app salva solo nel browser che stai usando. Con una copia sola li metti al sicuro tutti, o li porti su un altro dispositivo.</p>
+<div class="copie"><button type="button" id="copia">Scarica una copia di tutto</button><label for="ric">Ricarica una copia</label><input type="file" id="ric" accept=".json,application/json"></div><p id="esito" role="status"></p><p class="fuori">Restano fuori FocusLab, RouterLab, LearnLab e PhoneLab: hanno i loro dati a parte. La copia non è protetta da password: conservala in un posto tuo.</p><p>Fatte da Antonio, SkillllLab. Per scrivere: <a href="mailto:skilllllab@gmail.com">skilllllab@gmail.com</a></p></div></footer>
+<script src="app-lab.js"></script><script>
+'use strict';
+const PC = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname), GRUPPI = [['', 'Tutte'], ['imparare', 'Imparare'], ['lavoro', 'Lavorare'], ['creare', 'Creare'], ['bene', 'Stare bene']], TIPI = { gratis: 'gratis', una: 'si paga una volta', mese: 'abbonamento' };
+/* sul computer si aprono i file; online solo le app già pubblicate o dentro questa cartella */
+const dove = a => PC ? a.qui || a.online : a.online || (a.qui && !a.qui.startsWith('../') ? a.qui : '');
+const usata = a => { try { return a.chiave && localStorage.getItem(a.chiave) !== null; } catch { return false; } };
+const muro = document.getElementById('muro'), nodo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+function appendi(g) {
+  const l = APP_LAB.filter(a => !g || a.per === g).map((a, i) => ({ a, i, u: usata(a), d: dove(a) })).sort((x, y) => !!y.d - !!x.d || y.u - x.u || x.i - y.i);
+  muro.replaceChildren(...l.map(({ a, u, d }) => {
+    const li = nodo('li'), b = nodo(d ? 'a' : 'div', 'att' + (d ? '' : ' vuoto')), q = nodo('span', 'app'), im = nodo('img'), s = nodo('small'); if (d) b.href = encodeURI(d);
+    im.src = 'comune/' + (a.i.includes('.') ? a.i : a.i + '.svg'); im.alt = ''; im.width = im.height = 112; q.append(nodo('span', 'sag'), im); s.append(a.t); if (!d) s.append(' ', nodo('b', '', 'In arrivo.')); else if (u) s.append(' ', nodo('b', '', 'Già iniziata.')); else if (a.nota) s.append(' ', nodo('b', '', a.nota + '.'));
+    const n = nodo('span', 'nastro ' + a.tipo, a.n); n.title = TIPI[a.tipo]; b.append(q, n, s); const v = nodo('span', '', ', ' + TIPI[a.tipo]); v.style.cssText = 'position:absolute;left:-9999px'; n.append(v); li.append(b); return li;
+  }));
+  [...document.getElementById('filtri').children].forEach((x, i) => x.setAttribute('aria-pressed', String(GRUPPI[i][0] === g)));
+  document.getElementById('cosa').textContent = GRUPPI.find(x => x[0] === g)[1] + ' le app';
+}
+GRUPPI.forEach(([id, t]) => { const b = nodo('button', '', t); b.type = 'button'; b.onclick = () => appendi(id); document.getElementById('filtri').append(b); }); appendi('');
+/* copia unica: solo le chiavi scritte in app-lab.js, mai tutto il browser */
+const chiaviDi = a => [a.chiave, a.chiave2].filter(Boolean), $ = i => document.getElementById(i);
+const dici = (x, ...altro) => $('esito').replaceChildren(x + ' ', ...altro), elenca = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l.at(-1) : l[0];
+function fotografa() { const o = {}; for (const a of APP_LAB) for (const k of chiaviDi(a)) { const x = localStorage.getItem(k); if (x !== null) (o[a.n] ||= {})[k] = x; } return o; }
+$('copia').onclick = () => {
+  let o; try { o = fotografa(); } catch { return dici('Il browser non mi fa leggere i dati.'); } const n = Object.keys(o); if (!n.length) return dici('Non c\'è ancora niente da salvare: apri un\'app e usala.');
+  const d = new Date(), a = nodo('a'), g = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ suite: 'Lab', versione: 1, quando: d.toISOString(), app: o })], { type: 'application/json' })); a.download = 'suite-lab-' + g + '.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); dici('Copia scaricata: ' + elenca(n) + '.');
+};
+/* ogni app ricontrolla da sola i dati quando si apre; qui basta che siano suoi e leggibili */
+function leggiCopia(t) { const x = JSON.parse(t), o = {}; if (x?.suite !== 'Lab' || !x.app) throw 0; for (const a of APP_LAB) for (const k of chiaviDi(a)) { const v = x.app[a.n]?.[k]; if (typeof v === 'string' && v.length < 6e6) { const d = JSON.parse(v); if (d && typeof d === 'object') (o[a.n] ||= {})[k] = v; } } if (!Object.keys(o).length) throw 0; return o; }
+function rimetti(o, nomi) { for (const a of APP_LAB) if (nomi.includes(a.n)) for (const k of chiaviDi(a)) { const v = o[a.n]?.[k]; if (v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, v); } }
+$('ric').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; let o; try { o = leggiCopia(await f.text()); } catch { return dici('Questo file non è una copia della suite. Non ho cambiato niente.'); }
+  const nomi = Object.keys(o), prima = fotografa(), via = nomi.filter(n => prima[n]); if (!confirm('Nella copia ci sono: ' + elenca(nomi) + '.\n\n' + (via.length ? 'I dati che hai adesso in ' + elenca(via) + ' verranno sostituiti. ' : '') + 'Chiudi prima le app aperte in altre schede. Procedo?')) return dici('Non ho cambiato niente.');
+  try { rimetti(o, nomi); } catch { rimetti(prima, nomi); return dici('Non c\'è abbastanza spazio nel browser. Ho rimesso tutto com\'era.'); }
+  const b = nodo('button', '', 'Annulla'); b.type = 'button'; b.onclick = () => { rimetti(prima, nomi); appendi(''); dici('Ho rimesso i dati di prima.'); }; appendi(''); dici('Dati ricaricati: ' + elenca(nomi) + '.', b);
+};
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('service-worker.js').catch(() => { });
+</script></body></html>

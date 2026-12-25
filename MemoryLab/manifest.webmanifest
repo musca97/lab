@@ -1,0 +1,16 @@
+{
+  "name": "Tecniche di memoria",
+  "short_name": "Memoria",
+  "description": "Corso interattivo sulle tecniche di memoria",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4ebf8",
+  "theme_color": "#2440c4",
+  "icons": [
+    { "src": "icona.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
