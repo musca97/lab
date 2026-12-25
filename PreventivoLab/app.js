@@ -22,6 +22,8 @@ const avvio = D.carica(window.localStorage);
 let S = avvio.stato;
 let bozza = null, sporco = false, hashPrima = '';
 const oggi = () => C.oggi();
+const giorniFra = (da, a) => Math.round((Date.parse(a + 'T12:00:00') - Date.parse(da + 'T12:00:00')) / 864e5);
+const dataInvio = q => q.inviatoIl || q.data;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function salva() {
@@ -103,6 +105,7 @@ function vistaHome() {
   const conEsito = veri.filter(q => ['accettato', 'rifiutato', 'scaduto'].includes(C.statoVisto(q, g)));
   const si = conEsito.filter(q => q.stato === 'accettato').length;
   const daVeri = incassi.filter(([q]) => veri.includes(q)), attesa = daVeri.reduce((s, [, i]) => s + i.residuo, 0), inRitardo = daVeri.filter(([, i]) => i.inRitardo).length;
+  const daRichiamare = P.filter(q => q.stato === 'inviato' && dataInvio(q) <= C.piuGiorni(g, -7)).sort((a, b) => dataInvio(a).localeCompare(dataInvio(b)));
   const blocco = (t, l, ...f) => l.length ? [el('h2', {}, t), el('ul', { class: 'lista' }, l), f] : null;
   const numerone = (t, v, s) => el('div', { class: 'numerone' }, el('span', {}, t), el('strong', {}, v), s ? el('small', {}, s) : null);
 
@@ -116,6 +119,8 @@ function vistaHome() {
     blocco('Da incassare', incassi.slice(0, 4).map(([q, i]) => rigaLista(q, C.euro(i.residuo), i.inRitardo ? 'IN RITARDO dal ' + C.dataIt(q.pagareEntro) : i.accontoMancante ? 'Acconto da ricevere: ' + C.euro(i.accontoMancante) : '')),
       el('p', {}, el('a', { href: '#incassi' }, 'Vedi tutti gli incassi'))),
     blocco('Bozze da mandare', bozze.slice(0, 5).map(q => rigaLista(q))),
+    blocco('Da richiamare', daRichiamare.slice(0, 5).map(q => { const gg = giorniFra(dataInvio(q), g); return rigaLista(q, null, 'Mandato il ' + C.dataIt(dataInvio(q)) + ' · nessuna risposta da ' + gg + (gg === 1 ? ' giorno' : ' giorni')); }),
+      el('p', {}, 'Preventivi mandati da almeno 7 giorni senza risposta. Apri il preventivo per chiamare o scrivere.')),
     blocco('In scadenza entro 7 giorni', inScadenza.map(q => rigaLista(q, null, 'Vale fino al ' + C.dataIt(q.validoFino)))),
     P.length && !incassi.length && !bozze.length && !inScadenza.length ? scheda(el('p', {}, 'Oggi non c\'è niente di urgente. Nessuna bozza da mandare, nessuna scadenza vicina e niente da incassare.')) : null,
     P.length ? [el('h2', {}, 'Questo mese'), el('div', { class: 'numeri' },
@@ -127,14 +132,19 @@ function vistaHome() {
 }
 
 /* ---------- elenco preventivi ---------- */
-let filtro = 'tutti', cerca = '';
+let filtro = 'tutti', cerca = '', ordine = 'recenti';
+const ORDINI = {
+  recenti: (a, b) => b.data.localeCompare(a.data) || b.num - a.num,
+  importo: (a, b) => C.totali(b).totale - C.totali(a).totale,
+  scadenza: (a, b) => (a.validoFino || '9999').localeCompare(b.validoFino || '9999') || b.data.localeCompare(a.data)
+};
 function vistaPreventivi() {
   const box = el('div');
   const riempi = () => {
-    const q = cerca.trim().toLowerCase();
+    const q = cerca.trim().toLowerCase(), cifra = q ? C.leggiNumero(q, 2) : null; // se scrivi 3500 cerca anche il totale 3.500,00 €
     const l = S.preventivi.filter(x => (filtro === 'tutti' || C.statoVisto(x, oggi()) === filtro) &&
-      (!q || (x.cliente.nome + ' ' + x.titolo + ' ' + Stampa.numeroDi(x)).toLowerCase().includes(q)))
-      .sort((a, b) => b.data.localeCompare(a.data) || b.num - a.num);
+      (!q || (x.cliente.nome + ' ' + x.titolo + ' ' + Stampa.numeroDi(x)).toLowerCase().includes(q) || (cifra !== null && C.totali(x).totale === cifra)))
+      .sort(ORDINI[ordine]);
     box.replaceChildren(l.length ? el('ul', { class: 'lista' }, l.map(x => rigaLista(x, null, C.dataIt(x.data))))
       : vuoto(S.preventivi.length ? 'Nessun preventivo con questo filtro.' : 'Non hai ancora preventivi. Il primo richiede due minuti.',
         collegamento('+ Nuovo preventivo', 'nuovo', 'principale'), !S.preventivi.length ? bottone('Prova con un esempio', caricaEsempio) : null));
@@ -142,8 +152,9 @@ function vistaPreventivi() {
   riempi();
   return [titolo('Preventivi'), el('div', { class: 'azioni' }, collegamento('+ Nuovo preventivo', 'nuovo', 'principale grande')),
     el('div', { class: 'due' },
-      campo('Cerca (cliente, lavoro, numero)', inp(cerca, { type: 'search', oninput: e => { cerca = e.target.value; riempi(); } })),
-      campo('Stato', scelta(filtro, [['tutti', 'Tutti'], ['bozza', 'Bozze'], ['inviato', 'Inviati'], ['accettato', 'Accettati'], ['rifiutato', 'Rifiutati'], ['scaduto', 'Scaduti']], { onchange: e => { filtro = e.target.value; riempi(); } }))),
+      campo('Cerca (cliente, lavoro, numero, importo)', inp(cerca, { type: 'search', oninput: e => { cerca = e.target.value; riempi(); } }), 'Puoi scrivere anche un importo, per esempio 3500.'),
+      campo('Stato', scelta(filtro, [['tutti', 'Tutti'], ['bozza', 'Bozze'], ['inviato', 'Inviati'], ['accettato', 'Accettati'], ['rifiutato', 'Rifiutati'], ['scaduto', 'Scaduti']], { onchange: e => { filtro = e.target.value; riempi(); } })),
+      campo('Ordina', scelta(ordine, [['recenti', 'Più recenti'], ['importo', 'Importo più alto'], ['scadenza', 'Scadenza più vicina']], { onchange: e => { ordine = e.target.value; riempi(); } }))),
     box];
 }
 
@@ -195,10 +206,10 @@ function daBozza(b) {
 
 function campoIva(valore, cambia, etichetta) {
   // valore in centesimi di punto, come testo ("2200"); "altra:..." per le aliquote libere
-  const std = ['2200', '1000', '400'].includes(valore);
+  const std = ['2200', '1000', '400', '0'].includes(valore);
   const libero = num(std ? '' : C.numero(Number(valore) || 0, 2), { 'aria-label': 'Aliquota IVA in percentuale', class: 'iva-libera', oninput: e => { const x = C.leggiNumero(e.target.value, 2); cambia(x == null || x > 10000 ? 'altra' : String(x)); } });
   libero.hidden = std;
-  const sel = scelta(std ? valore : 'altra', [['2200', '22%'], ['1000', '10%'], ['400', '4%'], ['altra', 'altra…']], {
+  const sel = scelta(std ? valore : 'altra', [['2200', '22%'], ['1000', '10%'], ['400', '4%'], ['0', '0%'], ['altra', 'altra…']], {
     onchange: e => { const v = e.target.value; libero.hidden = v !== 'altra'; if (v !== 'altra') cambia(v); else { cambia('altra'); libero.value = ''; libero.focus(); } }
   });
   const c = campo(etichetta || 'IVA', sel); c.append(libero); return c;
@@ -251,9 +262,11 @@ function vistaEditor() {
     // i dati dalla rubrica arrivano quando il nome è finito, non a metà digitazione
     onchange: e => { const c = k === 'nome' && S.clienti.find(c => c.nome === e.target.value); if (c) { prendiCliente(c); tocca(); } } });
   const campiCli = { nome: cli('nome'), telefono: cli('telefono'), email: cli('email'), indirizzo: cli('indirizzo') };
+  const scontoIn = num(b.sconto, { placeholder: '0', oninput: e => { b.sconto = e.target.value; tocca(); } });
   function prendiCliente(c) {
     b.clienteId = c.id;
     for (const k in campiCli) { b.cliente[k] = c[k]; campiCli[k].value = c[k]; }
+    if (c.sconto) { b.sconto = C.numero(c.sconto, 2); scontoIn.value = b.sconto; avvisa('Sconto di questo cliente: ' + Stampa.pct(c.sconto) + '. Puoi cambiarlo.'); }
   }
   const selCliente = S.clienti.length ? campo('Scegli dalla rubrica', scelta(b.clienteId, [['', '— nuovo o scritto a mano —'], ...S.clienti.map(c => [c.id, c.nome + (c.esempio ? ' (esempio)' : '')])], { onchange: e => { const c = S.clienti.find(c => c.id === e.target.value); if (c) prendiCliente(c); else b.clienteId = ''; tocca(); } })) : null;
 
@@ -302,7 +315,7 @@ function vistaEditor() {
     el('div', { class: 'azioni' }, selListino, bottone('+ Riga libera', () => { b.righe.push(rigaVuota()); sporco = true; disegnaRighe(true); })),
     scheda(el('h2', {}, 'Totale'),
       el('div', { class: 'due' },
-        campo('Sconto sul totale %', num(b.sconto, { placeholder: '0', oninput: e => { b.sconto = e.target.value; tocca(); } })),
+        campo('Sconto sul totale %', scontoIn),
         campo('Acconto richiesto %', num(b.acconto, { placeholder: '0', oninput: e => { b.acconto = e.target.value; tocca(); } }))),
       totBox),
     scheda(el('h2', {}, 'Numero, date, note'),
@@ -325,16 +338,48 @@ function cambiaStato(q, s) {
   if (q.stato === 'accettato' && q.pagamenti.length && !confirm('Ci sono pagamenti registrati. Se cambi stato, il preventivo esce dagli incassi, ma i pagamenti restano. Continuo?')) return;
   q.stato = s;
   if (s === 'accettato') { q.accettatoIl = oggi(); if (!q.pagareEntro) q.pagareEntro = C.piuGiorni(oggi(), 30); }
+  if (s === 'inviato') q.inviatoIl = oggi();
   salva(); disegna();
 }
 function duplica(q) {
   if (limiteRaggiunto()) return avvisoLimite();
   const g = oggi(), anno = Number(g.slice(0, 4));
-  const n = Object.assign(structuredClone(q), { id: uid(), anno, num: C.prossimoNumero(S.preventivi, anno), data: g, validoFino: C.piuGiorni(g, S.dati.validitaGiorni), stato: 'bozza', accettatoIl: '', pagareEntro: '', pagamenti: [] });
+  const n = Object.assign(structuredClone(q), { id: uid(), anno, num: C.prossimoNumero(S.preventivi, anno), data: g, validoFino: C.piuGiorni(g, S.dati.validitaGiorni), stato: 'bozza', accettatoIl: '', pagareEntro: '', pagamenti: [], inviatoIl: '', firma: '', firmatoIl: '', esempio: false });
   S.preventivi.push(n); salva(); avvisa('Copia creata: n. ' + Stampa.numeroDi(n)); vai('preventivo/' + n.id);
 }
+/* Firma del cliente: il cliente firma con il dito su una tela bianca; la firma (PNG) finisce nel preventivo e sul foglio. */
+function apriFirma(q) {
+  const tela = el('canvas', { class: 'firma-tela', width: 600, height: 260, role: 'img', 'aria-label': 'Area per la firma' });
+  const ctx = tela.getContext('2d');
+  let disegno = false, ultimo = null, tratti = 0;
+  const bianco = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, tela.width, tela.height); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14202e'; };
+  bianco();
+  const punto = e => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * tela.width / r.width, (e.clientY - r.top) * tela.height / r.height]; };
+  tela.addEventListener('pointerdown', e => { e.preventDefault(); tela.setPointerCapture(e.pointerId); disegno = true; ultimo = punto(e); ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(ultimo[0] + .1, ultimo[1] + .1); ctx.stroke(); tratti++; });
+  tela.addEventListener('pointermove', e => { if (!disegno) return; const p = punto(e); ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ultimo = p; });
+  const fine = () => { disegno = false; };
+  tela.addEventListener('pointerup', fine); tela.addEventListener('pointercancel', fine);
+  const velo = el('div', { class: 'firma-velo', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Firma del cliente' });
+  const chiudi = () => velo.remove();
+  const salvaFirma = () => {
+    if (!tratti) return avvisa('Il cliente non ha ancora firmato.');
+    const immagine = tela.toDataURL('image/png');
+    if (immagine.length > D.MAX.firma) return avvisa('Firma troppo pesante: riprova con un tratto più semplice.');
+    q.firma = immagine; q.firmatoIl = oggi(); salva(); chiudi(); avvisa('Firma salvata'); disegna();
+  };
+  velo.append(el('div', { class: 'firma-scheda' }, el('h2', { tabindex: '-1' }, 'Firma del cliente'),
+    el('p', {}, 'Chiedi al cliente di firmare qui sopra, con il dito. La firma va sul preventivo n. ' + Stampa.numeroDi(q) + '.'),
+    tela,
+    el('div', { class: 'azioni' }, bottone('Salva la firma', salvaFirma, 'principale'), bottone('Cancella', () => { bianco(); tratti = 0; }, 'piano'), bottone('Annulla', chiudi, 'piano'))));
+  document.body.append(velo);
+  velo.querySelector('h2').focus();
+}
+
 function vistaPreventivo(q) {
   const testoWa = Stampa.testo(q, S.dati), visto = C.statoVisto(q, oggi()), t = C.totali(q);
+  const tel = (q.cliente.telefono || '').replace(/(?!^\+)\D/g, ''), numero = Stampa.numeroDi(q);
+  const oggettoMail = 'Preventivo n. ' + numero + (S.dati.nome ? ' - ' + S.dati.nome : '');
+  const corpoMail = testoWa.replace(/\*/g, '');
   return [
     el('div', { class: 'blocco-blu' }, titolo('Preventivo ' + Stampa.numeroDi(q), q.cliente.nome || ''),
       el('p', { class: 'cifra soldi' }, C.euro(t.totale)),
@@ -345,9 +390,16 @@ function vistaPreventivo(q) {
       bottone('Stampa o salva PDF', () => window.print(), 'principale'),
       bottone('Copia testo per WhatsApp', () => copia(testoWa), 'principale'),
       navigator.share ? bottone('Condividi', () => navigator.share({ text: testoWa }).catch(() => { })) : null),
+    el('div', { class: 'azioni comandi' },
+      el('a', { href: 'mailto:' + encodeURIComponent(q.cliente.email || '') + '?subject=' + encodeURIComponent(oggettoMail) + '&body=' + encodeURIComponent(corpoMail), class: 'b principale' }, 'Apri l’email già scritta'),
+      tel ? el('a', { href: 'tel:' + tel, class: 'b' }, 'Chiama il cliente') : null,
+      tel ? el('a', { href: 'sms:' + tel + '?body=' + encodeURIComponent('Buongiorno, le scrivo per il preventivo n. ' + numero), class: 'b' }, 'Scrivi un messaggio') : null),
     scheda(el('h2', {}, 'A che punto è'),
       el('div', { class: 'scelte', role: 'group', 'aria-label': 'Stato del preventivo' }, D.STATI.map(s => el('button', { type: 'button', class: 'b', 'aria-pressed': String(q.stato === s), onclick: () => cambiaStato(q, s) }, s[0].toUpperCase() + s.slice(1)))),
-      q.stato === 'accettato' ? el('p', {}, el('a', { href: '#incassi/' + q.id }, 'Registra un pagamento'), ' · da ricevere ' + C.euro(C.incasso(q, oggi()).residuo)) : null),
+      q.stato === 'accettato' ? el('p', {}, el('a', { href: '#incassi/' + q.id }, 'Registra un pagamento'), ' · da ricevere ' + C.euro(C.incasso(q, oggi()).residuo)) : null,
+      q.stato !== 'accettato' ? el('p', {}, 'Il cliente firma quando accetta. Prima segna il preventivo come accettato.')
+        : q.firma ? [el('p', {}, 'Firmato il ' + C.dataIt(q.firmatoIl) + '.'), el('div', { class: 'azioni' }, bottone('Rifai la firma', () => apriFirma(q)), bottone('Togli la firma', () => { if (confirm('Tolgo la firma da questo preventivo?')) { q.firma = ''; q.firmatoIl = ''; salva(); disegna(); } }, 'piano'))]
+        : el('div', { class: 'azioni' }, bottone('Fai firmare il cliente', () => apriFirma(q), 'principale'))),
     el('div', { class: 'anteprima' }, Stampa.foglio(q, S.dati)),
     el('details', {}, el('summary', {}, 'Vedi il testo per WhatsApp'), el('pre', {}, testoWa)),
     el('div', { class: 'azioni' }, collegamento('Modifica', 'modifica/' + q.id), bottone('Duplica', () => duplica(q)),
@@ -433,10 +485,17 @@ const vistaClienti = () => rubrica({
   nuovo: () => ({ id: uid(), nome: '', telefono: '', email: '', indirizzo: '', note: '', esempio: false }),
   riga: c => [el('span', { class: 'iniziale', 'aria-hidden': 'true' }, Array.from(c.nome.trim())[0] || '?'), el('span', { class: 'v-sx' }, el('strong', {}, c.nome), el('small', {}, [c.telefono, c.indirizzo].filter(Boolean).join(' · '))), segnoEsempio(c)],
   modulo: c => {
-    const f = { nome: inp(c.nome, { maxlength: 120 }), telefono: inp(c.telefono, { type: 'tel', maxlength: 60 }), email: inp(c.email, { type: 'email', maxlength: 120 }), indirizzo: inp(c.indirizzo, { maxlength: 200 }), note: area(c.note, { maxlength: 2000 }) };
+    const f = { nome: inp(c.nome, { maxlength: 120 }), telefono: inp(c.telefono, { type: 'tel', maxlength: 60 }), email: inp(c.email, { type: 'email', maxlength: 120 }), indirizzo: inp(c.indirizzo, { maxlength: 200 }), sconto: num(c.sconto ? C.numero(c.sconto, 2) : '', { placeholder: '0', maxlength: 6 }), note: area(c.note, { maxlength: 2000 }) };
     return {
-      campi: [campo('Nome', f.nome), campo('Telefono', f.telefono), campo('Email', f.email), campo('Indirizzo', f.indirizzo), campo('Appunti (non vanno sul preventivo)', f.note)],
-      leggi: () => f.nome.value.trim() ? Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.value.trim()])) : 'Scrivi il nome.'
+      campi: [campo('Nome', f.nome), campo('Telefono', f.telefono), campo('Email', f.email), campo('Indirizzo', f.indirizzo),
+        campo('Sconto % per questo cliente', f.sconto, 'Si mette da solo nei suoi preventivi nuovi. Lascialo vuoto se non fai sconti.'), campo('Appunti (non vanno sul preventivo)', f.note)],
+      leggi: () => {
+        if (!f.nome.value.trim()) return 'Scrivi il nome.';
+        const sc = f.sconto.value.trim() ? C.leggiNumero(f.sconto.value, 2) : 0;
+        if (sc == null || sc > D.MAX.pct) return 'Lo sconto deve essere una percentuale da 0 a 100.';
+        const r = Object.fromEntries(Object.entries(f).filter(([k]) => k !== 'sconto').map(([k, v]) => [k, v.value.trim()]));
+        return Object.assign(r, { sconto: sc });
+      }
     };
   }
 });
@@ -501,7 +560,12 @@ function vistaPrezzo() {
     el('h3', {}, 'Come è calcolato'), el('ol', {}, passi.map(p => el('li', {}, p))),
     el('p', { class: 'nota' }, 'Il conto usa solo i numeri che hai scritto tu. Non tiene conto dei prezzi degli altri e non sostituisce il commercialista.'),
     el('div', { class: 'azioni' },
-      bottone('Metti la tariffa nel listino', () => { S.listino.push({ id: uid(), nome: 'Manodopera', unita: 'ora', prezzo: Math.min(r.orario, D.MAX.prezzo), iva: S.dati.ivaPredef, esempio: false }); salva(); avvisa('Aggiunta al listino: ' + euroOra + ' all’ora'); }),
+      bottone('Metti la tariffa nel listino', () => {
+        const prezzo = Math.min(r.orario, D.MAX.prezzo), vecchia = S.listino.find(v => v.nome.trim().toLowerCase() === 'manodopera');
+        if (vecchia) { vecchia.prezzo = prezzo; vecchia.esempio = false; avvisa('Aggiornata la voce Manodopera: ' + euroOra + ' all’ora'); }
+        else { S.listino.push({ id: uid(), nome: 'Manodopera', unita: 'ora', prezzo, iva: S.dati.ivaPredef, esempio: false }); avvisa('Aggiunta al listino: ' + euroOra + ' all’ora'); }
+        salva();
+      }),
       x.oreLavoro || x.materiali ? bottone('Fai un preventivo con questo prezzo', () => {
         if (limiteRaggiunto()) return avvisoLimite();
         bozza = nuovaBozza(); bozza.righe.push(Object.assign(rigaVuota(), { desc: 'Lavoro completo, materiali compresi', prezzo: C.numero(Math.min(r.prezzo, D.MAX.prezzo), 2) })); sporco = true; vai('nuovo');
@@ -594,8 +658,9 @@ function vistaAltro() {
     el('nav', { class: 'menu-altro', 'aria-label': 'Altre sezioni' }, [['Clienti', 'clienti', 'La tua rubrica'], ['Listino', 'listino', 'I tuoi prezzi'], ['Prezzo giusto', 'prezzo', 'Quanto chiedere'], ['I miei dati', 'dati', 'La tua attività']]
       .map(([t, h, s]) => el('a', { href: '#' + h, class: 'b' }, el('strong', {}, t), el('small', {}, s)))),
     el('div', { class: 'colonne' },
-    scheda(el('h2', {}, 'I tuoi dati restano qui'),
-      el('p', {}, 'Nomi e numeri dei clienti sono salvati solo in questo browser, su questo dispositivo. Non sono cifrati: chi usa il dispositivo li può leggere. Metti il blocco schermo (PIN o impronta).'),
+    window.ContoLab ? ContoLab.riquadro() : null,
+    scheda(el('h2', {}, 'I tuoi dati su questo dispositivo'),
+      el('p', {}, (window.ContoLab && ContoLab.dentro() ? 'Nomi e numeri dei clienti sono salvati in questo browser e, cifrati, nel tuo account. In questo browser non sono cifrati:' : 'Nomi e numeri dei clienti sono salvati solo in questo browser, su questo dispositivo. Non sono cifrati:') + ' chi usa il dispositivo li può leggere. Metti il blocco schermo (PIN o impronta).'),
       el('p', {}, 'Se cancelli i dati del browser spariscono: scarica ogni tanto una copia. Anche la copia contiene i dati dei clienti, tienila al sicuro.')),
     scheda(el('h2', {}, 'Copia di sicurezza'),
       el('div', { class: 'azioni' }, bottone('Scarica la copia', () => scarica('preventivolab-copia-' + oggi() + '.json', JSON.stringify(S, null, 1), 'application/json'), 'principale')),

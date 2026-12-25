@@ -5,7 +5,7 @@ const PREZZI = {
   "prova": 7,
   "scrivi": "skilllllab@gmail.com",
   "offri": "",
-  "suite": { "anno": "19 €", "annoLink": "", "sempre": "49 €", "sempreLink": "", "regalaLink": "" },
+  "suite": { "anno": "", "annoLink": "", "sempre": "", "sempreLink": "", "regalaLink": "" },
   "app": {
     "OggiLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "LearnLab": { "tipo": "gratis", "prezzo": "", "link": "" },
@@ -16,14 +16,18 @@ const PREZZI = {
     "RipassoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "RespiroLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "LibroLab": { "tipo": "gratis", "prezzo": "", "link": "" },
-    "VideoLab": { "tipo": "una", "prezzo": "29 €", "link": "" },
-    "PreventivoLab": { "tipo": "una", "prezzo": "39 €", "link": "" },
-    "MemoryLab": { "tipo": "una", "prezzo": "19 €", "link": "" },
-    "EnglishLab": { "tipo": "una", "prezzo": "19 €", "link": "" },
-    "CodiceLab": { "tipo": "una", "prezzo": "19 €", "link": "" },
-    "PianoLab": { "tipo": "una", "prezzo": "14 €", "link": "" },
-    "RimaLab": { "tipo": "una", "prezzo": "14 €", "link": "" },
-    "ViaggioLab": { "tipo": "una", "prezzo": "9 €", "link": "" },
-    "CreatorLab": { "tipo": "una", "prezzo": "19 €", "link": "" }
+    "VideoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "PreventivoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "MemoryLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "EnglishLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "CodiceLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "PianoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "RimaLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "ViaggioLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "CreatorLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "CurriculumLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "NotizieLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "TruffaLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "SoldiLab": { "tipo": "gratis", "prezzo": "", "link": "" }
   }
 };

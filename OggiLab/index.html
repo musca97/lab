@@ -17,11 +17,11 @@
 .scelte{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}.scelte button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2;padding:12px 6px;min-height:110px;min-width:0;overflow-wrap:anywhere}.scelte img{width:52px;height:52px;border-radius:10px;flex:none}.scelte button[aria-pressed=true]{border:3px solid var(--forte);padding:10.5px 4.5px;background:color-mix(in srgb,var(--forte) 14%,var(--foglio))}
 .totale{background:#b3231b;color:#fff;border-radius:10px;padding:18px 16px;margin:0 0 14px}.totale h1{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;margin:0 0 6px}.totale h1 b{font-size:clamp(4.4rem,24vw,7rem);line-height:.95;font-variant-numeric:lining-nums}.totale p{margin:0}
 .sette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 0;padding:0;list-style:none;text-align:center;font-weight:700}.sette i{display:grid;place-items:center;aspect-ratio:1;max-width:58px;margin:0 auto 3px;border-radius:8px;border:2px dashed rgba(255,255,255,.75);font:800 1.3rem var(--tit);font-style:normal}.sette .pieno i{border:0;background:#fffefa;color:#b3231b}
-.griglia{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:470px}.griglia i{aspect-ratio:1;border-radius:3px;background:var(--riga)}.griglia i.un{background:color-mix(in srgb,var(--forte) 55%,var(--foglio))}.griglia i.tu{background:var(--forte)}.griglia i.ora{outline:2px solid var(--ink);outline-offset:1px}.griglia i.dopo{visibility:hidden}
+.griglia{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:470px}.griglia i{aspect-ratio:1;border-radius:3px;background:var(--riga)}.griglia i.un{background:color-mix(in srgb,var(--forte) 55%,var(--foglio))}.griglia i.tu{background:var(--forte)}.griglia i.ora{outline:2px solid var(--ink);outline-offset:1px}.griglia i.dopo{visibility:hidden}.griglia i.ri{background:none;border:2px dashed var(--mut)}
 .righe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 12px;align-items:center}.tappe{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.tappe li{width:84px;text-align:center;border:2px dashed var(--mut);border-radius:8px;padding:10px 4px;color:var(--mut);line-height:1.2}.tappe b{display:block;font:800 1.9rem/1.1 var(--tit);font-variant-numeric:lining-nums}.tappe li.si{border:2px solid var(--forte);border-top-width:14px;color:var(--ink);font-weight:700}
 #attestato{display:none}@media print{body{background:#fff}#testa,main>*:not(#attestato),#toast{display:none!important}#attestato{display:block;border:3mm double #b3231b;padding:22mm 14mm;text-align:center;color:#221d18;margin:10mm 0}#attestato h2{font-size:30pt;margin:0 0 10mm}#attestato .chi{font:700 24pt var(--tit);border-bottom:1px solid #665d52;display:inline-block;padding:0 12mm 2mm}#attestato p{max-width:none;font-size:13pt}}
 .eroe{--ef:#eab63e;--ei:#2a1a06}.eroe.muro{display:block;min-height:0;padding-block:18px 26px;text-align:center}.eroe.muro .detto{padding:0}.eroe.muro p{margin-inline:auto}.eroe .blocco{text-align:left;color:var(--ink);box-shadow:0 5px 0 -2px #d3cab8,0 10px 0 -4px #b9ae98,0 30px 40px -8px rgba(80,50,0,.5)}.eroe .blocco .b,.eroe .blocco button{border-color:var(--ink);color:var(--ink)}.eroe .blocco .b.p{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}
-</style></head><body><script src="../app-lab.js"></script><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/lab.js"></script><script>
+</style></head><body><script src="../app-lab.js"></script><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 const OB = {
   memoria: ['Ricordare meglio', 'MemoryLab', ['Fai un passo di una lezione', 'Ripassa le carte di oggi', 'Impara a memoria cinque cose da comprare', 'Rifai un gioco che ti è venuto male', 'Usa una stanza di casa per ricordare tre impegni']],
@@ -41,21 +41,33 @@ const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'lug
 const PC = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const appDi = o => APP_LAB.find(a => a.n === OB[o][1]), dove = a => { const d = PC ? a.qui || a.online : a.online || a.qui; return /^https?:/.test(d) ? d : '../' + encodeURI(d); }, icona = a => '../comune/' + (a.i.includes('.') ? a.i : a.i + '.svg');
 function pulisci(x) {
-  const g = {}; for (const [k, v] of Object.entries(x.giorni || {}).sort().slice(-1500)) if (giornoOk(k) && v && Array.isArray(v.f)) g[k] = { f: v.f.filter(i => typeof i === 'string' && /^[a-z]+\d$/.test(i) && OB[i.slice(0, -1)]).slice(0, 6), n: testo(v.n, 400), t: v.t === true, no: Array.isArray(v.no) ? v.no.filter(i => typeof i === 'string' && i.length < 20).slice(0, 6) : [] };
-  return { ob: Array.isArray(x.ob) ? [...new Set(x.ob.filter(o => typeof o === 'string' && Object.hasOwnProperty.call(OB, o)))].slice(0, 4) : [], quanti: intero(x.quanti, 1, 3, 1), ora: /^([01]\d|2[0-3]):[0-5]\d$/.test(x.ora) ? x.ora : '19:00', nome: testo(x.nome, 60), giorni: g };
+  const g = {}; for (const [k, v] of Object.entries(x.giorni || {}).sort().slice(-1500)) if (giornoOk(k) && v && Array.isArray(v.f)) g[k] = { f: v.f.filter(i => typeof i === 'string' && /^[a-z]+\d$/.test(i) && OB[i.slice(0, -1)]).slice(0, 6), n: testo(v.n, 400), t: v.t === true, r: v.r === true, no: Array.isArray(v.no) ? v.no.filter(i => typeof i === 'string' && i.length < 20).slice(-6) : [], sc: Array.isArray(v.sc) ? v.sc.filter(i => typeof i === 'string' && /^[a-z]+\d$/.test(i) && OB[i.slice(0, -1)]).slice(0, 6) : [] };
+  return { ob: Array.isArray(x.ob) ? [...new Set(x.ob.filter(o => typeof o === 'string' && Object.hasOwnProperty.call(OB, o)))].slice(0, 4) : [], quanti: intero(x.quanti, 1, 3, 1), ora: /^([01]\d|2[0-3]):[0-5]\d$/.test(x.ora) ? x.ora : '19:00', nome: testo(x.nome, 60), obiettivo: intero(x.obiettivo, 0, 7, 0), giorni: g };
 }
 const numeroGiorno = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), MAXOB = () => Piu.aperto() ? 4 : 2;
 /* i compiti girano: ogni giorno cose diverse, mai due volte la stessa nello stesso giorno */
-function compiti(d = new Date()) {
+function compiti(d = new Date(), esclusi = []) {
   const ob = D.ob.slice(0, MAXOB()), n = numeroGiorno(d), out = [];
-  for (let k = 0; k < 12 && ob.length && out.length < D.quanti; k++) { const o = ob[(n + k) % ob.length], l = OB[o][2], i = (n + Math.floor(k / ob.length)) % l.length; if (!out.some(c => c.id === o + i)) out.push({ id: o + i, o, t: l[i] }); }
+  for (let k = 0; k < 12 && ob.length && out.length < D.quanti; k++) { const o = ob[(n + k) % ob.length], l = OB[o][2], i = (n + Math.floor(k / ob.length)) % l.length; for (let j = 0; j < l.length; j++) { const x = (i + j) % l.length; if (!out.some(c => c.id === o + x) && !esclusi.includes(o + x)) { out.push({ id: o + x, o, t: l[x] }); break; } } }
   return out;
 }
 const scheda = g => D.giorni[g] || { f: [], n: '', t: false }, fatti = () => Object.keys(D.giorni).filter(g => D.giorni[g].f.length).sort();
-function segna(id, si) { const g = oggi(), s = D.giorni[g] || (D.giorni[g] = { f: [], n: '', t: false, no: [] }); s.no = si ? [] : [...(s.no || []), id]; s.f = si ? [...new Set([...s.f, id])] : s.f.filter(x => x !== id); salva(); }
+function segna(id, si) { const g = oggi(), s = giornoDi(g), no = (s.no || []).filter(x => x !== id); s.no = si ? no : [...no, id].slice(-6); s.f = si ? [...new Set([...s.f, id])] : s.f.filter(x => x !== id); salva(); }
+/* la scheda del giorno: si crea solo quando serve */
+const giornoDi = g => D.giorni[g] || (D.giorni[g] = { f: [], n: '', t: false, no: [], sc: [], r: false });
+/* «Un altro»: cambia un compito con un altro della stessa area, solo per oggi */
+function cambia(id) {
+  const g = oggi(), s = giornoDi(g), prima = compiti(new Date(), s.sc || []), mio = prima.find(x => x.id === id), esc = [...(s.sc || []), id];
+  if (!mio) return;
+  if (!OB[mio.o][2].some((_, x) => !prima.some(p => p.id === mio.o + x) && !esc.includes(mio.o + x))) return toast('Non ci sono altri compiti di questa area per oggi.');
+  if (esc.length > 6) return toast('Per oggi hai già cambiato abbastanza compiti.');
+  s.sc = esc; salva(); mostraVista('oggi');
+}
 function vOggi(metti) {
   if (!D.ob.length) return vScegli(metti);
-  const d = new Date(), g = oggi(), c = compiti(d), min = Diario.tutto()[g] || {};
+  const d = new Date(), g = oggi(), min = Diario.tutto()[g] || {};
+  if (scheda(g).r) return vRiposo(metti, g);
+  const c = compiti(d, scheda(g).sc || []);
   for (const x of c) if (!scheda(g).f.includes(x.id) && min[OB[x.o][1]] >= 2 && !(scheda(g).no || []).includes(x.id)) segna(x.id, true);
   const s = scheda(g), tutte = c.every(x => s.f.includes(x.id)), n = fatti().length;
   if (tutte && s.t) {
@@ -65,15 +77,30 @@ function vOggi(metti) {
       el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Vuoi un promemoria?'), promemoria()));
   }
   const b = el('div', { c: 'blocco' }, el('div', { c: 'mese' }, MESI[d.getMonth()] + ' ' + d.getFullYear()), el('p', { c: 'num' }, String(d.getDate())), el('p', { c: 'sett' }, SETT[d.getDay()]),
-    el('ul', { c: 'cose' }, c.map(x => { const a = appDi(x.o), si = s.f.includes(x.id); return el('li', { c: si ? 'fatta' : '' }, el('img', { src: icona(a), alt: '' }), el('b', {}, x.t), el('div', { c: 'fila' }, si ? null : el('a', { c: 'b p', href: dove(a) }, 'Apri ' + a.n), bott(si ? '✓ Fatto' : 'Fatto', () => { segna(x.id, !si); mostraVista('oggi'); }, '', { 'aria-pressed': String(si) }))); })));
+    el('ul', { c: 'cose' }, c.map(x => { const a = appDi(x.o), si = s.f.includes(x.id); return el('li', { c: si ? 'fatta' : '' }, el('img', { src: icona(a), alt: '' }), el('b', {}, x.t), el('div', { c: 'fila' }, si ? null : el('a', { c: 'b p', href: dove(a) }, 'Apri ' + a.n), si ? null : bott('Un altro', () => cambia(x.id), 'testo', { title: 'Cambia con un altro compito della stessa area' }), bott(si ? '✓ Fatto' : 'Fatto', () => { segna(x.id, !si); mostraVista('oggi'); }, '', { 'aria-pressed': String(si) }))); })));
   metti(eroe([el('h1', { style: 'position:absolute;left:-9999px' }, 'Oggi'), b, tutte ? el('div', { c: 'fila', style: 'justify-content:center' }, bott('Strappa il foglio', () => { b.classList.add('strappo'); setTimeout(() => { D.giorni[g].t = true; salva(); if (vistaOra[0] === 'oggi') mostraVista('oggi'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 650); }, 'p')) : null,
-    el('p', { style: 'text-align:center;margin-inline:auto' }, tutte ? 'Tutto fatto. Strappa il foglio e buona giornata.' : c.length > 1 ? 'Bastano pochi minuti. Anche una sola va bene.' : 'Bastano pochi minuti.'), el('div', { c: 'fila', style: 'justify-content:center' }, bott('Cambia obiettivi', () => vai('scegli'), 'testo'))], null, 'muro'));
+    el('p', { style: 'text-align:center;margin-inline:auto' }, tutte ? 'Tutto fatto. Strappa il foglio e buona giornata.' : c.length > 1 ? 'Bastano pochi minuti. Anche una sola va bene.' : 'Bastano pochi minuti.'), el('div', { c: 'fila', style: 'justify-content:center' }, bott('Cambia obiettivi', () => vai('scegli'), 'testo'), bott('Oggi riposo', () => { giornoDi(g).r = true; salva(); mostraVista('oggi'); }, 'testo'))], null, 'muro'));
+  dalleNote(metti);
+}
+/* giorno di riposo: non compaiono compiti e il giorno non conta come saltato */
+function vRiposo(metti, g) {
+  metti(el('h1', {}, 'Oggi riposi'), el('section', { c: 'foglio' }, el('p', { style: 'margin-top:0' }, 'Non devi fare niente. Domani trovi i compiti di sempre.'), el('div', { c: 'fila' }, bott('Ci ho ripensato', () => { giornoDi(g).r = false; salva(); mostraVista('oggi'); }, 'p'))));
+  dalleNote(metti);
+}
+/* una nota presa a caso dai tuoi giorni, sempre la stessa per tutto il giorno */
+function dalleNote(metti) {
+  const giorni = Object.keys(D.giorni).filter(k => D.giorni[k].n).sort(), scelto = giorni.length ? giorni[numeroGiorno(new Date()) % giorni.length] : null;
+  if (scelto) metti(el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Dalle tue note'), el('p', { style: 'overflow-wrap:anywhere' }, D.giorni[scelto].n), el('p', { c: 'mut', style: 'margin-bottom:0' }, 'Scritta il ' + scelto.split('-').reverse().join('/') + '. Una nota diversa ogni giorno.')));
 }
 const CALENDARIO = () => { const d = new Date(); return '<rect x="146" y="70" width="330" height="330" rx="10" fill="#a97c17"/><rect x="140" y="56" width="330" height="330" rx="10" fill="#d9cfba"/><rect x="134" y="44" width="330" height="330" rx="10" fill="#fffefa"/><path d="M464 300v64q0 10-10 10h-70z" fill="#d9cfba"/><path d="M384 374l80-74q-54 6-58 22t-22 52z" fill="#fff" stroke="#d9cfba" stroke-width="2"/><path d="M134 54q0-10 10-10h310q10 0 10 10v62H134z" fill="#b3231b"/><circle cx="200" cy="44" r="13" fill="#5a3f0a"/><circle cx="398" cy="44" r="13" fill="#5a3f0a"/><g text-anchor="middle" font-family="Rockwell,Roboto Slab,Georgia,serif" font-weight="700"><text x="299" y="96" font-size="33" fill="#fff">' + MESI[d.getMonth()].toUpperCase() + '</text><text x="299" y="280" font-size="176" fill="#b3231b" style="font-variant-numeric:lining-nums">' + d.getDate() + '</text><text x="270" y="346" font-size="30" fill="#221d18">' + SETT[d.getDay()] + '</text></g>'; };
 function vScegli(metti) {
-  const scelti = [...D.ob], griglia = el('div', { c: 'scelte' }), q = el('select', { id: 'qt' }, [[1, 'Una'], [2, 'Due'], [3, 'Tre']].map(([v, t]) => el('option', { value: String(v) }, t))), ok = bott('Comincia', () => { if (!scelti.length) return toast('Scegli almeno una cosa.'); D.ob = scelti; D.quanti = Number(q.value); if (salva()) vai('oggi'); }, 'p'); q.value = String(D.quanti);
-  const fai = () => griglia.replaceChildren(...Object.entries(OB).map(([k, [t]]) => bott([el('img', { src: icona(appDi(k)), alt: '' }), t], () => { const i = scelti.indexOf(k); if (i >= 0) scelti.splice(i, 1); else if (scelti.length >= MAXOB()) return toast(MAXOB() === 2 ? 'Puoi sceglierne due. Con Lab Più arrivi a quattro.' : 'Ne puoi tenere quattro. Per aggiungerne un\'altra, prima togline una.'); else scelti.push(k); fai(); }, '', { 'aria-pressed': String(scelti.includes(k)) })));
-  fai(); metti(eroe([el('h1', {}, 'In cosa vuoi migliorare?'), el('p', {}, 'Scegline una o due. Ogni giorno qui trovi una cosa piccola da fare. Tocchi il pulsante e si apre l\'app che serve.')], disegno(CALENDARIO(), '0 0 600 400')), griglia, el('label', { for: 'qt' }, 'Quante cose al giorno?'), q, el('div', { c: 'fila' }, ok));
+  const scelti = [...D.ob], griglia = el('div', { c: 'scelte' }), avviso = el('p', { c: 'mut' }), q = el('select', { id: 'qt' }, [[1, 'Una'], [2, 'Due'], [3, 'Tre']].map(([v, t]) => el('option', { value: String(v) }, t))), ok = bott('Comincia', () => { if (!scelti.length) return toast('Scegli almeno una cosa.'); D.ob = scelti; D.quanti = Number(q.value); if (salva()) vai('oggi'); }, 'p');
+  q.value = String(D.quanti);
+  /* con Lab Più spento ne restano attive solo due: le altre si vedono qui e restano salvate */
+  const aggiorna = () => { const max = MAXOB(); avviso.textContent = scelti.length > max ? 'Ora ne sono attive ' + max + ': ' + scelti.slice(0, max).map(k => OB[k][0]).join(' e ') + '. ' + (scelti.length - max === 1 ? 'L\'altra resta salvata e torna con Lab Più.' : 'Le altre ' + (scelti.length - max) + ' restano salvate e tornano con Lab Più.') : ''; };
+  const fai = () => { griglia.replaceChildren(...Object.entries(OB).map(([k, [t]]) => bott([el('img', { src: icona(appDi(k)), alt: '' }), t], () => { const i = scelti.indexOf(k); if (i >= 0) scelti.splice(i, 1); else if (scelti.length >= MAXOB()) return toast(MAXOB() === 2 ? 'Puoi sceglierne due. Con Lab Più arrivi a quattro.' : 'Ne puoi tenere quattro. Per aggiungerne un\'altra, prima togline una.'); else scelti.push(k); fai(); }, '', { 'aria-pressed': String(scelti.includes(k)) }))); aggiorna(); };
+  fai(); const max = MAXOB();
+  metti(eroe([el('h1', {}, 'In cosa vuoi migliorare?'), el('p', {}, (max === 4 ? 'Scegline da una a quattro.' : 'Scegline una o due. Con Lab Più arrivi a quattro.') + ' Ogni giorno qui trovi una cosa piccola da fare. Tocchi il pulsante e si apre l\'app che serve.')], disegno(CALENDARIO(), '0 0 600 400')), griglia, avviso, el('label', { for: 'qt' }, 'Quante cose al giorno?'), q, el('div', { c: 'fila' }, ok));
 }
 function promemoria() {
   const o = el('input', { type: 'time', id: 'ora', style: 'max-width:170px' }); o.value = D.ora;
@@ -88,14 +115,47 @@ function totale(n, sotto) {
 }
 function vProgressi(metti) {
   const f = fatti(), tot = f.length, dia = Diario.tutto(), sett = Piu.aperto() ? 12 : 4, ora = new Date(), lun = (ora.getDay() + 6) % 7, celle = [];
-  for (let i = sett * 7 - 7 + lun; i >= lun - 6; i--) { const g = piuGiorni(-i), n = scheda(g).f.length; celle.push(el('i', { c: (i < 0 ? 'dopo ' : '') + (n > 1 ? 'tu' : n ? 'un' : '') + (i === 0 ? ' ora' : ''), title: g.split('-').reverse().join('/') + ': ' + (n || 'niente') })); }
+  for (let i = sett * 7 - 7 + lun; i >= lun - 6; i--) { const g = piuGiorni(-i), n = scheda(g).f.length, riposo = !n && !!scheda(g).r; celle.push(el('i', { c: (i < 0 ? 'dopo ' : '') + (n > 1 ? 'tu' : n ? 'un' : riposo ? 'ri' : '') + (i === 0 ? ' ora' : ''), title: g.split('-').reverse().join('/') + ': ' + (n ? n : riposo ? 'riposo' : 'niente') })); }
   let sette = 0; const min = {}; for (let i = 0; i < 7; i++) { const g = piuGiorni(-i); if (scheda(g).f.length) sette++; for (const [a, m] of Object.entries(dia[g] || {})) min[a] = (min[a] || 0) + m; }
-  const l = Object.entries(min).sort((a, b) => b[1] - a[1]).slice(0, 6), top = l.length ? l[0][1] : 1, note = f.filter(g => D.giorni[g].n).reverse().slice(0, 60);
+  const l = Object.entries(min).sort((a, b) => b[1] - a[1]).slice(0, 6), top = l.length ? l[0][1] : 1;
   metti(tot ? totale(tot, 'Negli ultimi sette: ' + sette + '. Se salti un giorno non succede niente.') : [el('h1', {}, 'Qui vedi i tuoi progressi'), el('p', {}, 'Fai la prima cosa di oggi e il primo quadratino si colora.')],
-    el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Ultime ' + sett + ' settimane'), el('div', { c: 'griglia', role: 'img', 'aria-label': tot + ' giorni fatti in tutto' }, celle)),
+    el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Ultime ' + sett + ' settimane'), el('div', { c: 'griglia', role: 'img', 'aria-label': tot + ' giorni fatti in tutto' }, celle), el('p', { c: 'mut', style: 'margin:10px 0 0' }, 'Il quadratino tratteggiato è un giorno di riposo.')),
+    obiettivoSezione(),
     l.length ? el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Minuti negli ultimi sette giorni'), el('div', { c: 'righe' }, l.map(([a, m]) => [el('span', {}, a), el('div', { c: 'barra' }, el('i', { style: 'width:' + Math.max(4, m / top * 100) + '%' })), el('b', {}, m < 1 ? '1' : String(Math.round(m)))])), el('p', { c: 'mut', style: 'margin-top:10px' }, 'Contati solo mentre usi le app, e solo su questo dispositivo.')) : null,
     el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Traguardi'), el('ul', { c: 'tappe' }, [1, 7, 21, 50, 100, 200].map(n => el('li', { c: tot >= n ? 'si' : '' }, el('b', {}, n), n === 1 ? 'giorno' : 'giorni')))),
-    tot >= 21 ? attesta(tot, f) : null, note.length ? el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Cosa ti sei portato a casa'), note.map(g => el('p', { style: 'overflow-wrap:anywhere' }, el('b', {}, g.split('-').reverse().slice(0, 2).join('/') + ' '), D.giorni[g].n))) : null);
+    tot >= 21 ? attesta(tot, f) : null, noteSezione(), esportaSezione());
+}
+/* quanti giorni fare in una settimana: si conta da lunedì a oggi */
+function obiettivoSezione() {
+  const lun = (new Date().getDay() + 6) % 7; let fatte = 0; for (let i = 0; i <= lun; i++) if (scheda(piuGiorni(-i)).f.length) fatte++;
+  const v0 = D.obiettivo || 0, barra = el('i', {}), stato = el('p', {}), sc = el('select', { id: 'obiet' }, [0, 1, 2, 3, 4, 5, 6, 7].map(x => el('option', { value: String(x) }, x ? x + (x === 1 ? ' giorno' : ' giorni') : 'Nessun obiettivo')));
+  const dimmi = () => { const x = D.obiettivo || 0; barra.style.width = (x ? Math.min(100, fatte / x * 100) : 0) + '%'; stato.textContent = !x ? 'Scegli quanti giorni vuoi fare a settimana.' : fatte >= x ? 'Obiettivo raggiunto: ' + fatte + ' giorni su ' + x + ' questa settimana.' : 'Questa settimana hai fatto ' + fatte + ' giorni su ' + x + '. Te ne mancano ' + (x - fatte) + '.'; };
+  sc.value = String(v0); sc.onchange = () => { D.obiettivo = Number(sc.value); if (salva()) dimmi(); }; dimmi();
+  return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Obiettivo della settimana'), el('label', { for: 'obiet', style: 'margin-top:0' }, 'Giorni da fare in una settimana (da lunedì)'), sc, el('div', { c: 'barra', style: 'margin-top:12px' }, barra), stato);
+}
+/* cerca e modifica le note: la lista si aggiorna a ogni lettera */
+function noteSezione() {
+  if (!fatti().some(g => D.giorni[g].n)) return null;
+  const q = el('input', { type: 'search', id: 'cerca', 'aria-label': 'Cerca nelle note', placeholder: 'Una parola da cercare' }), lista = el('div', {});
+  const disegna = () => { const x = q.value.trim().toLowerCase(), tutte = fatti().filter(g => D.giorni[g].n).reverse().filter(g => !x || D.giorni[g].n.toLowerCase().includes(x)).slice(0, 60); lista.replaceChildren(...(tutte.length ? tutte.map(g => notaRiga(g, disegna)) : [el('p', { c: 'mut' }, 'Nessuna nota con «' + q.value.trim() + '».')])); };
+  q.oninput = disegna; disegna();
+  return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Cosa ti sei portato a casa'), el('label', { for: 'cerca', style: 'margin-top:0' }, 'Cerca nelle note'), q, el('div', { style: 'margin-top:12px' }, lista));
+}
+function notaRiga(g, aggiorna) {
+  const data = g.split('-').reverse().slice(0, 2).join('/'), r = el('div', { c: 'nota', style: 'margin-bottom:14px' });
+  const mostra = () => r.replaceChildren(el('p', { style: 'overflow-wrap:anywhere;margin-bottom:4px' }, el('b', {}, data + ' '), D.giorni[g].n), bott('Modifica', modifica, 'testo'));
+  const modifica = () => { const area = el('textarea', { rows: '3', maxlength: '400', 'aria-label': 'Nota del ' + data }); area.value = D.giorni[g].n; r.replaceChildren(area, el('div', { c: 'fila' }, bott('Salva', () => { D.giorni[g].n = area.value.trim(); if (salva()) { toast('Nota salvata.'); aggiorna(); } }, 'p'), bott('Annulla', mostra, 'testo'))); area.focus(); };
+  mostra(); return r;
+}
+/* esporta: un file CSV con una riga per compito fatto */
+function esportaSezione() {
+  return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Esporta'), el('p', {}, 'Un file che si apre con un foglio di calcolo: una riga per ogni compito fatto, con la nota del giorno.'), el('div', { c: 'fila' }, bott('Scarica i progressi (CSV)', esporta, 'p')));
+}
+function esporta() {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"', righe = [['data', 'area', 'compito', 'fatto', 'nota'].map(q).join(',')];
+  for (const g of Object.keys(D.giorni).sort()) { const s = D.giorni[g]; for (const id of (s.f.length ? s.f : [null])) { const m = id && id.match(/^([a-z]+)(\d)$/), o = m ? m[1] : ''; if (id || s.n) righe.push([g, m ? OB[o][0] : '', m ? OB[o][2][Number(m[2])] : '', id ? 'sì' : '', s.n].map(q).join(',')); } }
+  if (righe.length < 2) return toast('Non c\'è ancora niente da esportare.');
+  scarica('progressi-oggilab-' + oggi() + '.csv', '\uFEFF' + righe.join('\r\n'), 'text/csv;charset=utf-8'); toast('Progressi scaricati.');
 }
 function attesta(tot, f) {
   if (!Piu.aperto()) return el('section', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Il tuo attestato'), el('p', {}, 'È pronto. Per stamparlo serve Lab Più.'));

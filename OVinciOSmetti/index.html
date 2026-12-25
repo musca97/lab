@@ -101,6 +101,9 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 <script src="macchine.js"></script>
 <script src="extra.js"></script>
 <script src="piu.js"></script>
+<script src="conto.js"></script>
+<script src="account.js"></script>
+<script>/* consigli e messaggi: stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA){var s=document.createElement('script');s.src='/lab/comune/info.js';s.dataset.app='O vinci o smetti';document.head.append(s)}</script>
 <script>
 'use strict';
 const K = 'contochiaro-aperto', KC = 'contochiaro';
@@ -156,11 +159,12 @@ function pulisci(d) {
   if (Number.isFinite(d.ultimaCopia)) s.ultimaCopia = d.ultimaCopia;
   return s;
 }
-async function salva() {
+async function salvaQui() {
   try {
-    if (cifrato) await Archivio.salva(D); else localStorage.setItem(K, JSON.stringify(D));
+    if (cifrato) await Archivio.salva(perArchivio()); else localStorage.setItem(K, JSON.stringify(D));
   } catch (e) { toast('Non riesco a salvare: ' + e.message); }
 }
+async function salva() { await salvaQui(); programma(); }
 function limite() {
   if (D.nuovoLimite && Date.now() >= D.nuovoLimite.dal) { D.limite = D.nuovoLimite.v; D.nuovoLimite = null; salva(); }
   return D.limite;
@@ -209,8 +213,9 @@ function disegna() {
   const nav = $('nav'); nav.hidden = !D; nav.textContent = '';
   if (D) VOCI.forEach(([v, i, t]) => nav.append(el('button', { type: 'button', c: vista === v ? 'on' : '', onclick: () => vai(v) }, el('span', {}, i), t)));
   const metti = (...x) => m.append(...x.flat().filter(Boolean));
+  if (Conto.recupero) { m.className = ''; nav.hidden = true; vistaNuovaPw(metti); return aiuto(m); }
   if (!D) { m.className = ''; (localStorage.getItem(KC) !== null ? vistaBlocco : vistaInizio)(metti); return aiuto(m); }
-  ({ oggi: vistaOggi, nuova: vistaNuova, domande: vistaDomande, probabilita: vistaProbabilita, roulette: vistaRoulette, gratta: vistaGratta, esiti: vistaEsiti, macchinetta: vistaMacchinetta, tracker: vistaTracker, analisi: vistaAnalisi, piano: vistaPiano, storico: vistaStorico, numeri: vistaNumeri, freno: vistaFreno, altro: vistaAltro })[vista](metti);
+  ({ oggi: vistaOggi, nuova: vistaNuova, domande: vistaDomande, probabilita: vistaProbabilita, quote: vistaQuote, roulette: vistaRoulette, gratta: vistaGratta, esiti: vistaEsiti, macchinetta: vistaMacchinetta, tracker: vistaTracker, analisi: vistaAnalisi, piano: vistaPiano, storico: vistaStorico, numeri: vistaNumeri, freno: vistaFreno, altro: vistaAltro, conto: vistaConto })[vista](metti);
   // su schermo grande le schermate con tanti riquadri vanno su due colonne
   m.className = ['oggi', 'numeri', 'analisi', 'altro'].includes(vista) && m.childElementCount > 4 ? 'largo' : '';
   aiuto(m);
@@ -221,7 +226,7 @@ function vistaInizio(metti) {
   const p1 = el('input', { type: 'password', id: 'p1', autocomplete: 'new-password' }), p2 = el('input', { type: 'password', id: 'p2', autocomplete: 'new-password' });
   metti(logo(true),
     card(el('p', {}, 'Segna quanto metti e quanto riprendi, così vedi com\'è andata davvero.'),
-      el('p', { c: 'mut' }, 'I dati restano solo su questo dispositivo. Nessun account.')),
+      el('p', { c: 'mut' }, Conto.acceso ? 'I dati restano su questo dispositivo. Se vuoi, puoi fare un account dopo, da «Altro».' : 'I dati restano solo su questo dispositivo. Nessun account.')),
     el('form', { c: 'card', onsubmit: async e => {
       e.preventDefault();
       if (p1.value.length < 4) return toast('Almeno 4 caratteri.');
@@ -232,14 +237,15 @@ function vistaInizio(metti) {
       el('p', { c: 'mut' }, 'Se la dimentichi, i dati sono persi: non si può recuperare.'),
       el('label', { for: 'p1' }, 'Password'), p1, el('label', { for: 'p2' }, 'Ripeti la password'), p2,
       el('button', { type: 'submit', c: 'p' }, 'Crea con password')),
-    bott('Continua senza password', () => { D = vuoto(); cifrato = false; salva(); vai('oggi'); }));
+    bott('Continua senza password', () => { D = vuoto(); cifrato = false; salva(); vai('oggi'); }),
+    Conto.acceso ? bott('Ho già un account: entra', () => { D = vuoto(); cifrato = false; salva(); modoConto = 'entra'; vai('conto'); }) : null);
 }
 function vistaBlocco(metti) {
   const p = el('input', { type: 'password', id: 'p', autocomplete: 'current-password' });
   metti(logo(true),
     el('form', { c: 'card', onsubmit: async e => {
       e.preventDefault();
-      try { D = pulisci(await Archivio.apri(KC, p.value)); cifrato = true; vai('oggi'); } catch (err) { toast(err.message); }
+      try { const x = await Archivio.apri(KC, p.value); D = pulisci(x); cifrato = true; Conto.carica(x.conto); vai('oggi'); sincronizza(); } catch (err) { toast(err.message); }
     } }, el('label', { for: 'p' }, 'Password'), p, el('button', { type: 'submit', c: 'p' }, 'Apri')),
     bott('Password dimenticata: cancella tutto', () => {
       if (!confirm('Cancello tutti i dati dell\'app da questo dispositivo. Non si torna indietro. Continuo?')) return;
@@ -254,7 +260,7 @@ function anello(quota, oltre) {
   const t = document.createElementNS(NS, 'text'); [['x', 50], ['y', 56], ['text-anchor', 'middle'], ['fill', '#fff'], ['font-size', 19], ['font-weight', 700]].forEach(([k, v]) => t.setAttribute(k, v)); t.textContent = Math.round(quota * 100) + '%'; s.append(t);
   return s;
 }
-function vistaOggi(metti) {
+function vistaOggi(metti) { metti(cartaInvito());
   const mese = somma(D.giocate.filter(g => g.t >= inizioMese())), lim = limite(), senza = giorniSenza(), av = segnali();
   const quota = lim === null ? 0 : lim ? mese.messo / lim : mese.messo ? 1 : 0;
   metti(logo(),
@@ -415,10 +421,11 @@ function simulatore() {
 }
 
 function vistaAltro(metti) {
+  if (window.Info && Info.menuApp) metti(Info.menuApp('O vinci o smetti'));
   const val = c => c === null || c === undefined ? null : (c / 100).toFixed(2).replace('.', ',');
   const lim = el('input', { id: 'lim', inputmode: 'decimal', value: val(limite()) }), paga = el('input', { id: 'paga', inputmode: 'decimal', value: val(D.paga) });
   const on = el('input', { id: 'on', maxlength: 60, value: D.obiettivo ? D.obiettivo.nome : null }), oe = el('input', { id: 'oe', inputmode: 'decimal', value: D.obiettivo ? val(D.obiettivo.euro) : null });
-  metti(el('h1', {}, 'Altro'), cartaInstalla(),
+  metti(el('h1', {}, 'Altro'), cartaConto(), cartaInstalla(),
     el('form', { c: 'card', onsubmit: async e => {
       e.preventDefault();
       const [a, b, c] = [lim, paga, oe].map(x => x.value.trim() === '' ? null : leggiEuro(x.value));
@@ -443,10 +450,10 @@ function vistaAltro(metti) {
     card(el('h2', {}, 'I tuoi dati'), bott('Scarica la copia di sicurezza', scarica),
       el('label', { for: 'file' }, 'Ricarica una copia'), el('input', { id: 'file', type: 'file', accept: '.json,application/json', onchange: e => e.target.files[0] && ricarica(e.target.files[0]) }),
       bott('Esporta per Excel (CSV)', csv),
-      cifrato ? bott('Blocca adesso', () => { Archivio.chiudi(); D = null; vista = 'oggi'; disegna(); }) : null,
+      cifrato ? bott('Blocca adesso', () => { Archivio.chiudi(); D = null; Conto.carica(null); vista = 'oggi'; disegna(); }) : null,
       bott('Cancella tutto', () => {
-        if (!confirm('Cancello tutte le giocate e le impostazioni. Non si torna indietro. Continuo?')) return;
-        [K, KC, KC + '-copia'].forEach(k => localStorage.removeItem(k)); Archivio.chiudi(); D = null; cifrato = false; vista = 'oggi'; disegna();
+        if (!confirm('Cancello tutte le giocate e le impostazioni da questo dispositivo. Non si torna indietro.' + (Conto.dentro ? ' I dati nel tuo account online restano.' : '') + ' Continuo?')) return;
+        Conto.carica(null); [K, KC, KC + '-copia', K_CONTO].forEach(k => localStorage.removeItem(k)); Archivio.chiudi(); D = null; cifrato = false; vista = 'oggi'; disegna();
       })));
 }
 
@@ -464,7 +471,7 @@ async function ricarica(f) {
   try {
     if (f.size > 12e6) throw new Error('File troppo grande.');
     const testo = await f.text(), j = JSON.parse(testo);
-    if (!confirm('I dati di adesso vengono sostituiti con quelli della copia. Continuo?')) return disegna();
+    if (!confirm(Conto.dentro ? 'I dati della copia vengono uniti a quelli del tuo account. Continuo?' : 'I dati di adesso vengono sostituiti con quelli della copia. Continuo?')) return disegna();
     if (j && j.iv) {
       const pw = prompt('Password di questa copia:'); if (pw === null) return disegna();
       const prima = localStorage.getItem(KC); // se la copia non va, si rimette questo
@@ -473,9 +480,9 @@ async function ricarica(f) {
         if (prima === null) localStorage.removeItem(KC); else { localStorage.setItem(KC, prima); D = null; vista = 'oggi'; }
         Archivio.chiudi(); throw e;
       }
-      cifrato = true; localStorage.removeItem(K); await salva();
+      cifrato = true; localStorage.removeItem(K); localStorage.removeItem(K_CONTO); Conto.aggiorna({ base: null }); await salva();
     } else {
-      D = pulisci(j); await salva();
+      D = pulisci(j); Conto.aggiorna({ base: null }); await salva();
     }
     vai('oggi'); toast('Copia ricaricata.');
   } catch (e) {
@@ -491,7 +498,7 @@ function csv() {
 
 /* ---------- avvio ---------- */
 if (localStorage.getItem(KC) === null && localStorage.getItem(K) !== null) {
-  try { D = pulisci(JSON.parse(localStorage.getItem(K))); } catch { localStorage.setItem(K + '-rotto', localStorage.getItem(K)); }
+  try { D = pulisci(JSON.parse(localStorage.getItem(K))); Conto.carica(leggiConto()); if (Conto.avviso) { modoConto = 'entra'; vista = 'conto'; } setTimeout(sincronizza, 800); } catch { localStorage.setItem(K + '-rotto', localStorage.getItem(K)); }
 }
 disegna();
 </script>

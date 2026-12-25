@@ -219,3 +219,12 @@ ul.lista li + li { border-top: 1px solid var(--riga); }
   .colonne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
 }
 @media print { .eroe { display: none !important; } .barra-salva { display: none !important; } }
+
+/* Firma del cliente e nuovi pulsanti del preventivo */
+.firma-velo { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 32, 46, .55); }
+.firma-scheda { width: min(640px, 100%); max-height: 100%; overflow: auto; background: var(--foglio); color: var(--inchiostro); border: 2px solid var(--inchiostro); border-radius: 10px; padding: 16px; box-shadow: 4px 4px 0 var(--inchiostro); }
+.firma-scheda h2 { margin-top: 0; }
+.firma-scheda p { margin: 0 0 12px; }
+.firma-tela { display: block; width: 100%; height: auto; aspect-ratio: 600 / 260; background: #fff; border: 2px dashed var(--riga); border-radius: 6px; touch-action: none; cursor: crosshair; }
+.f-firma-img { display: block; max-height: 70px; max-width: 100%; margin: 0 0 2px; }
+@media print { .firma-velo { display: none !important; } }

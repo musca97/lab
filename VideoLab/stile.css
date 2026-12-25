@@ -82,3 +82,18 @@ h2.capo{display:flex;align-items:center;gap:12px;font-size:2rem;margin-bottom:14
 .meta{height:18px}.meta i{background:var(--rosso2)}
 #gobbo .fila{gap:8px 12px}@media(max-width:480px){#gobbo .fila{padding:8px}#gobbo .fila label{flex:1 1 100%;justify-content:space-between}#gobbo input[type=range]{flex:1}#gobbo button{flex:1;padding-inline:6px}}
 main:focus,main:focus-visible{outline:0}
+/* calendario delle uscite, parole che hanno funzionato, ricerca, Short */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 12px}
+.cal-sett{font-size:.78rem;color:var(--mut);text-align:center;font-weight:600}
+.cal > span:not(.cal-sett){min-height:48px}
+.cal-g{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:2px 0;margin:0;border:1px solid var(--riga);border-radius:6px;background:var(--foglio);color:var(--ink);font-size:1rem;box-shadow:none}
+.cal-g:hover{background:var(--carta)}
+.cal-g b{font-weight:600;line-height:1.1}
+.cal-g i{font-style:normal;color:var(--rosso);font-size:.6rem;line-height:1;letter-spacing:-1px}
+.cal-g.pieno{border-color:var(--verde);box-shadow:inset 0 -4px var(--verde)}
+.cal-g.oggi{outline:2px solid var(--ink);outline-offset:-4px}
+.cal-g.on{background:var(--nero);color:var(--sulnero)}
+.cal-g.on i{color:var(--giallo)}
+.attenzione{color:var(--rosso);font-weight:600}
+.cerca{margin:0 0 18px}.cerca input{width:100%}
+.parole{list-style:none;margin:0;padding:0}.parole li{padding:9px 0;border-top:1px solid var(--riga)}.parole li:first-child{border-top:0}

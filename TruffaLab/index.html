@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TruffaLab</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="TruffaLab"><meta property="og:description" content="Truffe finte per imparare a riconoscere quelle vere."><meta property="og:url" content="https://musca97.github.io/lab/TruffaLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/TruffaLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../comune/truffa-192.png">
+<meta name="description" content="Truffe finte per imparare a riconoscere quelle vere, e password da ricordare."><meta name="theme-color" content="#14202b"><link rel="icon" href="../comune/truffa.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<style>
+:root{--fondo:#fdf6e3;--foglio:#fffdf7;--ink:#14202b;--mut:#4d5a66;--riga:#e0d3ab;--forte:#14202b;--sulforte:#fff;--accento:#d9361e;--testa:#14202b;--sutesta:#ffd23f;--tit:"Trebuchet MS","Segoe UI",system-ui,sans-serif;--r:14px;--largo:820px}
+@media(prefers-color-scheme:dark){:root{--fondo:#10171e;--foglio:#1a242e;--ink:#f6f1e2;--mut:#b4bec8;--riga:#35434f;--forte:#ffd23f;--sulforte:#14202b;--accento:#ff7a62;--testa:#080d12}}
+@media(max-width:560px){#nav button{font-family:var(--tit);font-size:.92rem!important;padding:0 2px!important}}
+@media(max-width:340px){#nav{flex-wrap:wrap}#nav button{font-size:.88rem!important}}
+body{font-size:19px;line-height:1.55;font-family:Verdana,"Segoe UI",system-ui,sans-serif}
+button,.b{min-height:58px;font-size:1.05rem;border-width:2.5px}button.testo{min-height:48px}h2{font-size:1.5rem}h3{font-size:1.15rem}.mut{font-size:.9rem}
+a.b{display:inline-flex;align-items:center;text-decoration:none}a.b.p{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}
+.eroe{--ef:#ffd23f;--ei:#14202b}.eroe .fila button{font-size:1.35rem;min-height:68px;padding-inline:34px}
+.scelte{display:flex;flex-direction:column;gap:12px;margin:16px 0}.scelte button{text-align:left;width:100%}
+.voci{display:grid;gap:12px;margin:14px 0 24px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.voci button{display:flex;gap:14px;align-items:center;text-align:left;min-height:84px;padding:10px 14px}.voci svg{width:52px;height:52px;flex:none}.voci span{display:block;font-weight:400;font-size:.88rem;color:var(--mut)}
+.voci button.p span{color:inherit}
+.finta{display:inline-block;background:#ffd23f;color:#14202b;border-radius:20px;padding:3px 14px;font-weight:700;font-size:.85rem;margin:0 0 12px}
+.tel{max-width:420px;margin:0 auto 14px;background:#14202b;border-radius:42px;padding:14px;border:3px solid #52606d}
+.schermo{background:#f4f7fa;color:#14202b;border-radius:28px;padding:18px 14px;min-height:230px;overflow-wrap:anywhere}
+.schermo .chi{text-align:center;font-weight:700;font-size:1.2rem;margin:0}.schermo .sotto{text-align:center;color:#4d5a66;font-size:.9rem;margin:0 0 14px}
+.fumetto{background:#fff;border:1px solid #cdd6de;border-radius:6px 18px 18px 18px;padding:10px 14px;margin:0 0 10px}.tu{background:#d5ecd0;border-radius:18px 6px 18px 18px;margin-left:30px}
+.lnk{color:#0b57a4;text-decoration:underline}
+.squilla{display:block;margin:6px auto 10px;width:130px;height:130px}
+@media(prefers-reduced-motion:no-preference){.squilla{animation:squilla 1s infinite}@keyframes squilla{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-9deg)}20%,40%{transform:rotate(9deg)}}}
+.esito{border-width:4px}.esito.bene{border-color:#1d8a55}.esito.meno{border-color:#c98a00}.esito.male{border-color:#d9361e}
+.segno{background:#ffe58a;color:#14202b;border-left:8px solid #d9361e;padding:12px 14px;margin:8px 0 14px;border-radius:4px}
+li{margin-bottom:7px}ul,ol{padding-left:1.3em}
+.msg{background:#fff;color:#14202b;border:2px solid #14202b;border-radius:14px;overflow:hidden;margin:12px 0;overflow-wrap:anywhere}
+.msg>p{margin:0;background:#14202b;color:#fff;padding:6px 14px;font-size:.85rem;max-width:none}
+.msg.pagina>p{background:#52606d}
+.msg button{display:block;width:100%;text-align:left;background:none;color:inherit;border:0;border-top:1px dashed #b7c1ca;border-radius:0;font-weight:400;min-height:52px;padding:9px 14px}
+.msg button[data-p="m"]{font-weight:700}.msg button[data-p="l"] span{color:#0b57a4;text-decoration:underline}
+.msg button.trovato{background:#ffe58a;box-shadow:inset 6px 0 #d9361e}.msg button.scelto{outline:3px solid #14202b;outline-offset:-3px}.msg button:disabled{opacity:1}
+.indirizzo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:10px 0}.indirizzo button{padding:8px 9px;min-width:44px;font-family:Consolas,monospace;font-weight:700}
+.indirizzo button.si2{background:#1d8a55;color:#fff;border-color:#1d8a55}.indirizzo button.no2{background:#d9361e;color:#fff;border-color:#d9361e}
+.grande{background:#d9361e;color:#fff;border-radius:var(--r);padding:14px 16px;font-size:1.3rem;font-weight:700;margin:0 0 16px;text-align:center}
+.frase{font:700 clamp(1.3rem,6vw,2rem)/1.35 Consolas,monospace;background:#14202b;color:#ffd23f;border-radius:var(--r);padding:18px 14px;text-align:center;overflow-wrap:anywhere}
+.stanze{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stanze div{border:3px solid var(--ink);border-radius:8px;padding:10px;text-align:center;overflow-wrap:anywhere}.stanze b{display:block;font-size:1.2rem}
+.regole{border:4px solid var(--ink)}.regole li{font-size:1.15rem;margin-bottom:12px}.scrivi{border-bottom:2px solid var(--ink);height:2.2em}
+.scegli label{display:flex;gap:12px;align-items:center;min-height:52px;margin:0;font-weight:400;border-bottom:1px solid var(--riga)}
+.qr{max-width:260px;margin:10px auto;background:#fff;padding:10px}.qr svg{width:100%;height:auto;display:block}
+@media print{@page{margin:14mm}body{background:#fff!important;color:#000!important}body>*:not(main),#m>*:not(.regole){display:none!important}main{padding:0}.regole{border-color:#000;background:#fff;color:#000;animation:none!important}.regole li{font-size:17pt}.scrivi{border-color:#000}}
+</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+'use strict';
+const CONTROLLO = '25/12/2026';
+/* ---------- disegni ---------- */
+const CORNETTA = (c) => '<path fill="' + c + '" d="M20 12c3-2 6-2 8 1l6 10c1 3 1 5-2 7l-4 3c3 8 11 16 19 19l3-4c2-3 4-3 7-2l10 6c3 2 3 5 1 8l-4 6c-3 4-8 5-13 4C30 64 8 42 4 23c-1-5 0-10 4-13z"/>';
+const apparecchio = () => disegno('<g fill="none" stroke="#d9361e" stroke-width="9" stroke-linecap="round"><path d="M92 92q-30 34-24 82"/><path d="M62 70q-46 50-38 120"/><path d="M508 92q30 34 24 82"/><path d="M538 70q46 50 38 120"/></g><rect x="200" y="26" width="200" height="374" rx="34" fill="#14202b"/><rect x="214" y="54" width="172" height="346" rx="14" fill="#fffdf7"/><rect x="270" y="37" width="60" height="8" rx="4" fill="#52606d"/><circle cx="300" cy="126" r="40" fill="#e0d3ab"/><text x="300" y="143" text-anchor="middle" font-size="48" font-weight="700" font-family="Verdana,sans-serif" fill="#14202b">?</text><rect x="238" y="186" width="124" height="14" rx="7" fill="#14202b"/><rect x="256" y="212" width="88" height="10" rx="5" fill="#9aa6b1"/><circle cx="256" cy="320" r="32" fill="#d9361e"/><g transform="translate(240 304) rotate(135 16 16) scale(.45)">' + CORNETTA('#fff') + '</g><circle cx="344" cy="320" r="32" fill="#1d8a55"/><g transform="translate(328 304) scale(.45)">' + CORNETTA('#fff') + '</g>', '0 0 600 400');
+const ICO = {
+  chiamata: '<g transform="translate(6 6) scale(.55)">' + CORNETTA('currentColor') + '</g>',
+  sms: '<path d="M6 8h40v28H22L10 46V36H6z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 18h24M14 26h16" stroke="currentColor" stroke-width="4"/>',
+  chat: '<circle cx="26" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 38 8 48l14-6z" fill="currentColor"/><circle cx="18" cy="24" r="3" fill="currentColor"/><circle cx="26" cy="24" r="3" fill="currentColor"/><circle cx="34" cy="24" r="3" fill="currentColor"/>',
+  annuncio: '<rect x="7" y="8" width="38" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M13 36l10-12 7 8 5-5 6 9z" fill="currentColor"/>',
+  qr: '<path d="M8 8h14v14H8zM30 8h14v14H30zM8 30h14v14H8z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 30h6v6h-6zM38 38h6v6h-6zM38 30h6v4h-6z" fill="currentColor"/>',
+  schermo: '<rect x="5" y="9" width="42" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 45h16M26 37v8M26 16v9" stroke="currentColor" stroke-width="4"/><circle cx="26" cy="31" r="2.5" fill="currentColor"/>',
+  lettera: '<path d="M12 6h22l8 8v32H12z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 22h18M18 30h18M18 38h10" stroke="currentColor" stroke-width="4"/>'
+};
+/* ---------- scene: nomi, aziende, numeri e indirizzi sono tutti inventati ---------- */
+const S = (id, t, tipo, chi, sotto, passi, finali, segnale, fare, cascato) => ({ id, t, tipo, chi, sotto, passi, finali, segnale, fare, cascato });
+const P = (dice, ...s) => ({ dice, s });
+const SCENE = [
+  S('pacco', 'Il pacco fermo', 'sms', 'CorrLampo', 'Messaggio', [
+    P(['Il tuo pacco è fermo in magazzino. Paga 1,99 euro entro oggi o torna indietro: corrierelampo.consegna-veloce.example'],
+      ['Pago, sono solo due euro', 1], ['Tocco il collegamento per capire che pacco è', 1], ['Non tocco niente e controllo da un\'altra parte', 'bene']),
+    P(['Si apre una pagina con il logo di un corriere. Ti chiede nome, indirizzo, numero della carta, scadenza e il codice sul retro.'],
+      ['Scrivo i dati della carta', 'male'], ['Chiudo tutto', 'meno'])],
+    { bene: 'Non hai dato niente. Se aspettavi un pacco, lo cerchi dall\'app o dal sito del corriere scritto da te, con il codice che avevi già.', meno: 'Ti sei fermato prima di dare i dati. La prossima volta non aprire nemmeno il collegamento.', male: 'I due euro erano l\'esca. Adesso qualcuno ha i dati della tua carta.' },
+    'La fretta («entro oggi») e l\'indirizzo. Letto da destra il sito è «consegna-veloce», e il nome del corriere davanti non conta niente.',
+    ['Cancella il messaggio.', 'Se aspetti un pacco, controlla dall\'app del negozio o del corriere.', 'Un corriere che vuole soldi con un SMS è quasi sempre una truffa.'],
+    ['Chiama subito la banca al numero scritto sulla carta e falla bloccare.', 'Controlla i movimenti del conto.']),
+  S('banca', 'La banca al telefono', 'chiamata', 'Banca del Faro', 'Numero che sembra quello vero', [
+    P(['Buongiorno, sono Marco dell\'ufficio sicurezza della Banca del Faro. Qualcuno sta facendo un bonifico di 1.900 euro dal suo conto. L\'ha autorizzato lei?'],
+      ['No! Cosa devo fare?', 1], ['La richiamo io al numero che ho sulla carta', 'bene'], ['Riattacco', 'bene']),
+    P(['Stia calmo, lo blocchiamo insieme. Le arriva adesso un codice sul telefono. Me lo legga, ma faccia presto.'],
+      ['Gli leggo il codice', 'male'], ['Non leggo nessun codice e riattacco', 'meno'])],
+    { bene: 'Hai fatto la cosa giusta. Se c\'è un problema vero, te lo dicono anche quando chiami tu.', meno: 'Il codice è rimasto a te, ed è quello che conta. Adesso chiama la banca al numero sulla carta.', male: 'Quel codice serviva a confermare il pagamento. Leggendolo l\'hai autorizzato tu.' },
+    'Ti chiedono di leggere un codice. La banca non te lo chiede mai, né per telefono né per messaggio. Il numero che vedi sullo schermo può essere falsificato.',
+    ['Riattacca, anche se sembrano gentili.', 'Chiama tu la banca al numero stampato sulla carta.', 'Non fare bonifici su «conti sicuri»: non esistono.'],
+    ['Chiama subito la banca e fai bloccare carta e accesso al conto.', 'Chiedi per iscritto il disconoscimento dell\'operazione.']),
+  S('mamma', 'Mamma, ho cambiato numero', 'chat', '+39 000 111 2233', 'Numero che non hai in rubrica', [
+    P(['Ciao mamma, mi si è rotto il telefono. Questo è il numero nuovo, salvalo 😊'],
+      ['Ciao tesoro, salvato. Tutto bene?', 1], ['Chiamo mio figlio al numero di sempre', 'bene'], ['Chiedo la parola segreta di famiglia', 'bene']),
+    P(['Sì sì. Senti, devo pagare una cosa entro un\'ora e l\'app della banca qui non funziona. Mi fai un bonifico di 980 euro? Poi te li ridò. Non posso chiamare, il microfono è rotto.'],
+      ['Faccio il bonifico', 'male'], ['Gli dico che prima ci sentiamo a voce', 'meno'])],
+    { bene: 'Basta una telefonata al numero vecchio, o una domanda a cui solo tuo figlio sa rispondere.', meno: 'Non hai mandato soldi. Adesso chiama il numero di sempre e blocca quello nuovo.', male: 'I soldi sono andati a uno sconosciuto. Tuo figlio non ne sapeva niente.' },
+    'Numero nuovo, soldi con urgenza e «non posso chiamare». Tutti e tre insieme sono il segnale.',
+    ['Chiama il numero di sempre.', 'Mettetevi d\'accordo in famiglia su una parola segreta.', 'Blocca e segnala il numero sconosciuto.'],
+    ['Chiama subito la banca e chiedi di fermare il bonifico. Ogni minuto conta.', 'Conserva la chat, servirà per la denuncia.']),
+  S('carabiniere', 'Il finto carabiniere', 'chiamata', 'Numero privato', 'Chiamata in arrivo', [
+    P(['Pronto, sono il maresciallo Rossi dei carabinieri. Suo nipote ha causato un incidente, c\'è una ragazza ferita. Se non paga la cauzione stasera resta dentro.'],
+      ['Oddio! Quanto serve?', 1], ['Riattacco e chiamo io il 112', 'bene'], ['Chiamo mio nipote', 'bene']),
+    P(['Servono 4.000 euro, o anche oro e gioielli. Passa un mio collega a ritirarli tra venti minuti. Non riattacchi e non chiami nessuno, c\'è il segreto d\'indagine.'],
+      ['Preparo soldi e gioielli', 'male'], ['Metto giù e chiamo il 112 da un altro telefono', 'meno'])],
+    { bene: 'Benissimo. Il 112 ti dice subito che non è successo niente, e può mandare qualcuno.', meno: 'Ti sei fermato in tempo. Chiudi la porta, non aprire a nessuno e racconta tutto al 112.', male: 'Il «collega» è un complice. Soldi e gioielli non tornano.' },
+    'Chiedono soldi o gioielli e ti vietano di parlare con altri. Carabinieri e polizia non lo fanno mai.',
+    ['Riattacca.', 'Chiama il 112, meglio da un altro telefono o dopo aver aspettato un minuto.', 'Chiama il parente di cui parlano.', 'Non aprire la porta a chi viene a ritirare.'],
+    ['Chiama il 112 e racconta tutto, anche com\'era la persona che è venuta.', 'Fai denuncia. Non devi vergognarti, sono bravissimi a spaventare.']),
+  S('investimento', 'Il guadagno facile', 'chat', 'Consulente Elena', 'Ti ha scritto dopo una pubblicità', [
+    P(['Buongiorno! Con 250 euro i nostri clienti ne fanno 900 a settimana, senza rischi. Posti limitati, chiudiamo stasera. Vuole provare?'],
+      ['Provo con 250 euro', 1], ['Chiedo se sono autorizzati e controllo sul sito della Consob', 'bene'], ['Lascio perdere', 'bene']),
+    P(['Guardi il suo profilo: ha già 612 euro! Per ritirarli però deve versare prima 400 euro di tasse di sblocco.'],
+      ['Verso i 400 euro, così ritiro tutto', 'male'], ['Non verso più niente', 'meno'])],
+    { bene: 'Guadagni alti, sicuri e subito non esistono. Chi può proporre investimenti è in un elenco pubblico della Consob.', meno: 'I primi 250 euro sono persi, ma ti sei fermato. Non pagare nessuno che prometta di recuperarli.', male: 'Il guadagno sullo schermo era solo un numero disegnato. Ci saranno sempre altre «tasse» da pagare.' },
+    '«Senza rischi», guadagno enorme, scadenza stasera. E per ritirare i tuoi soldi devi metterne altri.',
+    ['Non versare niente.', 'Controlla chi è autorizzato sul sito della Consob.', 'Parlane con una persona di cui ti fidi prima di decidere.'],
+    ['Smetti di pagare e avvisa la banca.', 'Salva messaggi e ricevute e fai denuncia.', 'Diffida di chi ti chiama dopo offrendoti di recuperare i soldi.']),
+  S('codice', 'L\'acquirente del codice', 'chat', 'Luca, ti compra la bici', 'Ha risposto al tuo annuncio', [
+    P(['Ciao, la bici la prendo subito. Per essere sicuro che sei una persona vera ti mando un codice sul telefono. Me lo ripeti?'],
+      ['Certo, ecco il codice', 'male'], ['No, i codici non li do', 1], ['Mi fido poco, chiudo la chat', 'bene']),
+    P(['Dai, è solo una verifica! Allora ti pago io: vai allo sportello, metti la carta e segui quello che ti dico, così ricevi i soldi.'],
+      ['Vado allo sportello', 'male'], ['Per ricevere soldi non serve fare niente, saluto', 'bene'])],
+    { bene: 'Chi compra deve solo pagarti. Non ha bisogno di codici e non deve guidarti allo sportello.', meno: 'Bene così.', male: 'Con quel codice o con quelle operazioni i soldi vanno da te a lui, oppure si prende un tuo account.' },
+    'Un codice arrivato sul tuo telefono è la chiave di qualcosa di tuo. Allo sportello si mandano soldi, non si ricevono facendo ricariche guidate da un altro.',
+    ['Non dare mai a nessuno i codici che ti arrivano.', 'Fatti pagare in mano o con i metodi protetti del sito di annunci.', 'Resta nella chat del sito.'],
+    ['Se hai dato un codice, prova subito a rientrare nell\'account e cambia la password.', 'Se hai fatto una ricarica, chiama la banca.']),
+  S('qr', 'Il QR sul foglio', 'qr', 'Foglio attaccato al parchimetro', 'L\'hai trovato in strada', [
+    P(['PARCHEGGIO: nuovo pagamento. Inquadra il codice e paga subito per evitare la multa.'],
+      ['Inquadro e pago', 1], ['Uso le monete o l\'app del comune che ho già', 'bene']),
+    P(['Il telefono mostra l\'indirizzo parcheggio-comune.paga-qui.example e una pagina che chiede la carta.'],
+      ['Scrivo i dati della carta', 'male'], ['L\'indirizzo non mi convince, chiudo', 'meno'])],
+    { bene: 'Hai pagato per la strada che conosci. Se vedi un adesivo sospetto, avvisa i vigili.', meno: 'Hai letto l\'indirizzo prima di scrivere. Era quello il momento giusto.', male: 'Il foglio l\'aveva attaccato un truffatore. Adesso ha la tua carta.' },
+    'Un foglio o un adesivo aggiunto sopra, con fretta e minaccia di multa. L\'indirizzo, letto da destra, è «paga-qui» e non quello del comune.',
+    ['Leggi l\'indirizzo che compare prima di aprirlo.', 'Guarda se il codice è un adesivo incollato sopra.', 'Nel dubbio paga in contanti o con l\'app che hai già.'],
+    ['Blocca la carta chiamando il numero che c\'è scritto sopra.', 'Segnala il foglio ai vigili.']),
+  S('premio', 'Hai vinto!', 'sms', 'PREMI', 'Messaggio', [
+    P(['Complimenti! Sei stato estratto e hai vinto un telefono nuovo. Ritiralo entro 10 minuti: premi-stella.ritira-ora.example'],
+      ['Che fortuna, apro subito', 1], ['Non ho partecipato a niente, cancello', 'bene']),
+    P(['«Il telefono è gratis. Paghi solo 2 euro di spedizione con la carta.» Sotto, in piccolo, c\'è un abbonamento da 45 euro al mese.'],
+      ['Pago la spedizione', 'male'], ['Chiudo la pagina', 'meno'])],
+    { bene: 'Non si vince un concorso a cui non si è partecipato.', meno: 'Ti sei fermato prima di pagare.', male: 'Niente telefono. Hai dato la carta e forse attivato un addebito che si ripete.' },
+    'Un premio che non aspettavi, dieci minuti di tempo e una piccola spesa per averlo.',
+    ['Cancella.', 'Non pagare «solo la spedizione».'],
+    ['Chiama la banca, blocca la carta e controlla se ci sono addebiti che si ripetono.']),
+  S('tecnico', 'Il finto tecnico', 'schermo', 'Schermo del computer', 'Compare mentre navighi', [
+    P(['ATTENZIONE! Il computer è infetto. Non spegnere. Chiama subito l\'assistenza al numero 000 000 0000.'],
+      ['Chiamo il numero', 1], ['Chiudo il browser o spengo il computer', 'bene']),
+    P(['Buongiorno, assistenza tecnica. Per pulire il computer deve installare il nostro programma, così lo controllo io da qui. Poi apra pure il sito della sua banca.'],
+      ['Installo il programma', 'male'], ['Riattacco senza installare niente', 'meno'])],
+    { bene: 'L\'avviso era solo una pagina web che faceva rumore. Chiusa quella, finisce tutto.', meno: 'Bene. Nessuno è entrato nel tuo computer.', male: 'Con quel programma lo sconosciuto vede lo schermo e usa il computer come se fosse seduto lì.' },
+    'Un avviso con un numero di telefono. I programmi di protezione veri non ti chiedono di chiamare.',
+    ['Non chiamare il numero.', 'Chiudi il browser. Se non ci riesci, spegni il computer.', 'Se hai dubbi chiedi a una persona che conosci.'],
+    ['Stacca internet e spegni.', 'Chiama la banca da un altro telefono.', 'Fai controllare il computer da qualcuno di fiducia e cambia le password da un altro dispositivo.']),
+  S('bolletta', 'La bolletta con l\'IBAN nuovo', 'lettera', 'Luce Chiara', 'Email con la bolletta', [
+    P(['Gentile cliente, in allegato la bolletta di 86,40 euro. Attenzione: abbiamo cambiato banca. Da questo mese paghi con bonifico sul nuovo IBAN IT00 X000 0000 0000 entro domani.'],
+      ['Faccio il bonifico sul nuovo IBAN', 'male'], ['Confronto l\'IBAN con le bollette vecchie', 1], ['Chiamo Luce Chiara al numero di una bolletta vecchia', 'bene']),
+    P(['L\'IBAN è diverso da quello di sempre. In fondo all\'email c\'è un numero da chiamare «per conferma».'],
+      ['Chiamo il numero scritto in questa email', 'male'], ['Chiamo il numero stampato sulla bolletta vecchia', 'bene'])],
+    { bene: 'Controllare con un numero che avevi già è il modo giusto.', meno: 'Bene.', male: 'Il numero nell\'email è dello stesso che l\'ha scritta. I soldi vanno a lui e la bolletta vera resta da pagare.' },
+    '«Abbiamo cambiato banca» con scadenza domani. Un IBAN nuovo va sempre controllato da un\'altra strada.',
+    ['Non pagare.', 'Usa il numero o il sito che trovi su una bolletta vecchia.'],
+    ['Chiama subito la banca e chiedi di richiamare il bonifico.', 'Avvisa l\'azienda vera e fai denuncia.']),
+  S('amore', 'L\'amore online', 'chat', 'Davide', 'Vi scrivete da due mesi', [
+    P(['Amore mio, non vedo l\'ora di abbracciarti. Sono ancora sulla piattaforma in mezzo al mare. La telecamera non va, ma ti penso sempre.'],
+      ['Gli chiedo una videochiamata prima di continuare', 1], ['Anch\'io ti penso', 1], ['Ne parlo con mia figlia o con un\'amica', 'bene']),
+    P(['È successo un guaio. Mi hanno bloccato il conto e se non pago 1.500 euro non posso tornare da te. Non dirlo a nessuno, mi vergogno.'],
+      ['Mando i soldi', 'male'], ['Non mando soldi a chi non ho mai visto', 'bene'])],
+    { bene: 'Parlarne con qualcuno aiuta a vedere le cose da fuori. E i soldi restano a casa.', meno: 'Bene.', male: 'Dopo il primo pagamento arriva quasi sempre un altro guaio. La persona delle foto di solito non è quella che scrive.' },
+    'Non si fa mai vedere dal vivo, prima o poi chiede soldi e vuole che resti un segreto.',
+    ['Non mandare soldi né foto private.', 'Parlane con qualcuno.', 'Smetti di rispondere e segnala il profilo.'],
+    ['Non pagare altro, nemmeno se minaccia.', 'Salva i messaggi e vai dalla Polizia Postale.', 'Non sei sciocco: queste persone lo fanno di mestiere.']),
+  S('lavoro', 'Il finto lavoro', 'sms', 'Selezione Personale', 'Messaggio', [
+    P(['Abbiamo letto il suo profilo: lavoro da casa, 2 ore al giorno, 3.000 euro al mese. Nessuna esperienza. Risponda SÌ.'],
+      ['Rispondo SÌ', 1], ['Troppo bello, cancello', 'bene']),
+    P(['Benvenuto! Deve solo ricevere soldi sul suo conto e girarli dove le diciamo, tenendo il 10%. Ci mandi documento e IBAN.'],
+      ['Mando documento e IBAN', 'male'], ['Non mando niente', 'meno'])],
+    { bene: 'Un lavoro vero non paga 3.000 euro per due ore al giorno a uno che non conoscono.', meno: 'Ti sei fermato in tempo.', male: 'Sul tuo conto passerebbero soldi rubati ad altri, e la legge può considerarti complice.' },
+    'Tanti soldi per poco lavoro, e ti chiedono di far passare denaro dal tuo conto.',
+    ['Non rispondere.', 'Non mandare mai documenti a chi ti ha scritto all\'improvviso.'],
+    ['Avvisa la banca, non girare altri soldi e vai subito a fare denuncia.'])
+];
+const VOTO = { male: 1, meno: 2, bene: 3 }, PAROLA_VOTO = ['', 'Stavolta ci sei cascato', 'Ti sei fermato in tempo', 'Non ci sei cascato'];
+/* ---------- vera o falsa: m mittente, o oggetto, t testo, l collegamento, f fine; ok = punti sospetti (vuoto = messaggio vero) ---------- */
+const M = (id, k, parti, ok, perche) => ({ id, k, parti, ok, perche });
+const MSG = [
+  M('v01', 'sms', { m: 'CorrLampo', t: 'Il suo pacco è al punto di ritiro di via Roma 3. Codice ritiro 4821. Non c\'è niente da pagare.' }, '', 'Ti dà un\'informazione e basta. Non chiede soldi né dati e non c\'è niente da toccare.'),
+  M('v02', 'sms', { m: 'CorrLampo', t: 'Pacco bloccato. Saldare le spese di dogana di 2,50 euro entro 2 ore.', l: 'corrierelampo.sblocco-pacchi.example' }, 'tl', 'Fretta, una piccola somma e un indirizzo che da destra è «sblocco-pacchi».'),
+  M('v03', 'mail', { m: 'sicurezza@bancadelfaro.accesso-clienti.example', o: 'Conto sospeso', t: 'Il suo conto sarà chiuso entro oggi. Confermi le credenziali.', l: 'Accedi adesso' }, 'motl', 'Il mittente non è della banca (da destra è «accesso-clienti»), minaccia la chiusura e chiede le credenziali.'),
+  M('v04', 'mail', { m: 'avvisi@bancadelfaro.example', o: 'Il tuo estratto conto è pronto', t: 'Trovi l\'estratto conto di novembre entrando nell\'app come fai di solito. Non ti chiediamo password né codici.', f: 'Banca del Faro' }, '', 'Non ci sono collegamenti, non chiede niente e il mittente finisce con il nome della banca.'),
+  M('v05', 'sms', { m: 'Banca del Faro', t: 'Codice 581204 per confermare il pagamento di 23,90 euro a Libreria Sole. Non dirlo a nessuno, nemmeno a chi dice di essere la banca.' }, '', 'È il codice di un acquisto. Va bene se l\'hai fatto tu. Se non l\'hai fatto, non usarlo e chiama la banca.'),
+  M('v06', 'sms', { m: 'Banca del Faro', t: 'Accesso anomalo al conto. Se non sei tu chiama subito questo numero: 000 222 3344' }, 't', 'Vuole farti chiamare un numero scritto nel messaggio. Si chiama solo quello sulla carta.'),
+  M('v07', 'chat', { m: '+39 000 555 1212', t: 'Ciao papà, ho perso il telefono, scrivimi qui. Mi serve un favore urgente.' }, 'mt', 'Numero sconosciuto che dice di essere tuo figlio e ha fretta. Chiama il numero di sempre.'),
+  M('v08', 'sms', { m: 'Studio dentistico Verdi', t: 'Le ricordiamo l\'appuntamento di giovedì alle 16:30. Per spostarlo ci chiami in studio.' }, '', 'Un promemoria normale. Se non hai quel dentista, è solo un errore.'),
+  M('v09', 'mail', { m: 'premi@lotteria-stella.vincite-facili.example', o: 'HAI VINTO 50.000 €', t: 'Per ricevere il premio versi 90 euro di spese notarili.' }, 'mot', 'Premio mai giocato e soldi da pagare per averlo.'),
+  M('v10', 'mail', { m: 'bollette@lucechiara.example', o: 'Bolletta di dicembre', t: 'La bolletta di 64,20 euro sarà addebitata il 18 sul conto che ci hai indicato. Non devi fare niente.' }, '', 'Ti avvisa di un addebito già attivo e non ti chiede di fare niente.'),
+  M('v11', 'mail', { m: 'bollette@luce-chiara.pagamenti-online.example', o: 'Sollecito: distacco domani', t: 'Paghi oggi o domani stacchiamo la corrente.', l: 'Paga con carta' }, 'motl', 'Minaccia di staccare tutto domani e l\'indirizzo è di «pagamenti-online».'),
+  M('v12', 'pagina', { m: 'https://bancadelfaro.example.entra-qui.example/login', t: 'Inserisci codice cliente, password, numero della carta e codice sul retro per entrare.' }, 'mt', 'Il nome della banca è all\'inizio, ma da destra il sito è «entra-qui». E per entrare non serve il codice sul retro della carta.'),
+  M('v13', 'pagina', { m: 'https://www.bancadelfaro.example/accesso', t: 'Entra con codice cliente e password. Poi confermi dall\'app.' }, '', 'Da destra il sito è «bancadelfaro» e chiede solo quello che serve per entrare. Va bene se l\'indirizzo l\'hai scritto tu.'),
+  M('v14', 'sms', { m: 'POSTA', t: 'La sua identità digitale scade oggi. Aggiorni i documenti:', l: 'identita-rinnovo.example' }, 'tl', 'Scadenza oggi, richiesta di documenti e un indirizzo qualsiasi.'),
+  M('v15', 'chat', { m: 'Giulia (in rubrica)', t: 'Nonna, domenica vengo a pranzo verso l\'una. Porto io il dolce.' }, '', 'È una persona che hai in rubrica e non chiede niente di strano.'),
+  M('v16', 'chat', { m: 'Giulia (in rubrica)', t: 'Ho sbagliato e ti è arrivato un codice di 6 cifre. Me lo rimandi? Subito per favore' }, 't', 'Anche un contatto che conosci può essere stato rubato. I codici non si inoltrano mai. Chiamala.'),
+  M('v17', 'mail', { m: 'ordini@negoziogirasole.example', o: 'Ordine 3381 spedito', t: 'Le pantofole che hai ordinato lunedì sono partite. Le trovi nella pagina dei tuoi ordini.' }, '', 'Parla di un ordine che hai fatto e non chiede nulla. Se non avessi ordinato niente, entra nel sito da solo e controlla.'),
+  M('v18', 'mail', { m: 'assistenza@negoziogirasole.rimborsi-clienti.example', o: 'Rimborso di 120 euro', t: 'Per riceverlo inserisca numero della carta e codice di sicurezza.', l: 'Richiedi rimborso' }, 'motl', 'Per ridarti dei soldi non serve il codice di sicurezza della carta. E il mittente è di «rimborsi-clienti».'),
+  M('v19', 'sms', { m: 'Comune', t: 'Domani dalle 8 alle 12 in via Verdi manca l\'acqua per lavori.' }, '', 'Un avviso senza richieste e senza collegamenti.'),
+  M('v20', 'sms', { m: 'MULTE', t: 'Multa non pagata. Paghi 35 euro oggi o diventa 500.', l: 'multe-comune.paga-subito.example' }, 'mtl', 'Le multe non arrivano con un SMS che minaccia, e l\'indirizzo è di «paga-subito».'),
+  M('v21', 'pagina', { m: 'http://offerte-lampo.example/telefono', t: 'Ultimo pezzo! Telefono da 900 euro a 39. Restano 00:59 secondi. Paga solo con ricarica.' }, 'mt', 'Prezzo impossibile, conto alla rovescia e pagamento solo con ricarica.'),
+  M('v22', 'mail', { m: 'segreteria@palestraolimpo.example', o: 'Chiusura per le feste', t: 'Restiamo chiusi il 25 e il 26. Buone feste!', f: 'La segreteria' }, '', 'Solo un\'informazione.'),
+  M('v23', 'mail', { m: 'direttore@pa1estraolimpo.example', o: 'Favore riservato', t: 'Sono in riunione. Compri 5 buoni regalo da 100 euro e mi mandi i codici. Non mi chiami.' }, 'mot', 'Nel mittente c\'è un 1 al posto della elle. Chiede buoni regalo, di nascosto.'),
+  M('v24', 'chat', { m: 'Assistenza clienti', t: 'Il suo profilo verrà cancellato. Ci mandi la password per salvarlo.' }, 't', 'Nessuna assistenza vera ti chiede la password.'),
+  M('v25', 'sms', { m: 'Farmacia Centrale', t: 'La crema che ha ordinato è arrivata, può passare quando vuole.' }, '', 'Ti avvisa di una cosa che hai chiesto tu. Niente soldi, niente dati.'),
+  M('v26', 'mail', { m: 'no-reply@videofilm.abbonati-area.example', o: 'Pagamento rifiutato', t: 'Aggiorni subito la carta o perde tutto.', l: 'Aggiorna la carta' }, 'motl', 'Fretta, richiesta della carta e mittente di «abbonati-area».'),
+  M('v27', 'mail', { m: 'no-reply@videofilm.example', o: 'Nuovo accesso al tuo profilo', t: 'Qualcuno è entrato da un nuovo televisore. Se sei stato tu, non fare niente. Altrimenti apri l\'app e cambia password.' }, '', 'Ti dice di aprire l\'app, senza collegamenti e senza chiederti dati.'),
+  M('v28', 'chat', { m: 'Zio Franco (in rubrica)', t: 'Guarda, sei tu in questo video?? 😱', l: 'video-guarda.clic-qui.example' }, 'tl', 'Zio o non zio, quel messaggio serve a farti toccare il collegamento. Chiamalo.'),
+  M('v29', 'sms', { m: 'Banca del Faro', t: 'Per sicurezza sposta oggi i tuoi soldi sul conto protetto IT00 X000 0000. Un operatore ti chiama.' }, 't', 'I «conti protetti» non esistono. La banca non ti fa spostare i soldi.'),
+  M('v30', 'mail', { m: 'info@investisicuro.guadagni-veri.example', o: 'Rendimento garantito 30% al mese', t: 'Senza rischi. Solo per oggi.', l: 'Inizia con 250 euro' }, 'motl', 'Nessun guadagno è garantito, tantomeno del 30% al mese.'),
+  M('v31', 'sms', { m: 'ASL', t: 'Esame di martedì confermato alle 9:10, ambulatorio 4. Porti la tessera sanitaria.' }, '', 'Confermare un esame prenotato è normale. La tessera la porti di persona, non la mandi.'),
+  M('v32', 'pagina', { m: 'https://comune-pagamenti.example.tributi-facili.example', t: 'Lucchetto presente. Scrivi codice fiscale, carta e PIN del bancomat.' }, 'mt', 'Il lucchetto non dice chi è il proprietario del sito. E il PIN non si scrive mai in un sito.')
+];
+/* indirizzi: i pezzi, e l'indice di quello che dice di chi è il sito (subito a sinistra dell'ultimo punto) */
+const IND = [['www.bancadelfaro.example', 1], ['bancadelfaro.clienti-area.example', 1], ['accesso.lucechiara.example', 1], ['lucechiara.example.pagamento-rapido.example', 2], ['www.corrierelampo.consegne-oggi.example', 2], ['poste.negoziogirasole.offerta-regalo.example', 2]];
+/* ---------- parole per le frasi ---------- */
+const PAROLE = 'ago albero altalena amaca ananas anatra anello angelo anguria antenna ape arancia arco armadio asino astuccio autobus aquila aquilone baffo bagno balcone balena banana banco barattolo barba barca basilico bastone baule becco berretto bicchiere bici biglia binario birillo biscotto bosco botte bottone braccio briciola brodo bruco bue burro bussola busta cactus caffettiera calamita calza camino camion campana canarino candela canguro cannone canoa cantina capanna capra carciofo carota carriola carta casco cassetto castagna castello catena cavallo cavolo cena cerchio cesto chiave chiodo chitarra ciliegia cipolla cintura cigno circo coccinella coccodrillo colla collina colomba coniglio conchiglia coperta corda corona cortile cotone cravatta criceto cucchiaio cucina culla cuscino dado delfino dente diamante dito divano doccia drago elefante elica erba fagiolo falco faro farfalla farina fata fazzoletto ferro festa fetta fiaba fiammifero fico filo finestra fiocco fiore fischietto fiume foca foglia fontana forbici forchetta formica fornaio forno fragola francobollo frullatore fulmine fumo fungo fuoco gabbiano galleria gallina gamba gambero gatto gelato gelso gesso ghianda ghiaccio giacca giardino ginocchio giornale giostra giraffa girasole gnomo gomitolo gomma gonna grano grillo grotta gru guanto gufo imbuto isola lago lampada lampone lana lanterna latte lattuga lavagna leone lepre lettera letto libro limone lince lingua lucciola lucertola luna lupo maglia magnete mais mandorla mano mantello mappa mare margherita marmellata martello maschera matita mattone medaglia mela melone menta mercato merlo mestolo miele mimosa miniera mirtillo moneta montagna mora moto mucca mulino muro museo nave nebbia neve nido nocciola noce nodo nonno nuvola oca occhiale oliva ombrello onda orcio orecchio orologio orso orto ostrica ovile padella paglia paiolo pala palazzo palco palla palma panca pane paniere panino pantofola papavero papero paracadute parco passero pasta patata pattino pavone pecora pendolo pennello pentola pepe pera perla pesca pesce petalo pettine pianoforte piatto piazza piccione piede pietra pigiama pigna pinguino pino pioggia pipistrello piscina pisello pittore piuma pizza polipo pollaio poltrona pomodoro pompa ponte porta porto pozzo prato presepe prosciutto prugna pulcino pupazzo quaderno quadro quaglia quercia racchetta radice radio ragno rana rastrello razzo regalo remo rete riccio riso robot roccia rondine rosa rosmarino ruota sabbia sacco salame salice sandalo sapone sasso scala scarpa scatola scialle sciarpa scimmia scoglio scoiattolo scopa scrigno scudo scuola secchio sedia sedano seme sentiero serpente sfera siepe slitta sole sorgente spada spago spazzola specchio spiaggia spiga spillo spugna squalo stagno stalla stampella stella stivale stoffa strada strega stufa sughero susina tacchino tamburo tana tappeto tappo tartaruga tasca tasto tavolo tazza teatro tegola telaio telefono tenda tetto tigre timone tinozza topo torchio torre torta tovaglia trampolino trattore treccia treno triciclo trombone trota tuffo tulipano uccello uncino uovo uva vagone valigia vanga vaso vela veliero vento ventaglio verme vestito vetro vigna villaggio violino viola volante volpe vulcano zaino zampa zappa zattera zebra zenzero zoccolo zucca zucchero'.split(' ');
+const sorte = n => { const u = new Uint32Array(1), max = Math.floor(4294967296 / n) * n; do crypto.getRandomValues(u); while (u[0] >= max); return u[0] % n; };
+const maiu = p => p[0].toUpperCase() + p.slice(1);
+const nuovaFrase = () => { const p = []; while (p.length < 4) { const x = PAROLE[sorte(PAROLE.length)]; if (!p.includes(x)) p.push(x); } return { parole: p, num: 10 + sorte(90) }; };
+const scritta = f => f.parole.map(maiu).join('-') + '-' + f.num;
+const COMUNI = ['password', 'qwerty', '123456', 'ciao', 'amore', 'juventus', 'napoli', 'francesco', 'giuseppe', 'maria', 'andrea', 'admin', 'iloveyou', 'abc123', '111111', '000000', 'benvenuto', 'segreto', 'sole', 'stella'];
+/* ---------- suoni e voce ---------- */
+function nota(f, quando, dura, forte = .18) { const c = audio(), t = c.currentTime + quando, o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(forte, t + .02); g.gain.setValueAtTime(forte, t + dura - .03); g.gain.linearRampToValueAtTime(0, t + dura); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dura); return o; }
+let suoni = [];
+const zitto = () => { suoni.splice(0).forEach(o => { try { o.stop(); } catch { } }); try { speechSynthesis.cancel(); } catch { } };
+function suona(chiamata) { if (!D.suono) return; try { if (chiamata) for (let k = 0; k < 3; k++) for (let i = 0; i < 8; i++) suoni.push(nota(i % 2 ? 620 : 780, k * 1.8 + i * .11, .1)); else suoni.push(nota(880, 0, .12), nota(1320, .15, .18)); } catch { } }
+function parla(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = .92; const v = speechSynthesis.getVoices().find(x => /^it/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch { toast('Qui la voce non c\'è: leggi le parole sullo schermo.'); } }
+/* ---------- pezzi comuni ---------- */
+const lista = (a, t = 'ul') => el(t, {}, a.map(x => el('li', {}, x)));
+const finta = () => el('p', { c: 'finta' }, 'È tutto finto, è una prova');
+const icona = k => disegno(ICO[k], '0 0 52 52');
+const conLnk = t => t.split(/(\S+\.example\S*)/).map((x, i) => i % 2 ? el('span', { c: 'lnk' }, x) : x);
+const BASE_CASCATO = ['Se sono usciti soldi o hai dato i dati della carta, chiama subito la banca al numero che c\'è sulla carta o sul contratto.', 'Fai denuncia alla Polizia Postale (commissariatodips.it) o ai carabinieri. Conserva messaggi, numeri e ricevute.', 'Se sei in pericolo o c\'è qualcuno alla porta, chiama il 112.'];
+const fonte = t => el('p', { c: 'mut' }, 'Fonte: ' + t + '. Controllata il ' + CONTROLLO + '.');
+function memoria() { const a = el('a', { c: 'b p', href: '../../Tecniche di memoria/index.html' }, 'Continua in MemoryLab'); let n = 0; const metti = () => { if (window.Legami) a.href = Legami.apri('MemoryLab', location.href); else if (n++ < 40) setTimeout(metti, 250); }; metti(); return a; }
+/* ---------- giro mandato da un parente: #m=abc, una lettera per scena (così il collegamento sta nel codice da inquadrare) ---------- */
+const LETTERE = 'abcdefghijkl';
+let giro = null;
+/* ---------- schermate ---------- */
+function vScene(metti) {
+  const fatte = SCENE.filter(s => D.scene[s.id]).length, ora = SCENE.find(s => !D.scene[s.id]) || SCENE.find(s => D.scene[s.id] < 3) || SCENE[0];
+  metti(eroe([el('h1', {}, fatte ? 'Hai fatto ' + fatte + (fatte === 1 ? ' prova' : ' prove') + ' su 12' : 'Squilla. Rispondi tu?'), el('p', {}, 'Ti arrivano truffe finte e tu scegli cosa fare. Alla fine ti mostro dov\'era il trucco.'), el('div', { c: 'fila' }, bott(fatte ? 'La prossima' : 'Rispondi', () => { giro = null; vai('scena', ora.id); }, 'p'))], apparecchio()),
+    el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Prova tua madre'), el('p', {}, 'O tuo padre, o i nonni. Scegli tre scene e mandagliele. Chi le riceve sa che è un gioco.'), el('div', { c: 'fila' }, bott('Scegli le tre scene', () => vai('manda'), 'p'))),
+    el('h2', {}, 'Le dodici scene'), el('div', { c: 'voci' }, SCENE.map(s => bott([icona(s.tipo), el('div', {}, s.t, el('span', {}, D.scene[s.id] ? PAROLA_VOTO[D.scene[s.id]] : 'Da provare'))], () => { giro = null; vai('scena', s.id); }))));
+}
+function vScena(metti, id) {
+  const s = SCENE.find(x => x.id === id) || SCENE[0], chiamata = s.tipo === 'chiamata', corpo = el('div'), storia = [];
+  alCambio(zitto);
+  const testa = () => [el('p', { c: 'chi' }, s.chi), el('p', { c: 'sotto' }, s.sotto)];
+  const telefono = (...x) => el('div', { c: 'tel' }, el('div', { c: 'schermo' }, x));
+  const cima = () => { scrollTo(0, 0); $('m').focus({ preventScroll: true }); };
+  const arrivo = () => corpo.replaceChildren(telefono(testa(), disegno(ICO[s.tipo], '0 0 52 52', 'squilla'), el('p', { c: 'sotto' }, chiamata ? 'Sta squillando…' : 'È arrivato qualcosa')), el('div', { c: 'scelte' }, bott(chiamata ? 'Rispondi' : 'Guarda', () => { zitto(); passo(0); }, 'p'), bott(D.suono ? (chiamata ? 'Fai sentire lo squillo' : 'Fai sentire il suono') : 'Il suono è spento', () => { zitto(); suona(chiamata); })));
+  function passo(n) {
+    const p = s.passi[n], voce = p.dice.join(' ');
+    corpo.replaceChildren(telefono(testa(), storia.map(x => el('div', { c: 'fumetto tu' }, x)), p.dice.map(x => el('div', { c: 'fumetto' }, conLnk(x)))),
+      chiamata && el('div', { c: 'fila' }, bott('Senti la voce', () => parla(voce))),
+      el('h2', {}, 'Cosa fai?'), el('div', { c: 'scelte' }, p.s.map(([t, va]) => bott(t, () => { zitto(); storia.push(t); typeof va === 'number' ? passo(va) : fine(va); }))));
+    if (chiamata && D.suono) parla(voce);
+    cima();
+  }
+  function fine(v) {
+    D.scene[s.id] = Math.max(D.scene[s.id] || 0, VOTO[v]); salva(); if (giro) giro.voti[giro.i] = VOTO[v];
+    const avanti = giro ? (giro.i + 1 < giro.ids.length ? bott('Prova ' + (giro.i + 2) + ' di ' + giro.ids.length, () => { giro.i++; vai('scena', giro.ids[giro.i]); }, 'p') : bott('Vedi com\'è andata', () => vai('fine'), 'p'))
+      : bott('Un\'altra scena', () => { const k = SCENE.indexOf(s); vai('scena', (SCENE.slice(k + 1).find(x => !D.scene[x.id]) || SCENE[(k + 1) % SCENE.length]).id); }, 'p');
+    corpo.replaceChildren(el('div', { c: 'foglio esito ' + v, role: 'status' }, el('h2', { style: 'margin-top:0' }, PAROLA_VOTO[VOTO[v]]), el('p', {}, s.finali[v])),
+      el('h2', {}, 'Dov\'era il segnale'), el('p', { c: 'segno' }, s.segnale),
+      el('h2', {}, 'Cosa fare davvero'), lista(s.fare),
+      el('h2', {}, 'Se ci sei già cascato'), lista(s.cascato.concat(BASE_CASCATO)),
+      fonte('Polizia Postale (commissariatodips.it, pagina su phishing e truffe) e Banca d\'Italia (bancaditalia.it, «Cosa fare se si è stati vittima di truffe o frodi»)'),
+      el('div', { c: 'fila' }, avanti, bott('Riprova da capo', () => { storia.length = 0; arrivo(); cima(); }), giro ? null : bott('Tutte le scene', () => vai('scene'), 'testo')));
+    cima();
+  }
+  metti(finta(), el('h1', {}, s.t), giro ? el('p', { c: 'mut' }, 'Prova ' + (giro.i + 1) + ' di ' + giro.ids.length) : null, corpo);
+  arrivo();
+}
+const indirizzoGioco = ids => (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.origin + location.pathname : window.Legami ? Legami.pubblico('TruffaLab') : 'https://musca97.github.io/lab/TruffaLab/') + '#m=' + ids.map(x => LETTERE[SCENE.findIndex(s => s.id === x)]).join('');
+async function manda(testo, url) {
+  if (navigator.share) { try { await navigator.share({ title: 'TruffaLab', text: testo, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(testo + (url ? ' ' + url : '')); toast('Copiato. Incollalo in un messaggio.'); } catch { toast('Non riesco a copiare da qui.'); }
+}
+function vManda(metti) {
+  const scelte = [], esito = el('div'), conta = el('p', { 'aria-live': 'polite' }, 'Scelte 0 su 3.');
+  const cambia = (id, e) => {
+    if (e.target.checked) { if (scelte.length === 3) { e.target.checked = false; toast('Ne bastano tre. Togline una per cambiare.'); return; } scelte.push(id); } else scelte.splice(scelte.indexOf(id), 1);
+    conta.textContent = 'Scelte ' + scelte.length + ' su 3.'; esito.replaceChildren();
+    if (scelte.length !== 3) return;
+    const url = indirizzoGioco(scelte), qr = el('div', { c: 'qr', hidden: true });
+    esito.replaceChildren(el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Pronto da mandare'), el('p', {}, 'Avvisalo tu che è un gioco. Nel collegamento ci sono solo le tre scene, nessun nome.'), el('p', { c: 'mut', style: 'overflow-wrap:anywhere' }, url),
+      el('div', { c: 'fila' }, bott('Manda o copia', () => manda('Ti mando tre truffe finte, è un gioco per imparare a riconoscerle.', url), 'p'), bott('Mostra il codice da inquadrare', () => { qr.hidden = !qr.hidden; if (!qr.firstChild) { const d = window.Legami && Legami.disegnoQr(url); qr.append(d || 'Qui il codice non riesco a disegnarlo, usa il collegamento.'); } }), bott('Provale tu', () => { giro = { ids: [...scelte], i: 0, voti: [] }; vai('scena', giro.ids[0]); })), qr));
+    esito.scrollIntoView({ block: 'nearest' });
+  };
+  metti(el('h1', {}, 'Scegli tre scene'), conta, el('div', { c: 'scegli' }, SCENE.map(s => el('label', {}, el('input', { type: 'checkbox', value: s.id, onchange: e => cambia(s.id, e) }), s.t))), esito);
+}
+function vArrivo(metti) {
+  if (!giro) return vScene(metti);
+  metti(eroe([el('h1', {}, 'Ti hanno mandato tre prove'), el('p', {}, 'È un gioco di famiglia. Le truffe sono finte, non paghi niente e non devi scrivere nessun dato.'), el('div', { c: 'fila' }, bott('Comincia', () => vai('scena', giro.ids[giro.i]), 'p'))], apparecchio()));
+}
+function vFine(metti) {
+  if (!giro) return vScene(metti);
+  const salve = giro.voti.filter(v => v > 1).length, n = giro.ids.length;
+  metti(el('h1', {}, salve === n ? 'Non ti hanno fregato' : 'Fatte tutte e tre'), el('p', {}, 'Ti sei salvato in ' + salve + ' prove su ' + n + '.'),
+    el('ul', {}, giro.ids.map((id, i) => el('li', {}, SCENE.find(s => s.id === id).t + ': ', el('b', {}, PAROLA_VOTO[giro.voti[i]] || 'saltata')))),
+    el('div', { c: 'fila' }, bott('Manda com\'è andata', () => manda('Ho fatto le tre prove di TruffaLab e mi sono salvato in ' + salve + ' su ' + n + '.'), 'p'), bott('Guarda le altre scene', () => { giro = null; vai('scene'); })));
+}
+function vMessaggi(metti) {
+  const fatti = MSG.filter(m => D.vf[m.id]).length, giusti = MSG.filter(m => D.vf[m.id] === 2).length, daFare = MSG.filter(m => !D.vf[m.id]), sbagliati = MSG.filter(m => D.vf[m.id] === 1);
+  metti(el('h1', {}, 'Vera o falsa?'), el('p', {}, 'Messaggi inventati. Alcuni sono veri, quindi non basta dire che è tutto falso.'),
+    fatti ? el('p', {}, 'Ne hai viste ' + fatti + ' su ' + MSG.length + ', giuste ' + giusti + '.') : null,
+    el('div', { c: 'scelte' }, bott(daFare.length ? (fatti ? 'Continua' : 'Comincia') : 'Rigiocale tutte', () => { const m = caso(daFare.length ? daFare : MSG); if (!daFare.length) { D.vf = {}; salva(); } vai('msg', m.id); }, 'p'),
+      sbagliati.length ? bott('Rivedi quelle sbagliate (' + sbagliati.length + ')', () => vai('msg', sbagliati[0].id)) : null),
+    el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Leggere un indirizzo'), el('p', {}, 'Si guarda da destra. È la cosa che serve più spesso.'), bott('Impara in due minuti', () => vai('indirizzo', 0))));
+}
+function vMsg(metti, id) {
+  const m = MSG.find(x => x.id === id) || MSG[0], falso = !!m.ok, dopo = el('div', { 'aria-live': 'polite' }), tasti = [];
+  const NOME = { m: m.k === 'pagina' ? 'Indirizzo della pagina' : 'Da', o: 'Oggetto', t: '', l: '', f: '' };
+  const rispondi = p => {
+    const bene = p === null ? !falso : falso && m.ok.includes(p);
+    D.vf[m.id] = bene ? 2 : 1; salva();
+    tasti.forEach(b => { b.disabled = true; if (m.ok.includes(b.dataset.p)) b.classList.add('trovato'); if (b.dataset.p === p) b.classList.add('scelto'); });
+    si.remove();
+    const titolo = bene ? (falso ? 'Sì, è falsa e hai toccato il punto giusto' : 'Sì, è vera') : !falso ? 'Invece questa è vera' : p === null ? 'Attento, era falsa' : 'È falsa, ma il segnale è un altro';
+    const altri = MSG.filter(x => !D.vf[x.id]);
+    dopo.replaceChildren(el('div', { c: 'foglio esito ' + (bene ? 'bene' : 'male') }, el('h2', { style: 'margin-top:0' }, titolo), el('p', {}, m.perche), falso ? el('p', { c: 'mut' }, 'I punti sospetti sono quelli gialli.') : null),
+      el('div', { c: 'scelte' }, bott(altri.length ? 'La prossima' : 'Ho finito', () => altri.length ? vai('msg', caso(altri).id) : vai('messaggi'), 'p')));
+    dopo.scrollIntoView({ block: 'nearest' });
+  };
+  const msg = el('div', { c: 'msg ' + m.k }, el('p', {}, { sms: 'SMS', mail: 'Email', chat: 'Chat', pagina: 'Pagina web' }[m.k] + ' inventata'), Object.entries(m.parti).map(([p, t]) => { const b = bott([NOME[p] ? NOME[p] + ': ' : '', el('span', {}, conLnk(t))], () => rispondi(p), '', { 'data-p': p }); tasti.push(b); return b; }));
+  const si = el('div', { c: 'scelte' }, bott('Mi sembra vera', () => rispondi(null), 'p'));
+  metti(el('h1', {}, 'Vera o falsa?'), el('p', {}, 'Se qualcosa non ti convince, toccalo. Se ti fidi, premi il pulsante.'), msg, si, dopo, el('p', { c: 'mut' }, 'Negli indirizzi inventati «.example» sta al posto di .it o .com.'), bott('Torna indietro', () => vai('messaggi'), 'testo'));
+}
+function vIndirizzo(metti, i) {
+  const [ind, buono] = IND[i] || IND[0], pezzi = ind.split('.'), dice = el('p', { 'aria-live': 'polite' }), r = el('div', { c: 'indirizzo' }), avanti = el('div', { c: 'scelte' });
+  pezzi.forEach((p, k) => { if (k) r.append(el('b', { 'aria-hidden': 'true' }, '.')); r.append(bott(p, e => { const ok = k === buono; e.currentTarget.classList.add(ok ? 'si2' : 'no2'); if (!ok) { dice.textContent = 'Non è «' + p + '». Parti da destra: salta «example» e guarda la parola subito prima.'; return; } dice.textContent = 'Sì. Questo sito è di «' + p + '». ' + (buono > 1 ? 'I nomi più a sinistra li può scrivere chiunque.' : ''); avanti.replaceChildren(bott(i + 1 < IND.length ? 'Il prossimo' : 'Vai ai messaggi', () => i + 1 < IND.length ? vai('indirizzo', i + 1) : vai('messaggi'), 'p')); })); });
+  metti(el('h1', {}, 'Di chi è questo sito?'), el('p', {}, i ? 'Tocca il pezzo che dice di chi è.' : 'L\'ultimo pezzo è la desinenza (.it, .com, qui .example). La parola subito prima dice di chi è il sito. Toccala.'), el('p', { c: 'mut' }, (i + 1) + ' di ' + IND.length), r, dice, avanti);
+}
+const REGOLA = () => el('p', { c: 'grande' }, 'Qui non scrivere mai una tua password vera');
+function vPassword(metti) {
+  const a = D.allena, pronto = a && a.passo < 3 && Date.now() >= a.dopo;
+  metti(el('h1', {}, 'Password'), REGOLA(), pronto ? el('div', { c: 'foglio' }, el('p', {}, 'È ora di ripassare la frase finta.'), bott('Ripassa adesso', () => vai('allena'), 'p')) : null,
+    el('div', { c: 'scelte' }, [['come', 'Come si fa una password buona'], ['frase', 'Fammi vedere una frase'], ['prova', 'Quanto è robusta? Prova con una finta'], ['allena', 'Come ricordarsela'], ['oltre', 'Gestori, doppio controllo e passkey']].map(([k, t], i) => bott(t, () => vai(k), i ? '' : 'p'))));
+}
+const indietroP = () => bott('Torna alle password', () => vai('password'), 'testo');
+function vCome(metti) {
+  metti(el('h1', {}, 'Una password buona'), el('h2', {}, 'Lunga'), el('p', {}, 'Intorno ai 15 caratteri o di più. La lunghezza conta più di tutto.'), el('h2', {}, 'Una diversa per ogni sito'), el('p', {}, 'Se te ne rubano una, le altre porte restano chiuse. La più importante è quella dell\'email, perché da lì si rifanno le altre.'), el('h2', {}, 'Niente cose tue'), el('p', {}, 'Nome, data di nascita, squadra, nome del cane si indovinano.'), el('h2', {}, 'Una frase di parole a caso'), el('p', {}, 'Quattro parole che non c\'entrano niente tra loro sono lunghe e si ricordano con un\'immagine.'),
+    el('div', { c: 'foglio' }, el('h3', { style: 'margin-top:0' }, 'Dove gli esperti non dicono la stessa cosa'), el('p', {}, 'Il Garante consiglia anche maiuscole, minuscole, numeri e simboli insieme, e di non usare parole intere del dizionario. L\'istituto americano NIST dice che obbligare a mescolarli serve poco e che conta la lunghezza.'), el('p', {}, 'Se un sito te li chiede, mettili. Se vuoi seguire il Garante, storpia una delle quattro parole.'), el('p', {}, 'Sul cambio periodico il NIST dice di cambiare quando c\'è il sospetto che sia stata rubata, e la Polizia Postale consiglia di cambiarla ogni tanto. Se hai un dubbio, cambiala subito.')),
+    fonte('Garante privacy, «Suggerimenti per creare e gestire password a prova di privacy», edizione 2023 (gpdp.it/password); NIST SP 800-63B-4 (pages.nist.gov/800-63-4); Polizia Postale, pagina del 11/04/2024'),
+    el('div', { c: 'fila' }, bott('Fammi vedere una frase', () => vai('frase'), 'p'), indietroP()));
+}
+function vFrase(metti) {
+  const box = el('p', { c: 'frase', 'aria-live': 'polite' }), conto = el('p');
+  const nuova = () => { box.textContent = scritta(nuovaFrase()); conto.textContent = box.textContent.length + ' caratteri. Le parole sono pescate a caso da un elenco di ' + PAROLE.length + ', quindi le combinazioni sono più di ' + Math.floor(Math.pow(PAROLE.length, 4) * 90 / 1e9).toLocaleString('it-IT') + ' miliardi.'; };
+  nuova();
+  metti(el('h1', {}, 'Una frase a caso'), box, el('div', { c: 'scelte' }, bott('Un\'altra', nuova, 'p')), conto, el('p', {}, 'La frase la pesca il tuo telefono o computer. Non viene salvata e non parte verso nessuno. Se ne vuoi una per davvero, scrivila nel tuo gestore di password o dove la tieni al sicuro, e controlla che nessuno stia guardando.'), indietroP());
+}
+function giudica(v) {
+  const t = v.toLowerCase(), consigli = [];
+  if (v.length < 8) consigli.push('È corta. Si prova in pochissimo.'); else if (v.length < 15) consigli.push('Aggiungi qualcosa: conviene arrivare intorno ai 15 caratteri.');
+  if (COMUNI.some(c => t.includes(c) && c.length * 2 >= t.length)) consigli.push('Dentro c\'è una delle parole o sequenze che si provano per prime.');
+  if (/(.)\1\1/.test(t)) consigli.push('Ci sono caratteri ripetuti di fila.');
+  if (/(012|123|234|345|456|567|678|789|abc|qwe|asd)/.test(t)) consigli.push('C\'è una sequenza di tasti o di numeri in ordine.');
+  if (/(19[3-9]\d|20[0-3]\d)/.test(t)) consigli.push('Sembra esserci un anno. Se è una data tua, toglilo.');
+  const brutta = v.length < 8 || consigli.length > 2 || COMUNI.includes(t), buona = v.length >= 15 && consigli.length === 0;
+  return [brutta ? 'Debole' : buona ? 'Robusta' : 'Così così', brutta ? 'no' : buona ? 'si' : '', consigli.length ? consigli : [buona ? 'Lunga e senza cose ovvie. Ricorda che deve essere diversa per ogni sito.' : 'Non vedo errori, ma più lunga è meglio.']];
+}
+function vProva(metti) {
+  let timer = 0; const out = el('div', { 'aria-live': 'polite' });
+  const campo = el('input', { id: 'prova', type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 80, placeholder: 'inventata sul momento' });
+  const svuota = () => { clearTimeout(timer); campo.value = ''; out.replaceChildren(); };
+  campo.oninput = () => { clearTimeout(timer); if (!campo.value) return out.replaceChildren(); const [g, c, l] = giudica(campo.value); out.replaceChildren(el('h2', { c }, g), lista(l)); timer = setTimeout(svuota, 30000); };
+  const nascosta = () => { if (document.hidden) svuota(); };
+  document.addEventListener('visibilitychange', nascosta); addEventListener('pagehide', svuota);
+  alCambio(() => { svuota(); document.removeEventListener('visibilitychange', nascosta); removeEventListener('pagehide', svuota); });
+  metti(el('h1', {}, 'Quanto è robusta?'), REGOLA(), el('label', { for: 'prova' }, 'Scrivi una password finta'), campo, el('div', { c: 'fila' }, bott('Svuota', svuota)), out, el('p', { c: 'mut' }, 'Quello che scrivi non viene salvato né mandato e non finisce nella copia dei dati. La casella si svuota da sola dopo trenta secondi o quando cambi schermata. È un controllo semplice, non una garanzia.'), indietroP());
+}
+const STANZE = ['Porta di casa', 'Cucina', 'Bagno', 'Camera'];
+const TECNICHE = [
+  ['Con le immagini', f => [el('p', {}, 'Guarda ogni parola come un disegno esagerato, grandissimo o buffo. Chiudi gli occhi e vedili uno dopo l\'altro.'), lista(f.parole.map(p => maiu(p) + ', enorme e colorato'), 'ol'), el('p', {}, 'Poi il numero ' + f.num + ' scritto sopra l\'ultima immagine.')]],
+  ['Con il palazzo della memoria', f => [el('p', {}, 'Fai un giro di casa tua e lascia una cosa in ogni posto, sempre nello stesso ordine.'), el('div', { c: 'stanze' }, f.parole.map((p, i) => el('div', {}, STANZE[i], el('b', {}, p)))), el('p', {}, 'Uscendo dalla camera vedi il numero ' + f.num + ' sul muro.')]],
+  ['Con una storia', f => [el('p', {}, 'Lega le parole in una storiella, più è strana meglio è.'), el('p', { c: 'segno' }, 'Una mattina trovo «' + f.parole[0] + '» sul tavolo. Ci salta sopra «' + f.parole[1] + '», che va a sbattere contro «' + f.parole[2] + '». Alla fine arriva «' + f.parole[3] + '» e conta fino a ' + f.num + '.')]]
+];
+const ATTESE = [36e5, 864e5, 2592e5], QUANDO = ['tra un\'ora', 'domani', 'tra tre giorni'];
+function vAllena(metti) {
+  const a = D.allena;
+  if (!a) {
+    const f = nuovaFrase();
+    return metti(el('h1', {}, 'Come ricordarsela'), el('p', {}, 'Ci alleniamo con una frase inventata adesso. Serve a imparare il trucco, non usarla per i tuoi conti.'), el('p', { c: 'frase' }, scritta(f)), el('h2', {}, 'Scegli un trucco'), el('div', { c: 'scelte' }, TECNICHE.map(([t], i) => bott(t, () => { D.allena = { ...f, tec: i, passo: 0, dopo: Date.now() + ATTESE[0] }; salva(); vai('allena', 'studia'); }))), indietroP());
+  }
+  const fine = a.passo >= 3, manca = a.dopo - Date.now(), tra = manca > 172800e3 ? 'tra ' + Math.ceil(manca / 864e5) + ' giorni' : manca > 5400e3 ? 'tra ' + Math.ceil(manca / 36e5) + ' ore' : 'tra ' + Math.max(1, Math.ceil(manca / 6e4)) + ' minuti';
+  const studio = el('div', {}, TECNICHE[a.tec][1](a)), out = el('p', { 'aria-live': 'polite' }), campo = el('input', { id: 'ricordo', type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 80, placeholder: 'quattro parole e il numero' });
+  alCambio(() => campo.value = '');
+  const norm = t => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const controlla = () => {
+    const ok = norm(campo.value) === norm(scritta(a)); campo.value = '';
+    if (!ok) { out.className = 'no'; out.textContent = 'Non ancora. Riguarda il trucco e riprova.'; return; }
+    out.className = 'si';
+    if (!fine && Date.now() >= a.dopo) { a.passo++; if (a.passo < 3) a.dopo = Date.now() + ATTESE[a.passo]; salva(); vai('allena', 'bravo' + a.passo); }
+    else out.textContent = 'Giusta!';
+  };
+  const prova = el('div', { hidden: true }, el('label', { for: 'ricordo' }, 'Scrivi la frase finta'), campo, el('div', { c: 'fila' }, bott('Controlla', controlla, 'p')), out);
+  campo.onkeydown = e => { if (e.key === 'Enter') controlla(); };
+  const apriProva = () => { studio.hidden = true; vediBtn.hidden = false; prova.hidden = false; provaBtn.hidden = true; campo.focus(); };
+  const vediBtn = bott('Non mi ricordo, fammela vedere', () => { studio.replaceChildren(el('p', { c: 'frase' }, scritta(a)), ...TECNICHE[a.tec][1](a)); studio.hidden = false; vediBtn.hidden = true; }, 'testo');
+  vediBtn.hidden = true;
+  const studiando = vistaOra[1] === 'studia';
+  if (studiando) studio.prepend(el('p', { c: 'frase' }, scritta(a))); else studio.hidden = true;
+  const provaBtn = bott(fine || manca > 0 ? (studiando ? 'Coperta: provo a scriverla' : 'Mi alleno anche adesso') : 'Provo a ricordarla', apriProva, 'p');
+  metti(el('h1', {}, fine ? 'Te la ricordi' : 'Ripasso ' + (a.passo + 1) + ' di 3'),
+    el('p', {}, fine ? 'Hai fatto tutti e tre i ripassi. Con lo stesso trucco puoi inventarne una tua, da un\'altra parte e senza scriverla qui.' : manca > 0 ? 'Il prossimo ripasso che conta è ' + tra + (a.passo ? '' : ' circa') + '. Poi ce ne sarà uno ' + (a.passo < 2 ? QUANDO[a.passo + 1] + ' dopo il precedente' : 'e hai finito') + '.' : 'È passato il tempo giusto. Prova senza guardare.'),
+    studio, el('div', { c: 'scelte' }, provaBtn), prova, vediBtn,
+    el('div', { c: 'foglio' }, el('p', {}, 'In MemoryLab trovi il palazzo della memoria e gli altri trucchi con calma.'), memoria()),
+    el('div', { c: 'fila' }, bott('Ricomincia con un\'altra frase', () => { D.allena = null; salva(); vai('allena'); }, 'testo'), indietroP()));
+}
+function vOltre(metti) {
+  metti(el('h1', {}, 'Oltre la password'), el('h2', {}, 'Gestore di password'), el('p', {}, 'È un programma che inventa le password e le tiene chiuse in una cassaforte cifrata. Tu ne ricordi una sola, lunga. Ce ne sono gratuiti e a pagamento, e anche il telefono e il browser ne hanno uno. Il Garante consiglia di valutarlo.'),
+    el('h2', {}, 'Verifica in due passaggi'), el('p', {}, 'Dopo la password ti chiede una seconda cosa, per esempio un codice o una conferma sul telefono. Chi ruba la password da sola non entra. Accendila per email, banca e social. Il codice non va dato a nessuno.'),
+    el('h2', {}, 'Passkey'), el('p', {}, 'Entri con l\'impronta, il viso o il PIN del tuo telefono, senza scrivere una password. Vale solo per il sito vero, quindi un sito falso non riesce a usarla. Se un sito te la propone, è una buona scelta.'),
+    fonte('Garante privacy, edizione 2023 (gpdp.it/password); NIST SP 800-63B-4; ACN, indicazioni di cybersicurezza per i dipendenti delle PMI (acn.gov.it)'), el('div', { c: 'fila' }, indietroP()));
+}
+const CINQUE = ['Chi mette fretta o paura vuole che non pensi. Fermati.', 'Codici, password e PIN non si dicono a nessuno, neanche alla banca.', 'Non toccare i collegamenti nei messaggi. Apri tu l\'app o il sito.', 'Richiama tu, a un numero che avevi già.', 'Prima di mandare soldi, parlane con qualcuno di casa.'];
+function vAiuto(metti) {
+  metti(el('h1', {}, 'Ci sei cascato?'), el('p', {}, 'Capita a tante persone. Fai queste cose in ordine.'),
+    el('div', { c: 'foglio esito male' }, lista(['Chiama subito la banca al numero scritto sulla carta. Fai bloccare carta e accesso.', 'Se c\'è qualcuno alla porta o hai paura, chiama il 112.', 'Cambia la password dell\'account toccato, partendo dall\'email.', 'Fai denuncia alla Polizia Postale (commissariatodips.it) o ai carabinieri. Porta messaggi e ricevute.', 'Se la banca non ti convince, manda un reclamo scritto. Per i pagamenti deve rispondere entro 15 giorni lavorativi. Poi puoi rivolgerti all\'Arbitro Bancario Finanziario.'], 'ol')),
+    fonte('Banca d\'Italia, «Cosa fare se si è stati vittima di truffe o frodi» (bancaditalia.it); Polizia Postale (commissariatodips.it)'),
+    el('div', { c: 'foglio regole' }, el('h2', { style: 'margin-top:0' }, 'Cinque regole vicino al telefono'), lista(CINQUE, 'ol'), el('p', {}, 'Numero della banca (copialo dalla carta)'), el('div', { c: 'scrivi' }), el('p', {}, 'Persona di casa da chiamare'), el('div', { c: 'scrivi' }), el('p', {}, 'Emergenze: 112')),
+    el('div', { c: 'fila' }, bott('Stampa il foglio', () => window.print(), 'p')),
+    el('h2', {}, 'La parola segreta di famiglia'), el('p', {}, 'Se qualcuno scrive o chiama dicendo di essere un parente nei guai, gli chiedi la parola. Sceglietela a voce, tutti insieme, a tavola.'), lista(['Una cosa che non si trova sui social, quindi niente nome del cane o date.', 'Facile da dire anche se sei agitato.', 'Non scrivetela nelle chat e non mettetela qui. L\'app non la chiede e non la salva.']));
+}
+function altroT(metti) {
+  metti(el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Suoni'), el('label', { c: 'riga', style: 'margin:0' }, el('input', { type: 'checkbox', checked: D.suono, onchange: e => { D.suono = e.target.checked; salva(); if (!D.suono) zitto(); } }), 'Squillo e voce nelle scene')),
+    el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'Da dove vengono i consigli'), lista(['Polizia Postale, commissariatodips.it, pagina «Frodi online: phishing, smishing, vishing» dell\'11/04/2024', 'Banca d\'Italia, bancaditalia.it, «Cosa fare se si è stati vittima di truffe o frodi»', 'Garante privacy, «Suggerimenti per creare e gestire password a prova di privacy», 2023', 'NIST, SP 800-63B-4, pages.nist.gov/800-63-4', 'ACN, indicazioni per i dipendenti delle PMI, acn.gov.it']), el('p', { c: 'mut' }, 'Controllate il ' + CONTROLLO + '. Le truffe cambiano, quindi per gli avvisi nuovi guarda il sito della Polizia Postale.')));
+}
+const VOTI = (d, ids, max) => Object.fromEntries(ids.map(x => [x.id, intero(d?.[x.id], 1, max, 0)]).filter(x => x[1]));
+lab({ nome: 'TruffaLab', chiave: 'truffalab.v1', pulisci: d => {
+    const a = d.allena, ok = a && Array.isArray(a.parole) && a.parole.length === 4 && a.parole.every(p => PAROLE.includes(p)) && intero(a.num, 10, 99, 0);
+    return { scene: VOTI(d.scene, SCENE, 3), vf: VOTI(d.vf, MSG, 2), suono: d.suono !== false, allena: ok ? { parole: a.parole.slice(), num: a.num, tec: intero(a.tec, 0, 2, 0), passo: intero(a.passo, 0, 3, 0), dopo: Number.isFinite(a.dopo) && a.dopo > 0 ? Math.min(a.dopo, Date.now() + ATTESE[2]) : 0 } : null };
+  }, altro: altroT, viste: [['scene', 'Scene', vScene], ['messaggi', 'Messaggi', vMessaggi], ['password', 'Password', vPassword], ['aiuto', 'Aiuto', vAiuto], ['scena', '', vScena], ['manda', '', vManda], ['arrivo', '', vArrivo], ['fine', '', vFine], ['msg', '', vMsg], ['indirizzo', '', vIndirizzo], ['come', '', vCome], ['frase', '', vFrase], ['prova', '', vProva], ['allena', '', vAllena], ['oltre', '', vOltre]] });
+function daLink() {
+  const q = /^#m=([a-l]+)$/.exec(location.hash); if (!q) return;
+  const ids = [...new Set(q[1])].slice(0, 3).map(c => SCENE[LETTERE.indexOf(c)].id);
+  history.replaceState(history.state, '', location.pathname + location.search);
+  giro = { ids, i: 0, voti: [] }; vai('arrivo', ids.join());
+}
+addEventListener('hashchange', daLink); daLink();
+</script></body></html>

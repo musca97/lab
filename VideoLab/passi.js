@@ -67,16 +67,19 @@ function passoTitolo(v, metti) {
 }
 
 function passoCopione(v, metti) {
-  const totale = el('div', { c: 'durata', 'aria-live': 'off' });
+  const totale = el('div', { c: 'durata', 'aria-live': 'off' }), avvisi = el('div', { 'aria-live': 'polite' });
   const somma = () => {
-    const p = v.sezioni.reduce((s, x) => s + parole(x.x), 0), g = secondi(v.sezioni[0]?.x || ''); totale.textContent = '';
+    const p = v.sezioni.reduce((s, x) => s + parole(x.x), 0), g = secondi(v.sezioni[0]?.x || ''); totale.textContent = ''; avvisi.textContent = '';
+    const segnaposto = [...new Set(parentesi(v))], riempi = riempitive(v), nRiempi = Object.values(riempi).reduce((a, b) => a + b, 0);
+    if (segnaposto.length) avvisi.append(esito(false, 'Ci sono ancora parentesi nel copione: ' + segnaposto.join(' ') + '. Sostituiscile con le tue parole, o il video le dirà così come sono.'));
     if (!p) return totale.append(el('p', {}, 'Scrivi come parli. Qui vedi quanto dura.'));
-    totale.append(el('p', { c: 'grande' }, el('b', {}, orario(p / D.pam * 60)), ' di video'), el('div', { c: 'linea', 'aria-hidden': 'true' }, v.sezioni.filter(s => parole(s.x)).map(s => el('i', { style: 'flex:' + parole(s.x), title: s.t }))), el('p', {}, p + ' parole a ' + D.pam + ' al minuto. Ogni pezzo della barra è una parte.' + (g > 20 ? ' L\'inizio dura ' + g + ' secondi: prova a stare sotto i 15.' : '')));
+    totale.append(el('p', { c: 'grande' }, el('b', {}, orario(p / D.pam * 60)), ' di video'), el('div', { c: 'linea', 'aria-hidden': 'true' }, v.sezioni.filter(s => parole(s.x)).map(s => el('i', { style: 'flex:' + parole(s.x), title: s.t }))), el('p', {}, p + ' parole a ' + D.pam + ' al minuto. Ogni pezzo della barra è una parte.' + (g > 20 ? ' L\'inizio dura ' + g + ' secondi: prova a stare sotto i 15.' : '')),
+      el('p', { c: 'mut' }, nRiempi ? 'Parole riempitive: ' + nRiempi + ' (' + Object.entries(riempi).map(([w, n]) => w + ' ' + n).join(', ') + '). Se ne togli qualcuna il parlato suona più netto.' : 'Nessuna parola riempitiva («cioè», «tipo», «ehm»…). Bene.'));
   };
   const sposta = (i, d) => { const [s] = v.sezioni.splice(i, 1); v.sezioni.splice(i + d, 0, s); salva(); disegna(); };
-  metti(el('h2', {}, 'Il copione'), totale,
+  metti(el('h2', {}, 'Il copione'), totale, avvisi,
     el('div', { c: 'fila' }, bott('Leggi con il gobbo', () => gobbo(v), 'p'), bott('Copia tutto', () => copia(v.sezioni.filter(s => s.x.trim()).map(s => s.t.toUpperCase() + '\n' + s.x.trim()).join('\n\n'), 'Copione'))),
-    el('details', { c: 'foglio' }, el('summary', { style: 'cursor:pointer;font-weight:600' }, 'Quattro modi per iniziare'), GANCI.map(([n, t]) => el('div', { c: 'esito', style: 'display:block' }, el('b', {}, n), el('p', { style: 'margin:4px 0' }, t), bott('Usa come inizio', () => { const s = v.sezioni[0]; if (!s) return; s.x = s.x.trim() ? t + '\n' + s.x : t; salva(); disegna(); }, 'testo')))),
+    el('details', { c: 'foglio' }, el('summary', { style: 'cursor:pointer;font-weight:600' }, 'Quattro modi per iniziare'), el('p', { c: 'mut' }, 'Le parti tra parentesi quadre le riempi con le tue parole: il controllo sopra ti ricorda quelle che restano.'), GANCI.map(([n, t]) => el('div', { c: 'esito', style: 'display:block' }, el('b', {}, n), el('p', { style: 'margin:4px 0' }, t), bott('Usa come inizio', () => { const s = v.sezioni[0]; if (!s) return; s.x = s.x.trim() ? t + '\n' + s.x : t; salva(); disegna(); }, 'testo')))),
     conAI(v),
     v.sezioni.map((s, i) => {
       const dur = el('span', { c: 'conta' }), conta = () => dur.textContent = parole(s.x) ? orario(secondi(s.x)) : '';
@@ -110,6 +113,7 @@ function passoTesti(v, metti) {
   const vedi = () => {
     const t = descrizione(v); vista.textContent = t || 'La descrizione appare qui.'; conta.textContent = t.length + ' caratteri su 5000'; conta.classList.toggle('no', t.length > 5000);
     err.textContent = ''; const c = controllaCapitoli(v.capitoli); c.err.forEach(x => err.append(esito(false, x))); if (c.n && !c.err.length) err.append(esito(true, c.n + ' capitoli scritti nel modo giusto'));
+    const nh = hashtagDi(v).length; if (nh > HASHTAG_MAX) err.append(esito(false, nh + ' hashtag: oltre ' + HASHTAG_MAX + ' YouTube li ignora. Tienine al massimo ' + HASHTAG_MAX + ', di solito bastano 3 o 4.'));
     const n = v.tag.trim().length; tagC.textContent = n ? n + ' caratteri su 500' : 'Puoi anche lasciarli vuoti. Contano poco, servono più che altro per i nomi che la gente sbaglia a scrivere.'; tagC.classList.toggle('no', n > 500);
   };
   const c = (id, nome, k, extra) => { const x = campo(id, nome, v[k], t => { v[k] = t; vedi(); }, extra); return x; };
@@ -137,5 +141,14 @@ function passoPubblica(v, metti) {
     LISTA.map((t, k) => el('label', { c: 'scelta', style: 'font-weight:500;margin:12px 0' }, el('input', { type: 'checkbox', checked: v.lista[k], onchange: e => { v.lista[k] = e.target.checked; salva(); conta(); } }), t))),
     el('div', {}, el('label', { for: 'pq', style: 'margin-top:0' }, 'Quando esce?'), quando, v.data && el('div', { c: 'fila' }, bott('Mettilo nel calendario', () => calendario(v))),
       el('label', { for: 'pu' }, 'Link del video, quando c\'è'), el('input', { id: 'pu', type: 'url', placeholder: 'https://youtu.be/…', value: v.url, onchange: e => { const u = e.target.value.trim(); if (u && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)) return toast('Incolla un link di YouTube che inizia con https://'); v.url = u; salva(); disegna(); } }),
-      el('div', { c: 'fila' }, bott(v.pubblicato ? 'Non è ancora pubblicato' : 'L\'ho pubblicato', () => { v.pubblicato = !v.pubblicato; salva(); disegna(); toast(v.pubblicato ? 'Fatto. Fra una settimana scrivi com\'è andato in «Risultati».' : 'Rimesso tra quelli da finire.'); }, v.pubblicato ? '' : 'p'), v.url && bott('Copia il messaggio per gli amici', () => copia('È uscito il mio nuovo video: ' + titoloDi(v) + '\n' + v.url, 'Messaggio'))))));
+      el('div', { c: 'fila' }, bott(v.pubblicato ? 'Non è ancora pubblicato' : 'L\'ho pubblicato', () => { v.pubblicato = !v.pubblicato; salva(); disegna(); toast(v.pubblicato ? 'Fatto. Fra una settimana scrivi com\'è andato in «Risultati».' : 'Rimesso tra quelli da finire.'); }, v.pubblicato ? '' : 'p'), v.url && bott('Copia il messaggio per gli amici', () => copia('È uscito il mio nuovo video: ' + titoloDi(v) + '\n' + v.url, 'Messaggio'))))),
+    v.breve ? checklistShort(v) : null);
+}
+/* Lista per gli Short: controlli a parte, salvata nel video (listaShort) */
+function checklistShort(v) {
+  const conto = el('p', { c: 'conta', 'aria-live': 'polite' });
+  const aggiorna = () => conto.textContent = v.listaShort.filter(Boolean).length + ' su ' + LISTA_SHORT.length + ' controlli fatti';
+  aggiorna();
+  return el('div', { c: 'foglio' }, el('h2', {}, 'Controlli per lo Short'), el('p', { c: 'mut' }, 'Lo Short ha regole sue. Le durate ammesse cambiano: controllale in YouTube Studio prima di pubblicare.'), conto,
+    LISTA_SHORT.map((t, k) => el('label', { c: 'scelta', style: 'font-weight:500;margin:12px 0' }, el('input', { type: 'checkbox', checked: v.listaShort[k], onchange: e => { v.listaShort[k] = e.target.checked; salva(); aggiorna(); } }), t)));
 }

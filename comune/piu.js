@@ -56,7 +56,9 @@ const Piu = (() => {
     disegna(); return [z];
   }
   /* riquadro da mettere in «Altro» */
+  const tuttoGratis = () => !accesa() && !P.chiave && !P.offri && Object.values(P.app || {}).every(a => a.tipo === 'gratis');
   function riquadro(n, dopo) {
+    if (tuttoGratis()) return null; // nessuna app si paga: niente riquadro
     stile(); const r = E('section', 'piu'), x = mia(n), cosa = E('ul', '', '', ...['Tutte le app della suite, senza limiti', 'Quattro obiettivi al giorno in OggiLab', 'Dodici settimane di progressi', 'L\'attestato da stampare'].map(t => E('li', '', t)));
     if (x) r.append(E('h2', '', x.cosa === 'SUITE' ? 'Hai tutte le app' : n + ' è tua'), E('p', '', (x.per ? 'Buono di ' + x.per + ', vale ' : 'Vale ') + (x.fino === 'sempre' ? 'per sempre.' : 'fino al ' + dataIt(x.fino) + '.')));
     else if (!accesa()) r.append(E('h2', '', 'Lab Più'), E('p', '', 'Durante la prova è gratis per tutti. Comprende:'), cosa, ...(P.chiave ? [campoCodice(n, () => dopo && dopo())] : []));
@@ -77,7 +79,7 @@ const Piu = (() => {
     await pronto; if (!P.chiave || tipo(n) === 'gratis' || mia(n)) return; stile();
     const s = E('section', 'piu'), c = campoCodice(n, () => { s.replaceChildren(E('h2', '', n + ' è tua'), E('p', '', 'Il buono è attivo su questo dispositivo.')); }); s.style.cssText = 'max-width:560px;margin:24px auto 110px;width:calc(100% - 28px);padding:4px 18px'; s.append(c); document.body.append(s);
   }
-  return { invito, scontoDi, leggi, attiva, regalo: () => regalo, mia: n => !!mia(n), pronto, aperto, riquadro, cancello, tipo, accesa, prezzi: P };
+  return { stile, invito, scontoDi, leggi, attiva, regalo: () => regalo, mia: n => !!mia(n), pronto, aperto, riquadro, cancello, tipo, accesa, prezzi: P };
 })();
 /* Diario comune: quanti minuti al giorno in ogni app. Resta nel browser, serve a OggiLab. */
 const Diario = {

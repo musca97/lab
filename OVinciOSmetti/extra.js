@@ -59,7 +59,7 @@ function mostraAllegato(a) {
 /* ---------- nuova giocata ---------- */
 function vistaNuova(metti) {
   const g = modifica ? D.giocate.find(x => x.id === modifica) : null, pre = g || bozza || {};
-  let eventi = g ? g.eventi.map(v => ({ ...v })) : [], allegati = g ? [...g.allegati] : [], estrazione = g ? g.estrazione : null, quotaLetta = null;
+  let eventi = (pre.eventi || []).map(v => ({ ...v })), allegati = g ? [...g.allegati] : [], estrazione = g ? g.estrazione : null, quotaLetta = null;
   const locale = t => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const inE = (id, v) => el('input', { id, inputmode: 'decimal', autocomplete: 'off', placeholder: '0,00', value: v === undefined ? null : (v / 100).toFixed(2).replace('.', ',') });
   const messo = inE('messo', pre.messo), ripreso = inE('ripreso', g ? g.ripreso : undefined);

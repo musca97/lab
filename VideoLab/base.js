@@ -23,11 +23,14 @@ const G = 864e5;
 /* ---------- forma dei dati ---------- */
 const PASSI = ['Idea', 'Titolo', 'Copertina', 'Copione', 'Testi', 'Pubblica'];
 const LISTA = ['Nel video c\'è quello che dicono titolo e copertina', 'Ho riguardato i primi 30 secondi', 'L\'audio si sente bene in cuffia', 'I capitoli hanno i tempi veri del montaggio', 'Ho controllato i sottotitoli', 'Musica e immagini le posso usare', 'Se c\'è una pubblicità l\'ho dichiarata', 'Ho messo una schermata finale con un altro video'];
+const LISTA_SHORT = ['Il video è verticale e si guarda bene sul telefono', 'Il primo secondo dice già di cosa si parla', 'Si capisce anche senza audio, con il testo sullo schermo', 'Il titolo è breve e la parte forte è all\'inizio', 'Niente bordi neri e niente parti tagliate ai lati', 'La fine invita a guardare il prossimo video'];
+const RIEMPITIVE = ['cioè', 'tipo', 'ehm', 'allora', 'insomma', 'diciamo', 'praticamente'];   // parole che si dicono senza pensare
+const PAROLE_VUOTE = new Set('come con che per una uno del della dei delle nel nella sul sulla non più anche ancora tutto senza questo questa sono hai fare sei dopo prima dalla dallo alla allo nei sui quando perché cosa quel quella ecco molto sempre ogni tutti tutte loro noi voi mio mia tuo tua suo sua ogni dove quindi essere'.split(' '));
 const txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
 const num = (x, max = 1e12) => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= max ? x : null;
 const IMM_OK = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const sezioniBase = () => [['Inizio', ''], ['Cosa vedrai', ''], ['Punto 1', ''], ['Punto 2', ''], ['Punto 3', ''], ['Chiusura', '']].map(([t, x]) => ({ t, x }));
-const nuovoVideo = nome => ({ id: nuovoId(), nome: nome || '', creato: Date.now(), breve: false, idea: { chi: '', problema: '', promessa: '', voti: [0, 0, 0, 0] }, titoli: ['', '', ''], scelto: 0, copertine: [], sezioni: sezioniBase(), capitoli: '', intro: '', link: '', hashtag: '', tag: '', data: '', lista: LISTA.map(() => false), url: '', pubblicato: false, ris: { views: null, imp: null, ctr: null, ret: null, isc: null }, esempio: false });
+const nuovoVideo = nome => ({ id: nuovoId(), nome: nome || '', creato: Date.now(), breve: false, listaShort: LISTA_SHORT.map(() => false), idea: { chi: '', problema: '', promessa: '', voti: [0, 0, 0, 0] }, titoli: ['', '', ''], scelto: 0, copertine: [], sezioni: sezioniBase(), capitoli: '', intro: '', link: '', hashtag: '', tag: '', data: '', lista: LISTA.map(() => false), url: '', pubblicato: false, ris: { views: null, imp: null, ctr: null, ret: null, isc: null }, esempio: false });
 function pulisciVideo(v) {
   if (!v || typeof v !== 'object') return null;
   const n = nuovoVideo(), i = v.idea || {}, r = v.ris || {};
@@ -39,7 +42,7 @@ function pulisciVideo(v) {
   if (Array.isArray(v.sezioni)) n.sezioni = v.sezioni.filter(s => s && typeof s === 'object').slice(0, 40).map(s => ({ t: txt(s.t, 80), x: txt(s.x, 20000) }));
   ['capitoli', 'intro', 'link', 'tag'].forEach(k => n[k] = txt(v[k], 6000)); n.hashtag = txt(v.hashtag, 300);
   n.data = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v.data) ? v.data : ''; n.url = /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(v.url) ? txt(v.url, 300) : '';
-  n.lista = LISTA.map((_, k) => Array.isArray(v.lista) && v.lista[k] === true); n.pubblicato = v.pubblicato === true;
+  n.lista = LISTA.map((_, k) => Array.isArray(v.lista) && v.lista[k] === true); n.listaShort = LISTA_SHORT.map((_, k) => Array.isArray(v.listaShort) && v.listaShort[k] === true); n.pubblicato = v.pubblicato === true;
   n.ris = { views: num(r.views), imp: num(r.imp), ctr: num(r.ctr, 100), ret: num(r.ret, 1000), isc: num(r.isc) };
   return n;
 }
@@ -93,8 +96,11 @@ function controllaCapitoli(testo) {
 }
 const titoloDi = v => v.titoli[v.scelto].trim() || v.titoli.find(t => t.trim()) || v.nome || v.idea.promessa || 'Video senza titolo';
 const hashtagDi = v => [...new Set(v.hashtag.split(/[\s,]+/).map(h => h.replace(/[^\p{L}\p{N}_]/gu, '')).filter(Boolean))].map(h => '#' + h);
+const HASHTAG_MAX = 60;                                   // oltre questo numero YouTube ignora gli hashtag (README)
+const parentesi = v => v.sezioni.flatMap(s => s.x.match(/\[[^\[\]\n]*\]/g) || []);   // segnaposto [tempo] ancora da riempire
+const riempitive = v => { const t = v.sezioni.map(s => ' ' + s.x.toLowerCase() + ' ').join(' '), conta = {}; RIEMPITIVE.forEach(w => { const n = t.split(new RegExp('(?<=[^\\p{L}])' + w + '(?=[^\\p{L}])', 'u')).length - 1; if (n) conta[w] = n; }); return conta; };
 const descrizione = v => [v.intro.trim(), v.capitoli.trim() && 'Capitoli\n' + v.capitoli.trim(), v.link.trim(), hashtagDi(v).join(' ')].filter(Boolean).join('\n\n');
-const fatti = v => [!!v.idea.promessa.trim() && v.idea.voti.every(Boolean), !!v.titoli[v.scelto].trim() && v.titoli[v.scelto].trim().length <= 100, v.copertine.length > 0 || v.breve, v.sezioni.reduce((s, x) => s + parole(x.x), 0) >= 30, !!v.intro.trim() && descrizione(v).length <= 5000 && !controllaCapitoli(v.capitoli).err.length, v.pubblicato];
+const fatti = v => [!!v.idea.promessa.trim() && v.idea.voti.every(Boolean), !!v.titoli[v.scelto].trim() && v.titoli[v.scelto].trim().length <= 100, v.copertine.length > 0 || v.breve, v.sezioni.reduce((s, x) => s + parole(x.x), 0) >= 30 && !parentesi(v).length, !!v.intro.trim() && descrizione(v).length <= 5000 && !controllaCapitoli(v.capitoli).err.length && hashtagDi(v).length <= HASHTAG_MAX, v.pubblicato];
 const pesoImmagini = () => D.video.reduce((s, v) => s + v.copertine.reduce((t, c) => t + c.length, 0), 0);
 async function copia(t, cosa) {
   try { await navigator.clipboard.writeText(t); }

@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CodiceLab</title>
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="CodiceLab"><meta property="og:description" content="Scrivi i primi programmi anche se non l’hai mai fatto."><meta property="og:url" content="https://musca97.github.io/lab/CodiceLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/CodiceLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../comune/codice-192.png">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; connect-src https://*.supabase.co">
 <meta name="description" content="Impara a programmare partendo da zero, in JavaScript."><meta name="theme-color" content="#173a63"><link rel="icon" href="../comune/codice.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
 <style>
 :root{--fondo:#fbfdff;--quadri:#cfe2f3;--foglio:#fff;--ink:#14233b;--mut:#4c5d78;--riga:#b5cde4;--forte:#173a63;--sulforte:#fff;--accento:#c8252c;--rosso:#b81d24;--testa:#173a63;--sutesta:#fff;--tit:"Century Gothic","Trebuchet MS",system-ui,sans-serif;--r:6px;--largo:1080px}
@@ -28,31 +28,55 @@ textarea.codice{font:16px/1.6 Consolas,"Cascadia Mono",Menlo,monospace;tab-size:
 .voto button{font-family:system-ui,"Segoe UI",sans-serif}.lez.ora{background:var(--forte);color:var(--sulforte);border-color:var(--forte)}.lez.ora .n{border-color:currentColor}
 @media(max-width:560px){.foglio.tocca>h2{margin:0 -14px 14px;padding:12px 14px}}
 @media(min-width:760px){.lezioni{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lezioni .lez{margin:0;min-height:68px}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/lab.js"></script><script>
+#nav button{white-space:nowrap}@media(max-width:400px){#nav button{font-size:.86rem;padding:0 2px}}
+.lento{border:3px solid var(--forte);border-radius:var(--r);padding:12px;margin:12px 0;background:var(--foglio)}.lento:empty{display:none}.lento h3{margin:4px 0 8px;font-size:1.15rem}
+.lento .lati{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:720px){.lento .lati{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.listato{list-style:none;margin:0;padding:6px 0;background:#0b1c3d;color:#fff;border-radius:var(--r);font:14px/1.7 Consolas,Menlo,monospace;max-height:320px;overflow:auto;position:relative}
+.listato li{display:grid;grid-template-columns:2.6em minmax(0,1fr);white-space:pre-wrap;overflow-wrap:anywhere;padding-right:8px}.listato i{font-style:normal;color:#9db2da;text-align:right;padding-right:.7em}.listato li.ora{background:#ffd84d;color:#14233b}.listato li.ora i{color:#14233b}.listato li.rotta{background:#8c1f24;color:#fff}
+.scatole{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-width:0}.scatola{border:2px solid var(--mut);border-radius:6px;min-width:76px;max-width:100%;font:15px/1.5 Consolas,Menlo,monospace;overflow-wrap:anywhere}.scatola b{display:block;background:var(--forte);color:var(--sulforte);padding:1px 8px}.scatola>span{display:block;padding:4px 8px}.scatola.nuova{border-color:#e0a100;box-shadow:0 0 0 3px #ffd84d}.scatola.nuova b{background:#ffd84d;color:#14233b}
+.cassetti{display:flex;flex-wrap:wrap;gap:4px;padding:6px}.cassetti span{border:1px solid var(--mut);border-radius:4px;padding:0 6px;text-align:center}.cassetti small{display:block;color:var(--mut);font-size:.72rem}
+.comandi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.comandi select{width:auto;flex:1 1 120px}.lento input[type=range]{width:100%}
+.foglio-disegno{display:block;width:100%;max-width:450px;height:auto;background:#fff;border:2px solid var(--mut);border-radius:var(--r);margin:10px 0}
+.voce{margin:0 0 10px}.voce h2{margin:0 0 4px;font-size:1.15rem}.voce pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Consolas,Menlo,monospace}
+.invito{background:#ffd84d;color:#14233b;border-radius:var(--r);padding:16px;margin:16px 0}.invito h2{margin:0 0 6px}.invito button{background:#14233b;color:#fff;border-color:#14233b}.invito :focus-visible{outline-color:#14233b}
+.attestato{background:#fffdf5;color:#14233b;border:10px double #1f4fae;padding:28px 16px;text-align:center;margin:16px 0;overflow-wrap:anywhere}.attestato h2{font-size:clamp(1.8rem,8vw,2.8rem);margin:0 0 12px}.attestato strong{display:block;font:700 clamp(1.6rem,7vw,2.4rem)/1.2 var(--tit);border-bottom:2px solid #14233b;margin:8px auto 14px;max-width:460px}.attestato p{margin:0 auto 10px}
+@media print{#testa,#toast,.nonstampa{display:none!important}body{background:#fff!important}.attestato{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 /* ---- il banco di prova: gira in un Web Worker, senza rete ---- */
 function banco() {
   const manda = self.postMessage.bind(self);
   for (const k of ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebTransport', 'EventSource', 'importScripts', 'indexedDB', 'caches', 'Worker', 'SharedWorker', 'BroadcastChannel']) try { Object.defineProperty(self, k, { value: undefined }); } catch { }
-  const STOP = {}, TROPPE = {}, vero = Math.random;
+  const STOP = {}, TROPPE = {}, TANTI = {}, vero = Math.random;
   const mostra = v => { if (typeof v === 'string') return v; if (typeof v === 'function') return '(una funzione)'; try { if (v && typeof v === 'object') return JSON.stringify(v).replace(/,/g, ', '); } catch { } return String(v); };
+  /* la foto di una scatola: un valore, un elenco a cassetti o un oggetto */
+  const corto = v => (typeof v === 'string' ? '"' + v.slice(0, 80) + '"' : mostra(v).slice(0, 120));
+  const foto = v => Array.isArray(v) ? { l: v.slice(0, 30).map(corto), n: v.length } : v && typeof v === 'object' ? { o: Object.keys(v).slice(0, 20).map(k => [k, corto(v[k])]) } : { s: corto(v) };
   const linea = e => { const m = /(?:<anonymous>|Function):(\d+):\d+/.exec(e && e.stack || ''); return m ? +m[1] : 0; };
   function uno(codice, c) {
-    let righe = [], serve = null, i = 0, errore = null, s = c.seme || 1;
+    let righe = [], serve = null, i = 0, errore = null, s = c.seme || 1, disegni = [], passi = [], troppiPassi = false;
     Math.random = c.segreto ? () => (c.segreto - .5) / 100 : () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = (t + Math.imul(t ^ t >>> 7, 61 | t)) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     const scrivi = (...a) => { if (serve !== null) return; if (righe.length >= 200) throw TROPPE; righe.push({ t: a.map(mostra).join(' ').slice(0, 500) }); };
     const chiedi = q => { if (serve !== null) throw STOP; const d = q === undefined ? '' : mostra(q); if (i < c.risposte.length) { const r = c.risposte[i++]; righe.push({ t: (d ? d + ' ' : '') + '» ' + r, e: 1 }); return r; } serve = d; throw STOP; };
     const aCaso = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a, segna = () => { righe = []; };
-    const dati = JSON.parse(JSON.stringify(c.dati || {})), nomi = ['scrivi', 'chiedi', 'numeroACaso', '__segna', 'console', ...Object.keys(dati)];
+    const forma = (k, quanti) => (...a) => { if (serve !== null) return; if (disegni.length >= 300) throw TROPPE; disegni.push({ k, n: Array.from({ length: quanti }, (_, j) => Number(a[j]) || 0), c: String(a[quanti] === undefined ? '' : a[quanti]).slice(0, 20) }); };
+    const passo = (riga, dove, leggi, etichette) => {
+      if (serve !== null) return; if (passi.length >= 400) throw TANTI;
+      const v = []; (etichette ? etichette.split(',') : []).forEach((n, j) => { try { const x = leggi[j](); if (typeof x !== 'function') v.push([n, foto(x)]); } catch { } });
+      passi.push({ r: riga, f: dove, v, o: righe.length, d: disegni.length });
+    };
+    const forme = [['cerchio', forma('c', 3)], ['rettangolo', forma('r', 4)], ['linea', forma('l', 4)]].filter(([n]) => !new RegExp('\\b(let|const)\\s+' + n + '\\b').test(codice));
+    const dati = JSON.parse(JSON.stringify(c.dati || {})), nomi = ['scrivi', 'chiedi', 'numeroACaso', '__segna', 'console', '__p', ...forme.map(f => f[0]), ...Object.keys(dati)];
     let base = 3;
     try { new Function(...nomi, "'use strict';\nthrow new Error()")(); } catch (e) { base = linea(e); }
-    try { new Function(...nomi, "'use strict';\n" + codice + '\n;' + (c.dopo || ''))(scrivi, chiedi, aCaso, segna, { log: scrivi, error: scrivi, warn: scrivi, info: scrivi }, ...Object.values(dati)); }
+    try { new Function(...nomi, "'use strict';\n" + codice + '\n;' + (c.dopo || ''))(scrivi, chiedi, aCaso, segna, { log: scrivi, error: scrivi, warn: scrivi, info: scrivi }, passo, ...forme.map(f => f[1]), ...Object.values(dati)); }
     catch (e) {
       if (e === TROPPE) errore = { n: 'Troppe', m: '' };
+      else if (e === TANTI) troppiPassi = true;
       else if (e !== STOP) { const r = linea(e) - base + 1; errore = { n: e && e.name || 'Errore', m: String(e && e.message || e).slice(0, 300), riga: r >= 1 && r <= codice.split('\n').length ? r : 0 }; }
     }
     Math.random = vero;
-    return { righe, serve, errore };
+    return { righe, serve, errore, disegni, passi, troppiPassi };
   }
   self.onmessage = e => manda(e.data.casi.map(c => uno(e.data.codice, c)));
 }
@@ -71,8 +95,8 @@ async function esegui(codice, casi) {
     let w; const fine = r => { clearTimeout(t); w?.terminate(); ok(r); }, t = setTimeout(() => fine({ lento: true }), 2000);
     try { w = new Worker(BANCO); w.onmessage = e => fine(e.data); w.onerror = e => { e.preventDefault(); fine({ rotto: true }); }; w.postMessage({ codice, casi }); } catch { fine({ rotto: true }); }
   });
-  if (ris.lento) return casi.map(() => ({ righe: [], errore: { n: 'Lento', m: '' } }));
-  if (ris.rotto) return casi.map(() => ({ righe: [], errore: { n: 'Rotto', m: '' } }));
+  if (ris.lento) return casi.map(() => ({ righe: [], disegni: [], passi: [], errore: { n: 'Lento', m: '' } }));
+  if (ris.rotto) return casi.map(() => ({ righe: [], disegni: [], passi: [], errore: { n: 'Rotto', m: '' } }));
   const s = ris.find(r => r.errore?.n === 'SyntaxError');
   if (s) {
     s.errore.riga = await cercaRiga(codice, Object.keys(casi[0].dati || {}));
@@ -94,7 +118,13 @@ const TRADUCI = [
   [/Assignment to constant/, () => 'Una scatola creata con const non si può cambiare. Usa let.'],
   [/Cannot (read|set) properties of (undefined|null)/, () => 'Cerchi qualcosa dentro una scatola vuota. Controlla il numero della posizione nella lista.'],
   [/Invalid left-hand side/, () => 'A sinistra di = ci va il nome di una scatola. Per fare un confronto si usa ===.'],
-  [/Maximum call stack/, () => 'Una funzione chiama se stessa senza fermarsi mai.']];
+  [/Maximum call stack/, () => 'Una funzione chiama se stessa senza fermarsi mai.'],
+  [/Illegal return/, () => 'return va usato solo dentro una funzione. Controlla le graffe { }.'],
+  [/Illegal (break|continue)/, () => 'break e continue vanno solo dentro un ciclo for o while.'],
+  [/Missing initializer in const/, () => 'Con const devi mettere subito un valore, per esempio const x = 5.'],
+  [/(.+) is not iterable/, x => '«' + x + '» non è un elenco, quindi non si può scorrere con for of.'],
+  [/Unexpected (strict mode )?reserved word|Unexpected strict mode/, () => 'Hai usato come nome una parola che JavaScript tiene per sé. Cambia nome.'],
+  [/Invalid array length/, () => 'Un elenco non può avere una lunghezza negativa o enorme.']];
 function spiega(e) {
   if (e.n === 'Lento') return 'Il programma non finisce mai: l\'ho fermato dopo 2 secondi. Controlla il for o il while: la condizione deve diventare falsa, prima o poi.';
   if (e.n === 'Troppe') return 'Più di 200 righe scritte: l\'ho fermato. Forse un ciclo non si ferma.';
@@ -127,21 +157,194 @@ const L = [
     es: 'let frutta = ["mela", "pera"];\nfrutta.push("uva");\nfor (let i = 0; i < frutta.length; i++) {\n  scrivi(frutta[i]);\n}\nscrivi("Sono " + frutta.length);', q: 'La lista voti è già pronta. Scrivi una volta sola, alla fine, la somma di tutti i voti.', da: 'let somma = 0;\n// voti esiste già\n', dati: { voti: [6, 7, 8] }, a: ['Passa la lista con un for e aggiungi ogni voto alla scatola somma. Scrivi il risultato dopo il ciclo.', 'Dentro il ciclo: somma = somma + voti[i];'], sol: 'let somma = 0;\nfor (let i = 0; i < voti.length; i++) {\n  somma = somma + voti[i];\n}\nscrivi(somma);', casi: [[6, 7, 8], [10], [4, 4, 4, 4], [], [1, 2, 3, 4, 5, 6]].map(v => ({ dati: { voti: v } })), ok: (u, c) => u.length === 1 && numeri(u[0]).includes(c.dati.voti.reduce((a, b) => a + b, 0)) },
   { id: 'funzioni', t: 'Le funzioni', s: ['Una funzione è una ricetta con un nome: la scrivi una volta, dopo la parola function, e la usi quando vuoi.', 'Tra parentesi ci sono gli ingredienti. return è il piatto che ti consegna.', 'return ti dà il risultato ma non lo fa vedere. Per vederlo serve scrivi.'],
     es: 'function saluta(chi) {\n  return "Ciao " + chi + "!";\n}\nscrivi(saluta("Anna"));\nscrivi(saluta("Luca"));', q: 'Completa la funzione doppio(n), che con return restituisce il doppio del numero che riceve. Deve andare bene con tutti i numeri. La riga con scrivi c\'è già.', da: 'function doppio(n) {\n  // completa qui\n}\n\nscrivi(doppio(4));', a: ['Dentro le graffe serve la parola return.', 'Il doppio di n è n * 2.'], sol: 'function doppio(n) {\n  return n * 2;\n}\n\nscrivi(doppio(4));', casi: [7, 0, -3, 50].map(n => ({ n, dopo: '__segna(); scrivi(doppio(' + n + '));' })), ok: (u, c) => uguali(u, [String(c.n * 2)]) },
+  { id: 'ritorno', t: 'Funzioni che rispondono', s: ['Quello che una funzione restituisce con return lo puoi mettere in una scatola o usare in un altro conto.', 'Una funzione può ricevere più ingredienti, separati da virgole.', 'Appena arriva a return la funzione finisce, e le righe sotto non le legge più.'],
+    es: 'function somma(a, b) {\n  return a + b;\n}\nlet primo = somma(2, 3);\nlet secondo = somma(primo, 10);\nscrivi(secondo);', q: 'Completa la funzione conto(prezzo, quanti). Restituisce prezzo per quanti, ma se il totale supera 20 toglie 2 euro di sconto.', da: 'function conto(prezzo, quanti) {\n  // completa qui\n}\n\nscrivi(conto(3, 4));', a: ['Calcola prima il totale in una scatola, poi controllalo con un if.', 'if (totale > 20) { return totale - 2; } e dopo l\'if un altro return.'], sol: 'function conto(prezzo, quanti) {\n  let totale = prezzo * quanti;\n  if (totale > 20) {\n    return totale - 2;\n  }\n  return totale;\n}\n\nscrivi(conto(3, 4));', casi: [[3, 4], [10, 3], [10, 2], [25, 1]].map(([a, b]) => ({ a, b, prova: 'conto(' + a + ', ' + b + ')', dopo: '__segna(); scrivi(conto(' + a + ', ' + b + '));' })), ok: (u, c) => uguali(u, [String(c.a * c.b > 20 ? c.a * c.b - 2 : c.a * c.b)]) },
+  { id: 'metodi', t: 'Comandi per gli elenchi', s: ['Gli elenchi sanno fare diverse cose da soli. Il comando si scrive dopo il punto.', 'lista.includes("x") risponde true (vero) o false (falso). lista.indexOf("x") dice in che posto sta, contando da 0.', 'lista.join(", ") unisce tutto in un testo, lista.pop() toglie l\'ultimo e te lo dà.'],
+    es: 'let amici = ["Ada", "Leo"];\namici.push("Mia");\nscrivi(amici.join(", "));\nscrivi(amici.includes("Leo"));\nscrivi(amici.indexOf("Mia"));\nlet ultimo = amici.pop();\nscrivi("Ho tolto " + ultimo);', q: 'La lista invitati è pronta. Se il nome chiesto c\'è già scrivi C\'è già, altrimenti aggiungilo e scrivi Aggiunto. Alla fine scrivi tutti gli invitati su una riga, con join.', da: 'let nome = chiedi("Chi invito?");\n// invitati esiste già\n', dati: { invitati: ['Ada', 'Leo'] }, a: ['Ti serve un if con invitati.includes(nome).', 'Nella parte else usa invitati.push(nome). Dopo l\'if: scrivi(invitati.join(", "));'], sol: 'let nome = chiedi("Chi invito?");\nif (invitati.includes(nome)) {\n  scrivi("C\'è già");\n} else {\n  invitati.push(nome);\n  scrivi("Aggiunto");\n}\nscrivi(invitati.join(", "));', casi: [['Mia', ['Ada', 'Leo']], ['Leo', ['Ada', 'Leo']], ['Ada', ['Ugo', 'Ada', 'Bea']], ['Zoe', []]].map(([r, l]) => ({ risposte: [r], dati: { invitati: l } })), ok: (u, c) => { const n = c.risposte[0], l = c.dati.invitati, c2 = l.includes(n); return uguali(linee(u), [c2 ? 'C\'è già' : 'Aggiunto', (c2 ? l : [...l, n]).join(', ')].map(norm)); } },
+  { id: 'oggetti', t: 'Gli oggetti', s: ['Un oggetto è come una scheda con più voci, e ogni voce ha il suo nome.', 'Si scrive tra graffe: { nome: "Pepe", anni: 3 }. Per leggere una voce si usa il punto, come gatto.nome.', 'Una voce si può anche cambiare: gatto.anni = 4;'],
+    es: 'let gatto = { nome: "Pepe", anni: 3 };\nscrivi(gatto.nome + " ha " + gatto.anni + " anni");\ngatto.anni = gatto.anni + 1;\nscrivi("Dopo il compleanno: " + gatto.anni);', q: 'La scheda libro è pronta, con titolo, pagine e lette. Scrivi per esempio Pinocchio: mancano 75 pagine. Se non ne manca nessuna scrivi Pinocchio: finito.', da: '// libro esiste già\n', dati: { libro: { titolo: 'Pinocchio', pagine: 120, lette: 45 } }, a: ['Le pagine che mancano sono libro.pagine - libro.lette.', 'Salva il risultato in una scatola e controlla con if se è === 0.'], sol: 'let mancano = libro.pagine - libro.lette;\nif (mancano === 0) {\n  scrivi(libro.titolo + ": finito");\n} else {\n  scrivi(libro.titolo + ": mancano " + mancano + " pagine");\n}', casi: [['Pinocchio', 120, 45], ['Cuore', 200, 200], ['Zanna Bianca', 90, 1]].map(([titolo, pagine, lette]) => ({ dati: { libro: { titolo, pagine, lette } } })), ok: (u, c) => { const l = c.dati.libro, m = l.pagine - l.lette; return uguali(linee(u), [norm(l.titolo + (m ? ': mancano ' + m + ' pagine' : ': finito'))]); } },
+  { id: 'schede', t: 'Un elenco di oggetti', s: ['Metti insieme le due cose: un elenco dove in ogni cassetto c\'è una scheda.', 'spesa[0].cosa vuol dire «la voce cosa della prima scheda».', 'Con un for le passi tutte, una alla volta.'],
+    es: 'let spesa = [\n  { cosa: "pane", euro: 2 },\n  { cosa: "latte", euro: 1 }\n];\nfor (let i = 0; i < spesa.length; i++) {\n  scrivi(spesa[i].cosa + ": " + spesa[i].euro + " euro");\n}', q: 'La lista giocatori è pronta, ogni scheda ha nome e punti. Scrivi solo il nome di chi ha più punti.', da: 'let migliore = giocatori[0];\n// giocatori esiste già\n', dati: { giocatori: [{ nome: 'Ada', punti: 12 }, { nome: 'Leo', punti: 30 }, { nome: 'Mia', punti: 21 }] }, a: ['Passa l\'elenco con un for. Se la scheda ha più punti di migliore, diventa lei la migliore.', 'if (giocatori[i].punti > migliore.punti) { migliore = giocatori[i]; } e dopo il ciclo scrivi(migliore.nome);'], sol: 'let migliore = giocatori[0];\nfor (let i = 1; i < giocatori.length; i++) {\n  if (giocatori[i].punti > migliore.punti) {\n    migliore = giocatori[i];\n  }\n}\nscrivi(migliore.nome);', casi: [[['Ada', 12], ['Leo', 30], ['Mia', 21]], [['Ugo', 50], ['Bea', 3]], [['Pia', 1], ['Tom', 2], ['Gio', 9]]].map(v => ({ dati: { giocatori: v.map(([nome, punti]) => ({ nome, punti })) } })), ok: (u, c) => uguali(linee(u), [norm(c.dati.giocatori.reduce((a, b) => b.punti > a.punti ? b : a).nome)]) },
+  { id: 'annidati', t: 'Cicli dentro cicli', s: ['Un ciclo può stare dentro un altro, come le righe e le colonne di una tabella.', 'Per ogni giro di quello fuori, quello dentro fa tutti i suoi giri.', 'Usa due nomi diversi per contare, per esempio riga e colonna. Al rallentatore si vede bene chi gira e quando.'],
+    es: 'for (let riga = 1; riga <= 3; riga++) {\n  let testo = "";\n  for (let colonna = 1; colonna <= riga; colonna++) {\n    testo = testo + "*";\n  }\n  scrivi(testo);\n}', q: 'Chiedi un numero e disegna un quadrato di # grande così. Con 3 sono tre righe, ognuna con ###.', da: 'let n = Number(chiedi("Quanto è grande?"));\n', a: ['Il ciclo fuori fa n righe, quello dentro costruisce una riga lunga n.', 'Crea let testo = ""; dentro il primo ciclo, riempila con il secondo e scrivila prima di chiudere il primo.'], sol: 'let n = Number(chiedi("Quanto è grande?"));\nfor (let riga = 1; riga <= n; riga++) {\n  let testo = "";\n  for (let colonna = 1; colonna <= n; colonna++) {\n    testo = testo + "#";\n  }\n  scrivi(testo);\n}', casi: ['3', '1', '5'].map(x => ({ risposte: [x] })), ok: (u, c) => uguali(u.join('\n').trim().split('\n').map(x => x.trim()), Array(+c.risposte[0]).fill('#'.repeat(+c.risposte[0]))) },
   { id: 'errore', t: 'Cercare un errore', s: ['Sbagliare è normale. Chi programma passa un sacco di tempo a cercare errori.', 'Esegui, leggi il messaggio e vai alla riga che ti dice. Correggi una cosa sola, poi riprova.', 'Se non ci sono messaggi ma il risultato è sbagliato, segui i conti riga per riga.'],
     es: '// Qui manca qualcosa: premi Esegui e leggi il messaggio\nlet nome = "Ada";\nscrivi("Ciao " + nome;', q: 'Questo programma somma la spesa e ha tre errori. La lista prezzi è già pronta. Trovali e correggili.', da: 'let totale = 0;\nfor (let i = 1; i < prezzi.length; i++) {\n  totale = totale + prezzi[i];\n}\nif (totale > 10) {\n  scrivi("Spesa grande: " + total);\n} else {\n  scrivi("Spesa piccola: " + totale;\n}', dati: { prezzi: [2, 5, 3] }, a: ['Premi Esegui, leggi il messaggio, correggi e riprova. In un punto manca una parentesi, in un altro a un nome manca una lettera.', 'Il terzo errore non dà messaggi: il primo posto di una lista è il numero 0.'], sol: 'let totale = 0;\nfor (let i = 0; i < prezzi.length; i++) {\n  totale = totale + prezzi[i];\n}\nif (totale > 10) {\n  scrivi("Spesa grande: " + totale);\n} else {\n  scrivi("Spesa piccola: " + totale);\n}', casi: [[2, 5, 3], [8, 4], [1], [20, 1, 1]].map(v => ({ dati: { prezzi: v } })), ok: (u, c) => { const t = c.dati.prezzi.reduce((a, b) => a + b, 0); return uguali(linee(u), ['spesa ' + (t > 10 ? 'grande' : 'piccola') + ' ' + t]); } },
+  { id: 'detective', t: 'Trovare gli errori nascosti', s: ['Gli errori più noiosi non danno messaggi. Il programma gira, ma il risultato è sbagliato.', 'Prova con numeri piccoli e guarda al rallentatore dove una scatola prende un valore che non ti aspetti.', 'Qui sotto NaN vuol dire «non è un numero»: il conto ha pescato un cassetto che non esiste.'],
+    es: 'let voti = [6, 8, 10];\nlet somma = 0;\nfor (let i = 0; i <= voti.length; i++) {\n  somma = somma + voti[i];\n}\nscrivi(somma / voti.length);', q: 'La funzione maggiore(lista) dovrebbe restituire il numero più grande, ma sbaglia. Sistemala: deve andare anche con i numeri sotto zero.', da: 'function maggiore(lista) {\n  let top = 0;\n  for (let i = 1; i < lista.length; i++) {\n    if (lista[i] < top) {\n      top = lista[i];\n    }\n  }\n  return top;\n}\n\nscrivi(maggiore([4, 9, 2]));', a: ['Guarda il segno del confronto: cerchi il più grande.', 'Gli errori sono due o tre. Parti da top = lista[0], così va bene anche con i negativi.'], sol: 'function maggiore(lista) {\n  let top = lista[0];\n  for (let i = 1; i < lista.length; i++) {\n    if (lista[i] > top) {\n      top = lista[i];\n    }\n  }\n  return top;\n}\n\nscrivi(maggiore([4, 9, 2]));', casi: [[4, 9, 2], [12, 3, 5], [-5, -2, -9], [7]].map(v => ({ v, prova: 'maggiore(' + JSON.stringify(v) + ')', dopo: '__segna(); scrivi(maggiore(' + JSON.stringify(v) + '));' })), ok: (u, c) => uguali(u, [String(Math.max(...c.v))]) },
   { id: 'indovina', t: 'Progetto: indovina il numero', s: ['Con quello che hai imparato puoi già fare un gioco.', 'numeroACaso(1, 100) pesca un numero, come dal sacchetto della tombola.', 'while vuol dire «finché»: ripete quello che sta tra le graffe finché la condizione è vera.'],
     es: 'let risposta = "";\nwhile (risposta !== "basta") {\n  risposta = chiedi("Scrivi basta per uscire");\n}\nscrivi("Uscito!");', q: 'Nella scatola segreto c\'è già un numero da 1 a 100. Il programma deve continuare a chiedere finché non lo indovini: ogni volta scrive Troppo alto o Troppo basso, alla fine Indovinato.', da: 'let segreto = numeroACaso(1, 100);\nlet tentativo = 0;\n', a: ['Un while che va avanti finché tentativo !== segreto. La domanda sta dentro il ciclo.', 'Dentro: tentativo = Number(chiedi("Numero?")); poi if / else if / else con i tre messaggi.'], sol: 'let segreto = numeroACaso(1, 100);\nlet tentativo = 0;\nwhile (tentativo !== segreto) {\n  tentativo = Number(chiedi("Che numero è?"));\n  if (tentativo > segreto) {\n    scrivi("Troppo alto");\n  } else if (tentativo < segreto) {\n    scrivi("Troppo basso");\n  } else {\n    scrivi("Indovinato");\n  }\n}',
     casi: [{ segreto: 42, risposte: ['50', '25', '42'] }, { segreto: 7, risposte: ['7'] }, { segreto: 90, risposte: ['10', '99', '89', '90'] }, { segreto: 9, risposte: ['10', '9'] }], ok: (u, c) => uguali(linee(u).map(x => /troppo alto/.test(x) ? 'a' : /troppo basso/.test(x) ? 'b' : /indovinato/.test(x) ? 'ok' : '').filter(Boolean), c.risposte.map(r => +r > c.segreto ? 'a' : +r < c.segreto ? 'b' : 'ok')) },
-  { id: 'spesa', t: 'Progetto: lista della spesa', s: ['È l\'ultima lezione, e il programma che fai ti può servire davvero.', 'Parti da una lista vuota [] e riempila con push, come un carrello.', 'La parola fine dice che hai finito: non va messa nel carrello.'],
+  { id: 'spesa', t: 'Progetto: lista della spesa', s: ['Qui metti insieme elenchi e cicli, e il programma che fai ti può servire davvero.', 'Parti da una lista vuota [] e riempila con push, come un carrello.', 'La parola fine dice che hai finito: non va messa nel carrello.'],
     es: 'let carrello = [];\ncarrello.push("pane");\ncarrello.push("latte");\nscrivi(carrello);\nscrivi(carrello.length);', q: 'Chiedi una cosa alla volta finché la risposta è fine. Poi scrivi quante sono (per esempio: Hai 2 cose) e sotto le cose, una per riga, senza altre parole.', da: 'let lista = [];\nlet cosa = chiedi("Cosa compro? (fine per finire)");\n', a: ['Un while (cosa !== "fine"): dentro aggiungi la cosa e rifai la domanda.', 'Dopo il while: scrivi("Hai " + lista.length + " cose"); poi un for sulla lista.'], sol: 'let lista = [];\nlet cosa = chiedi("Cosa compro? (fine per finire)");\nwhile (cosa !== "fine") {\n  lista.push(cosa);\n  cosa = chiedi("Cosa compro? (fine per finire)");\n}\nscrivi("Hai " + lista.length + " cose");\nfor (let i = 0; i < lista.length; i++) {\n  scrivi(lista[i]);\n}', casi: [['pane', 'latte', 'fine'], ['fine'], ['uova', 'riso', 'olio', 'sale', 'fine'], ['mele', 'fine']].map(r => ({ risposte: r })),
     ok: (u, c) => { const vuole = c.risposte.slice(0, -1), t = linee(u).map(x => x.replace(/^(\d+ |[-*•] ?)+/, '')), originali = linee(u), avute = t.filter(x => vuole.includes(x) || x === 'fine'), conta = originali.filter((x, i) => !vuole.includes(t[i])); return uguali(avute, vuole) && conta.some(x => numeri(x).includes(vuole.length)); } }];
+/* ---- al rallentatore ----
+   Leggo il programma, metto un segnapunto prima di ogni riga che fa qualcosa e lo mando allo stesso banco di prova.
+   Quello che non so leggere non lo mostro: lo dico. */
+const NO = m => { throw { nonGestito: m }; };
+function pezzi(c) {
+  const t = []; let i = 0, riga = 1, capo = false;
+  const PUNTI = ['>>>=', '===', '!==', '>>>', '**=', '<<=', '>>=', '&&=', '||=', '??=', '...', '=>', '==', '!=', '<=', '>=', '&&', '||', '??', '?.', '++', '--', '+=', '-=', '*=', '/=', '%=', '**', '<<', '>>'];
+  const stringa = q => { i++; while (i < c.length && c[i] !== q) { if (c[i] === '\\') i++; else if (q === '`' && c[i] === '$' && c[i + 1] === '{') { let n = 1; i += 2; while (i < c.length && n) { if ('"\'`'.includes(c[i])) { stringa(c[i]); continue; } if (c[i] === '{') n++; if (c[i] === '}') n--; i++; } continue; } if (c[i] === '\n') riga++; i++; } i++; };
+  while (i < c.length) {
+    const x = c[i];
+    if (x === '\n') { riga++; capo = true; i++; continue; }
+    if (/\s/.test(x)) { i++; continue; }
+    if (x === '/' && c[i + 1] === '/') { while (i < c.length && c[i] !== '\n') i++; continue; }
+    if (x === '/' && c[i + 1] === '*') { const f = c.indexOf('*/', i + 2), z = f < 0 ? c.length : f + 2; for (; i < z; i++) if (c[i] === '\n') { riga++; capo = true; } continue; }
+    const s = i, r = riga; let tipo = 'p';
+    if ('"\'`'.includes(x)) { tipo = 'str'; stringa(x); }
+    else if (/[\p{L}_$]/u.test(x)) { tipo = 'id'; while (i < c.length && /[\p{L}\p{N}_$]/u.test(c[i])) i++; }
+    else if (/\d/.test(x) || (x === '.' && /\d/.test(c[i + 1]))) { tipo = 'num'; while (i < c.length && /[\w.]/.test(c[i])) i++; }
+    else { const u = t[t.length - 1]; if (x === '/' && !(u && (u.t !== 'p' || [')', ']', '}', '++', '--'].includes(u.v)))) NO('le espressioni tra due barre /…/'); const p = PUNTI.find(p => c.startsWith(p, i)); i += p ? p.length : 1; }
+    t.push({ t: tipo, v: c.slice(s, i), s, e: i, r, capo }); capo = false;
+  }
+  return t;
+}
+const OPERATORI_PAROLA = ['typeof', 'new', 'in', 'of', 'instanceof', 'delete', 'void'];
+const VIETATE = { function: 'le funzioni scritte dentro un\'altra riga', '=>': 'le funzioni con la freccia =>', class: 'le class', await: 'await', async: 'async', yield: 'yield' };
+function segnapunti(codice, datiNomi) {
+  if (codice.includes('__')) NO('i nomi con due trattini bassi');
+  const t = pezzi(codice), tagli = []; let i = 0;
+  const ambito = (su, dove) => ({ su, dove: dove ?? su?.dove ?? '', nomi: new Set() });
+  const globale = ambito(null, ''); datiNomi.forEach(n => globale.nomi.add(n));
+  const visibili = a => { const n = new Set(); for (; a; a = a.su) a.nomi.forEach(x => n.add(x)); return [...n].reverse(); };
+  const sonda = (a, riga) => () => { const n = visibili(a); return '__p(' + riga + ',"' + a.dove + '",[' + n.map(x => '()=>' + x).join(',') + '],"' + n.join(',') + '")'; };
+  const metti = (pos, x) => tagli.push({ pos, x, n: tagli.length });
+  const primaDi = (a, tk) => { const f = sonda(a, tk.r); metti(tk.s, () => ';' + f() + ';'); };
+  const is = v => t[i]?.v === v && t[i].t !== 'str', serve = v => { if (!is(v)) NO('questa forma (mi aspettavo «' + v + '»)'); return t[i++]; };
+  const controlla = k => { const v = k.t === 'str' ? null : k.v; if (v && Object.prototype.hasOwnProperty.call(VIETATE, v) && t[i - 1]?.v !== '.') NO(VIETATE[v]); };
+  const finisce = k => k.t !== 'p' ? !OPERATORI_PAROLA.includes(k.v) : [')', ']', '}', '++', '--'].includes(k.v);
+  /* salta un'espressione: si ferma sui segni dati, alla graffa che chiude il blocco o dove il punto e virgola è sottinteso */
+  const salta = (fermi, aCapo = true) => {
+    let p = 0; const inizio = i;
+    while (i < t.length) {
+      const k = t[i];
+      if (!p) {
+        if (k.t !== 'str' && (fermi.includes(k.v) || [')', ']', '}'].includes(k.v))) break;
+        if (aCapo && i > inizio && k.capo && finisce(t[i - 1])) {
+          if (k.v === '(' || k.v === '[' || k.t === 'str' && k.v[0] === '`') NO('una riga che comincia con ' + k.v[0] + ' senza il punto e virgola prima');
+          if (k.t === 'p' ? ['{', '!', '~', '++', '--'].includes(k.v) : !['in', 'of', 'instanceof'].includes(k.v)) break;
+        }
+      }
+      controlla(k);
+      if (k.t === 'p') { if ('([{'.includes(k.v)) p++; else if (')]}'.includes(k.v)) p--; }
+      i++;
+    }
+    if (p) NO('parentesi che non si chiudono');
+  };
+  const puntoVirgola = () => { if (is(';')) i++; };
+  const blocco = a => { serve('{'); while (i < t.length && !is('}')) istruzione(a); serve('}'); };
+  const corpo = a => { if (is('{')) return blocco(ambito(a)); if (!t[i]) NO('un pezzo lasciato a metà'); metti(t[i].s, () => '{'); istruzione(ambito(a)); metti(t[i - 1].e, () => '}'); };
+  const condizione = a => { const inizio = serve('('), f = sonda(a, inizio.r); metti(inizio.e, () => '(' + f() + ','); salta([], false); const fine = serve(')'); metti(fine.s, () => ')'); };
+  const dichiara = (a, dove) => {
+    do {
+      if (is('[') || is('{')) { let p = 0; do { const k = t[i++]; if (!k) NO('questa dichiarazione'); if (k.v === '[' || k.v === '{') p++; else if (k.v === ']' || k.v === '}') p--; else if (k.v === '=') NO('i valori di partenza dentro le parentesi'); else if (k.t === 'id' && t[i].v !== ':') dove.nomi.add(k.v); } while (p); }
+      else if (t[i]?.t === 'id') dove.nomi.add(t[i++].v); else NO('questa dichiarazione');
+      if (is('=')) { i++; salta([',', ';']); }
+    } while (is(',') && ++i);
+  };
+  function istruzione(a) {
+    const k = t[i], v = k.t === 'str' ? '' : k.v;
+    if (v === '{') return blocco(ambito(a));
+    if (v === ';') return void i++;
+    if (v === 'let' || v === 'const' || v === 'var') { primaDi(a, k); i++; let dove = a; if (v === 'var') while (dove.su && dove.su.dove === a.dove) dove = dove.su; dichiara(a, dove); return puntoVirgola(); }
+    if (v === 'function') {
+      i++; const nome = t[i++]; if (nome?.t !== 'id') NO('questo tipo di funzione'); serve('('); const dentro = ambito(a, nome.v);
+      while (i < t.length && !is(')')) { if (t[i].t !== 'id') NO('questi ingredienti della funzione'); dentro.nomi.add(t[i++].v); if (is(',')) i++; else if (!is(')')) NO('i valori di partenza degli ingredienti'); }
+      serve(')'); return blocco(dentro);
+    }
+    if (v === 'if') { i++; condizione(a); corpo(a); if (is('else')) { i++; corpo(a); } return; }
+    if (v === 'while') { i++; condizione(a); return corpo(a); }
+    if (v === 'for') {
+      i++; const apre = serve('('), giro = ambito(a), f = sonda(giro, apre.r);
+      if (is('let') || is('const') || is('var')) {
+        i++;
+        if (t[i + 1]?.v === 'of' || t[i + 1]?.v === 'in') { giro.nomi.add(t[i].v); i += 2; salta([], false); serve(')'); if (!t[i]) NO('un ciclo senza niente dentro'); metti(t[i].s, () => '{' + f() + ';'); corpo(giro); metti(t[i - 1].e, () => '}'); return; }
+        dichiara(giro, giro);
+      } else salta([';'], false);
+      const pv = serve(';'), vuota = is(';'); metti(pv.e, () => '(' + f() + ','); salta([';'], false); const pv2 = serve(';'); metti(pv2.s, () => vuota ? 'true)' : ')'); salta([], false); serve(')'); return corpo(giro);
+    }
+    if (['do', 'switch', 'try', 'class', 'async', 'else', 'import', 'export', 'with'].includes(v)) NO('il comando ' + v);
+    if (k.t === 'id' && t[i + 1]?.v === ':') NO('le etichette con i due punti');
+    primaDi(a, k);
+    if (v === 'return' || v === 'break' || v === 'continue' || v === 'throw') { i++; if (t[i] && !t[i].capo) salta([';']); return puntoVirgola(); }
+    const prima = i; salta([';']); if (i === prima) NO('il segno «' + v + '» in questo punto'); puntoVirgola();
+  }
+  while (i < t.length) istruzione(globale);
+  const fine = sonda(globale, 0); metti(codice.length, () => '\n;' + fine());
+  let out = '', da = 0;
+  for (const x of tagli.sort((a, b) => a.pos - b.pos || a.n - b.n)) { out += codice.slice(da, x.pos) + x.x(); da = x.pos; }
+  return out + codice.slice(da);
+}
+/* fa girare il programma due volte, com'è e con i segnapunti: se i risultati non coincidono non mostra niente */
+async function traccia(codice, caso1) {
+  codice = pulisciCodice(codice);
+  const [vero] = await esegui(codice, [caso1]);
+  if (vero.errore && ['SyntaxError', 'Rotto'].includes(vero.errore.n)) return { errore: vero.errore };
+  let segnato;
+  try { segnato = segnapunti(codice, Object.keys(caso1.dati || {})); } catch (e) { return { nonGestito: e.nonGestito || 'questo programma' }; }
+  const [r] = await esegui(segnato, [caso1]);
+  const firma = x => JSON.stringify([x.righe.map(y => y.t), x.serve, x.errore && [x.errore.n, x.errore.m], x.disegni]);
+  const lungo = r.troppiPassi || vero.errore?.n === 'Lento' || vero.errore?.n === 'Troppe';
+  if (!lungo && firma(r) !== firma(vero)) return { nonGestito: 'questo programma' };
+  if (!r.passi.length) return r.errore ? { errore: r.errore } : { nonGestito: 'un programma così' };
+  return r;
+}
+const VELOCITA = [[1600, 'Piano'], [800, 'Normale'], [300, 'Veloce']];
+function rallentatore(codice, dati) {
+  const o = el('div', { c: 'lento', role: 'region', 'aria-label': 'Al rallentatore' }); let timer = 0, giroL = 0;
+  const pausa = () => { clearInterval(timer); timer = 0; };
+  alCambio(pausa);
+  const parti = () => { const seme = Math.floor(Math.random() * 1e9) + 1; vedi(codice(), seme, []); };
+  async function vedi(sorgente, seme, risposte, da = 0) {
+    pausa(); const io = ++giroL; o.replaceChildren(el('p', {}, 'Preparo il rallentatore…'));
+    const r = await traccia(sorgente, { seme, risposte: [...risposte], dati }); if (!o.isConnected || io !== giroL) return;
+    const chiudi = bott('Chiudi il rallentatore', () => { pausa(); giroL++; o.replaceChildren(); }, 'testo');
+    if (r.nonGestito) return o.replaceChildren(el('p', { role: 'status' }, el('b', {}, 'Questo non lo so ancora mostrare al rallentatore: '), r.nonGestito + '. Con Esegui funziona come sempre.'), chiudi);
+    if (!r.passi) return o.replaceChildren(el('p', { c: 'no' }, spiega(r.errore)), el('p', {}, 'Correggi l\'errore e poi riprova al rallentatore.'), chiudi);
+    const passi = r.passi, ultimo = passi.length - 1, righe = pulisciCodice(sorgente).split('\n');
+    const lista = el('ol', { c: 'listato', 'aria-label': 'Il programma' }, righe.map((x, n) => el('li', {}, el('i', { 'aria-hidden': 'true' }, n + 1), x || ' ')));
+    const stato = el('p', { role: 'status' }), scatole = el('div', { c: 'scatole' }), usc = el('div', { c: 'uscita' }), fondo = el('div');
+    const barra = el('input', { type: 'range', min: 0, max: ultimo, value: 0, 'aria-label': 'Scegli il passo', oninput: e => { pausa(); vai2(+e.target.value); } });
+    const prima = bott('◀ Indietro', () => { pausa(); vai2(k - 1); }), dopo = bott('Avanti ▶', () => { pausa(); vai2(k + 1); }, 'p'), play = bott('Guarda da solo', () => { if (timer) return pausa(), vai2(k); if (k >= ultimo) vai2(0); timer = setInterval(() => { if (!o.isConnected || k >= ultimo) { pausa(); return vai2(k); } vai2(k + 1); }, D.vel); vai2(k); });
+    const vel = el('select', { 'aria-label': 'Velocità', onchange: e => { D.vel = +e.target.value; salva(); if (timer) { pausa(); play.click(); } } }, VELOCITA.map(([v, n]) => el('option', { value: v, selected: D.vel === v }, n)));
+    let k = 0;
+    const disegna1 = v => v[1].l ? el('div', { c: 'cassetti' }, v[1].n ? v[1].l.map((x, n) => el('span', {}, el('small', {}, n), x)) : 'vuoto', v[1].n > v[1].l.length ? el('span', {}, '…') : null) : v[1].o ? el('span', {}, v[1].o.length ? v[1].o.map(([a, b]) => el('div', {}, a + ': ' + b)) : 'vuoto') : el('span', {}, v[1].s);
+    function vai2(n) {
+      k = Math.max(0, Math.min(ultimo, n)); const p = passi[k], alla = k === ultimo;
+      const rotta = alla && r.errore?.riga;
+      [...lista.children].forEach((x, j) => { x.className = rotta && j === rotta - 1 ? 'rotta' : !rotta && j === p.r - 1 ? 'ora' : ''; });
+      const acceso = lista.children[(rotta || p.r) - 1]; if (acceso) lista.scrollTop = Math.max(0, acceso.offsetTop - lista.clientHeight / 2);
+      const come = x => JSON.stringify(x), avanti = k ? new Map(passi[k - 1].v.map(v => [v[0], come(v[1])])) : new Map();
+      scatole.replaceChildren(...(p.v.length ? p.v.map(v => el('div', { c: 'scatola' + (avanti.get(v[0]) !== come(v[1]) ? ' nuova' : '') }, el('b', {}, v[0]), disegna1(v))) : [el('p', { c: 'mut' }, 'Ancora nessuna scatola.')]));
+      stato.textContent = 'Passo ' + (k + 1) + ' di ' + passi.length + '. ' + (alla && r.errore ? 'Qui il programma si ferma per un errore.' : alla && r.troppiPassi ? 'Mi fermo dopo 400 passi. Se non dovrebbe essere così lungo, controlla il ciclo.' : alla && r.serve !== null ? 'Il programma aspetta la tua risposta.' : !p.r ? 'Il programma è finito.' : 'Sta per fare la riga ' + p.r + (p.f ? ', dentro la funzione ' + p.f : '') + '.');
+      scriviUscita(usc, { righe: r.righe.slice(0, alla ? r.righe.length : p.o), disegni: r.disegni.slice(0, alla ? r.disegni.length : p.d), errore: alla ? r.errore : null, serve: '' });
+      if (!usc.childNodes.length) usc.append(el('p', { c: 'eco' }, 'Ancora niente di scritto.'));
+      barra.value = k; prima.disabled = k === 0; dopo.disabled = alla; play.textContent = timer ? 'Pausa' : 'Guarda da solo';
+      fondo.replaceChildren();
+      if (alla && r.serve !== null && !r.errore && risposte.length < 100) { pausa(); play.textContent = 'Guarda da solo'; const id = 'lr' + io, i = el('input', { id, maxlength: 100, autocomplete: 'off' }); fondo.append(el('form', { c: 'domanda', onsubmit: e => { e.preventDefault(); vedi(sorgente, seme, [...risposte, i.value], k); } }, el('label', { for: id }, r.serve || 'Scrivi la risposta'), i, el('button', { c: 'p' }, 'Rispondi'))); }
+    }
+    o.replaceChildren(el('h3', {}, 'Al rallentatore'), stato, el('div', { c: 'comandi' }, prima, dopo, play, vel), barra, el('div', { c: 'lati' }, lista, el('div', {}, el('b', {}, 'Le scatole adesso'), scatole, el('b', {}, 'Cosa ha scritto'), usc)), fondo, chiudi);
+    vai2(da);
+  }
+  return { o, parti };
+}
 /* ---- schermate ---- */
 let giro = 0;
 function editor(valore, etichetta, cambia, corri) {
   return el('textarea', { c: 'codice', value: valore, rows: Math.min(16, Math.max(5, valore.split('\n').length + 1)), spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', 'aria-label': etichetta, maxlength: 6000, oninput: e => cambia?.(e.target.value), onkeydown: e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); corri(); } } });
 }
+const COLORI = { rosso: '#d62f2f', blu: '#1f4fae', verde: '#1f8a4c', giallo: '#f5c400', nero: '#14233b', bianco: '#ffffff', arancione: '#e8790f', viola: '#7a3fb0', rosa: '#e8699c', marrone: '#8a5a2b', grigio: '#8b95a5', azzurro: '#58b4e8' };
+/* i colori passano solo dall'elenco (o #rrggbb): così nel disegno non entra nient'altro */
+const tinta = c => Object.prototype.hasOwnProperty.call(COLORI, c.toLowerCase()) ? COLORI[c.toLowerCase()] : /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : '#14233b';
+function tela(forme) {
+  const nodo = (nome, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', nome); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const svg = nodo('svg', { viewBox: '0 0 300 200', class: 'foglio-disegno', role: 'img', 'aria-label': 'Il disegno del programma: ' + forme.length + (forme.length === 1 ? ' forma' : ' forme') });
+  for (const f of forme) { const [a, b, c, d] = f.n, t = tinta(f.c); svg.append(f.k === 'c' ? nodo('circle', { cx: a, cy: b, r: Math.max(0, c), fill: t }) : f.k === 'r' ? nodo('rect', { x: a, y: b, width: Math.max(0, c), height: Math.max(0, d), fill: t }) : nodo('line', { x1: a, y1: b, x2: c, y2: d, stroke: t, 'stroke-width': 4, 'stroke-linecap': 'round' })); }
+  return svg;
+}
 function scriviUscita(o, r) {
-  o.replaceChildren(...r.righe.map(x => el('p', { c: x.e ? 'eco' : '' }, x.t)), ...(r.errore ? [el('p', { c: 'err' }, spiega(r.errore))] : []));
+  o.replaceChildren(...r.righe.map(x => el('p', { c: x.e ? 'eco' : '' }, x.t)), ...(r.disegni?.length ? [tela(r.disegni)] : []), ...(r.errore ? [el('p', { c: 'err' }, spiega(r.errore))] : []));
   if (!o.childNodes.length && r.serve === null) o.append(el('p', { c: 'eco' }, 'Il programma è finito senza scrivere niente.'));
 }
 /* Esegui: se il programma chiede qualcosa, si risponde qui sotto e lui riparte da capo con le stesse risposte */
@@ -167,10 +370,10 @@ async function controlla(l, codice) {
     const r = ris[k], c = casi[k];
     if (r.errore) return { ok: false, t: spiega(r.errore) };
     const u = r.righe.filter(x => !x.e).map(x => x.t);
-    const quando = c.dati ? 'Ho provato con ' + Object.entries(c.dati).map(([a, b]) => a + ' = ' + JSON.stringify(b)).join(', ') + '. ' : c.risposte.length ? 'Ho provato rispondendo ' + c.risposte.join(', poi ') + '. ' : '';
+    const quando = c.prova ? 'Ho provato ' + c.prova + '. ' : c.dati ? 'Ho provato con ' + Object.entries(c.dati).map(([a, b]) => a + ' = ' + JSON.stringify(b)).join(', ') + '. ' : c.risposte.length ? 'Ho provato rispondendo ' + c.risposte.join(', poi ') + '. ' : '';
     const uscito = u.length ? 'Il programma ha scritto:\n' + u.slice(0, 8).join('\n') + (u.length > 8 ? '\n…' : '') : 'Il programma non ha scritto niente.';
     if (r.serve !== null) return { ok: false, t: quando + 'Il programma ha fatto una domanda in più di quelle che servono.' };
-    if (!l.ok(u, c)) return { ok: false, t: quando + uscito };
+    if (!l.ok(u, c, r.disegni || [])) return { ok: false, t: quando + (l.disegno ? 'Il disegno non è ancora quello chiesto.' : uscito) };
   }
   return { ok: true };
 }
@@ -179,38 +382,142 @@ function vLezioni(metti) {
   const fatte = L.filter(l => D.l[l.id]?.ok).length, prossima = L.find(l => !D.l[l.id]?.ok);
   metti(eroe([el('h1', {}, fatte ? fatte + ' lezioni su ' + L.length : 'Impara a programmare'),
     el('p', {}, fatte === L.length ? 'Hai finito tutte le lezioni. Adesso prova a inventare qualcosa nel Foglio libero.' : 'Si parte da zero. In ogni lezione leggi due righe, provi un esempio e fai un esercizio.'),
-    prossima && el('div', { c: 'fila' }, bott(fatte || D.ultima ? 'Continua' : 'Comincia', () => vai('lezione', prossima.id), 'p'))], disegno(FIORE, '0 0 600 400')),
+    el('div', { c: 'fila' }, prossima && bott(fatte || D.ultima ? 'Continua' : 'Comincia', () => vai('lezione', prossima.id), 'p'), bott('Al rallentatore', () => vai('lento')))], disegno(FIORE, '0 0 600 400')),
     fatte ? el('div', { c: 'barra', role: 'img', style: 'margin-bottom:18px', 'aria-label': fatte + ' lezioni fatte su ' + L.length }, el('i', { style: 'width:' + fatte / L.length * 100 + '%' })) : null,
-    el('div', { c: 'lezioni' }, L.map((l, i) => { const f = D.l[l.id]?.ok; return bott([el('span', { c: 'n', 'aria-hidden': 'true' }, f ? '✓' : i + 1), el('span', { c: 't' }, l.t), f && el('span', { c: 'matita' }, 'fatto')], () => vai('lezione', l.id), 'lez' + (f ? ' fatta' : l === prossima ? ' ora' : ''), { 'aria-label': 'Lezione ' + (i + 1) + ': ' + l.t + (f ? ', fatta' : '') }); })));
+    el('div', { c: 'lezioni' }, L.map((l, i) => { const f = D.l[l.id]?.ok; return bott([el('span', { c: 'n', 'aria-hidden': 'true' }, f ? '✓' : i + 1), el('span', { c: 't' }, l.t), f && el('span', { c: 'matita' }, 'fatto')], () => vai('lezione', l.id), 'lez' + (f ? ' fatta' : l === prossima ? ' ora' : ''), { 'aria-label': 'Lezione ' + (i + 1) + ': ' + l.t + (f ? ', fatta' : '') }); })),
+    el('div', { c: 'invito' }, el('h2', {}, 'L\'attestato'), el('p', {}, fatte === L.length ? 'Le hai fatte tutte. Puoi stampare il tuo attestato.' : 'Quando finisci tutte le lezioni lo stampi con il tuo nome.'), bott(fatte === L.length ? 'Prendi l\'attestato' : 'Guarda l\'attestato', () => vai('attestato'))));
 }
 function vLezione(metti, id) {
   const i = Math.max(0, L.findIndex(l => l.id === id)), l = L[i], s = stato(l.id); let aiuti = 0, inCorso = false; D.ultima = l.id; salva();
   const es = editor(l.es, 'Codice dell\'esempio, lo puoi cambiare', null, () => cEs.corri()), cEs = console_(() => es.value, {});
   const mio = editor(s.codice ?? l.da, 'Il tuo codice per l\'esercizio', v => { s.codice = v; salva(); }, () => cMio.corri()), cMio = console_(() => mio.value, l.dati || {});
+  const lEs = rallentatore(() => es.value, {}), lMio = rallentatore(() => mio.value, l.dati || {});
   const voto = el('div', { c: 'voto matita', role: 'status' }), box = el('div'), cosaC = el('div', { c: 'fila' });
-  const bottoni = () => cosaC.replaceChildren(...[bott('Esegui', cMio.corri), bott('Controlla', verifica, 'p'), aiuti < 2 && bott(aiuti ? 'Un altro aiuto' : 'Un aiuto', () => { box.append(el('div', { c: 'aiuto' }, el('b', {}, 'Aiuto ' + (aiuti + 1) + ': '), l.a[aiuti])); aiuti++; bottoni(); }), s.prove >= 2 && bott('Guarda la soluzione', e => { e.target.remove(); box.append(el('div', { c: 'aiuto' }, el('b', {}, 'Una soluzione possibile (ce ne sono altre):'), el('pre', {}, l.sol))); }, 'testo'), bott('Rimetti l\'inizio', () => { if (mio.value !== l.da && !confirm('Cancello quello che hai scritto in questo esercizio?')) return; mio.value = l.da; s.codice = null; salva(); voto.textContent = ''; }, 'testo')].filter(Boolean));
+  const bottoni = () => cosaC.replaceChildren(...[bott('Esegui', cMio.corri), bott('Controlla', verifica, 'p'), bott('Al rallentatore', lMio.parti), aiuti < 2 && bott(aiuti ? 'Un altro aiuto' : 'Un aiuto', () => { box.append(el('div', { c: 'aiuto' }, el('b', {}, 'Aiuto ' + (aiuti + 1) + ': '), l.a[aiuti])); aiuti++; bottoni(); }), s.prove >= 2 && bott('Guarda la soluzione', e => { e.target.remove(); box.append(el('div', { c: 'aiuto' }, el('b', {}, 'Una soluzione possibile (ce ne sono altre):'), el('pre', {}, l.sol))); }, 'testo'), bott('Rimetti l\'inizio', () => { if (mio.value !== l.da && !confirm('Cancello quello che hai scritto in questo esercizio?')) return; mio.value = l.da; s.codice = null; salva(); voto.textContent = ''; }, 'testo')].filter(Boolean));
   async function verifica() {
     if (inCorso) return; inCorso = true; voto.className = 'voto matita'; voto.textContent = 'Correggo…';
     const r = await controlla(l, mio.value); inCorso = false; if (!voto.isConnected) return;
-    if (r.ok) { s.ok = true; voto.className = 'voto matita ok'; voto.replaceChildren(el('p', {}, '✓ Giusto!'), i + 1 < L.length ? bott('Lezione successiva', () => vai('lezione', L[i + 1].id), 'p') : bott('Torna alle lezioni', () => vai('lezioni'), 'p')); }
+    if (r.ok) { s.ok = true; segnaFine(); voto.className = 'voto matita ok'; voto.replaceChildren(el('p', {}, '✓ Giusto!'), i + 1 < L.length ? bott('Lezione successiva', () => vai('lezione', L[i + 1].id), 'p') : bott('Torna alle lezioni', () => vai('lezioni'), 'p')); }
     else { s.prove = Math.min(s.prove + 1, 999); voto.replaceChildren(el('p', {}, '✗ Non ancora. ' + r.t)); bottoni(); }
     salva();
   }
   bottoni();
   metti(el('div', { c: 'etichetta' }, el('div', {}, el('small', {}, 'Lezione ' + (i + 1) + ' di ' + L.length + (s.ok ? ' · fatta' : '')), el('h1', {}, l.t))),
     el('div', { c: 'foglio' }, l.s.map(x => el('p', {}, x))),
-    el('div', { c: 'foglio' }, el('h2', {}, 'Esempio: prova a cambiarlo'), es, el('div', { c: 'fila' }, bott('Esegui', cEs.corri, 'p', { 'aria-label': 'Esegui l\'esempio' })), cEs.o),
-    el('div', { c: 'foglio tocca' }, el('h2', {}, 'Tocca a te'), el('p', {}, el('b', {}, l.q)), l.dati && el('p', { c: 'mut' }, 'Scatole già pronte (non ricrearle): ', el('span', { c: 'dati' }, Object.entries(l.dati).map(([a, b]) => a + ' = ' + JSON.stringify(b)).join(', ')), '. Il controllo prova anche altri valori.'), mio, cosaC, cMio.o, voto, box),
+    el('div', { c: 'foglio' }, el('h2', {}, 'Esempio: prova a cambiarlo'), es, el('div', { c: 'fila' }, bott('Esegui', cEs.corri, 'p', { 'aria-label': 'Esegui l\'esempio' }), bott('Al rallentatore', lEs.parti, '', { 'aria-label': 'Guarda l\'esempio al rallentatore' })), cEs.o, lEs.o),
+    el('div', { c: 'foglio tocca' }, el('h2', {}, 'Tocca a te'), el('p', {}, el('b', {}, l.q)), l.dati && el('p', { c: 'mut' }, 'Scatole già pronte (non ricrearle): ', el('span', { c: 'dati' }, Object.entries(l.dati).map(([a, b]) => a + ' = ' + JSON.stringify(b)).join(', ')), '. Il controllo prova anche altri valori.'), mio, cosaC, cMio.o, lMio.o, voto, box),
     el('div', { c: 'fila' }, i > 0 && bott('← Precedente', () => vai('lezione', L[i - 1].id)), i + 1 < L.length && bott('Successiva →', () => vai('lezione', L[i + 1].id)), bott('Tutte le lezioni', () => vai('lezioni'), 'testo')));
 }
 function vFoglio(metti) {
-  const t = editor(D.foglio, 'Foglio libero', v => { D.foglio = v; salva(); }, () => c.corri()), c = console_(() => t.value, {}); t.rows = 14;
-  metti(el('div', { c: 'etichetta' }, el('div', {}, el('small', {}, 'Qui provi quello che vuoi'), el('h1', {}, 'Foglio libero'))), el('p', {}, 'Quello che scrivi si salva da solo. Puoi usare scrivi, chiedi e numeroACaso.'),
-    el('div', { c: 'foglio' }, t, el('div', { c: 'fila' }, bott('Esegui', c.corri, 'p'), bott('Svuota', () => { if (!t.value || !confirm('Cancello tutto il foglio?')) return; t.value = D.foglio = ''; salva(); }, 'testo')), c.o), el('p', { c: 'mut' }, 'Con la tastiera: Ctrl + Invio esegue.'));
+  const t = editor(D.foglio, 'Foglio libero', v => { D.foglio = v; salva(); }, () => c.corri()), c = console_(() => t.value, {}), piano = rallentatore(() => t.value, {}); t.rows = 14;
+  metti(el('div', { c: 'etichetta' }, el('div', {}, el('small', {}, 'Qui provi quello che vuoi'), el('h1', {}, 'Foglio libero'))), el('p', {}, 'Quello che scrivi si salva da solo. Puoi usare scrivi, chiedi e numeroACaso, e per disegnare cerchio, rettangolo e linea.'),
+    el('div', { c: 'foglio' }, t, el('div', { c: 'fila' }, bott('Esegui', c.corri, 'p'), bott('Al rallentatore', piano.parti), bott('Svuota', () => { if (!t.value || !confirm('Cancello tutto il foglio?')) return; t.value = D.foglio = ''; salva(); }, 'testo')), c.o, piano.o), el('p', { c: 'mut' }, 'Con la tastiera: Ctrl + Invio esegue.'));
+}
+/* ---- al rallentatore, a schermo intero ---- */
+const PROVA = 'let somma = 0;\nfor (let i = 1; i <= 4; i++) {\n  somma = somma + i;\n  scrivi("Aggiungo " + i);\n}\nscrivi("Totale: " + somma);';
+function vLento(metti) {
+  const t = editor(D.lento ?? PROVA, 'Il programma da guardare al rallentatore', v => { D.lento = v; salva(); }, () => r.parti()), r = rallentatore(() => t.value, {});
+  metti(el('div', { c: 'etichetta' }, el('div', {}, el('small', {}, 'Una riga alla volta'), el('h1', {}, 'Al rallentatore'))), el('p', {}, 'Il programma va avanti di una riga quando lo decidi tu. Accanto vedi le scatole e come cambiano.'),
+    el('div', { c: 'foglio' }, t, el('div', { c: 'fila' }, bott('Guarda al rallentatore', r.parti, 'p'), bott('Rimetti l\'esempio', () => { if (t.value !== PROVA && !confirm('Cancello quello che hai scritto qui?')) return; t.value = PROVA; D.lento = null; salva(); r.o.replaceChildren(); }, 'testo')), r.o));
+}
+/* ---- progetti a passi ---- */
+const vicino = (u, n) => numeri((u[u.length - 1] || '').replace(/,/g, '.')).some(x => Math.abs(x - n) < .01);
+const tre = u => linee(u).map(x => /troppo alto/.test(x) ? 'a' : /troppo basso/.test(x) ? 'b' : /indovinato/.test(x) ? 'ok' : '').filter(Boolean);
+const giudizio = (r, s) => +r > s ? 'a' : +r < s ? 'b' : 'ok';
+const PR = [
+  { id: 'gioco', t: 'Indovina il numero', d: 'Il computer pensa un numero e tu lo cerchi.', da: 'let segreto = numeroACaso(1, 100);\n', p: [
+    { t: 'Chiedi un numero, mettilo in una scatola tentativo e scrivi Hai detto seguito dal numero.', a: 'let tentativo = Number(chiedi("Che numero è?"));', sol: 'let segreto = numeroACaso(1, 100);\nlet tentativo = Number(chiedi("Che numero è?"));\nscrivi("Hai detto " + tentativo);', casi: ['4', '77'].map(x => ({ segreto: 50, risposte: [x] })), ok: (u, c) => linee(u).includes('hai detto ' + c.risposte[0]) },
+    { t: 'Adesso confronta tentativo con segreto e scrivi Troppo alto, Troppo basso oppure Indovinato.', a: 'Un if, un else if e un else. Il confronto è tentativo > segreto.', sol: 'let segreto = numeroACaso(1, 100);\nlet tentativo = Number(chiedi("Che numero è?"));\nif (tentativo > segreto) {\n  scrivi("Troppo alto");\n} else if (tentativo < segreto) {\n  scrivi("Troppo basso");\n} else {\n  scrivi("Indovinato");\n}', casi: ['80', '20', '50'].map(x => ({ segreto: 50, risposte: [x] })), ok: (u, c) => uguali(tre(u), [giudizio(c.risposte[0], c.segreto)]) },
+    { t: 'Fai chiedere finché non indovina. Alla fine scrivi Tentativi: seguito da quante volte ci ha provato.', a: 'Metti domanda e if dentro un while (tentativo !== segreto). Prima del while crea tentativo = 0 e conta = 0.', sol: 'let segreto = numeroACaso(1, 100);\nlet tentativo = 0;\nlet conta = 0;\nwhile (tentativo !== segreto) {\n  tentativo = Number(chiedi("Che numero è?"));\n  conta = conta + 1;\n  if (tentativo > segreto) {\n    scrivi("Troppo alto");\n  } else if (tentativo < segreto) {\n    scrivi("Troppo basso");\n  } else {\n    scrivi("Indovinato");\n  }\n}\nscrivi("Tentativi: " + conta);', casi: [{ segreto: 42, risposte: ['50', '25', '42'] }, { segreto: 7, risposte: ['7'] }, { segreto: 90, risposte: ['10', '99', '89', '90'] }], ok: (u, c) => uguali(tre(u), c.risposte.map(r => giudizio(r, c.segreto))) && vicino(u, c.risposte.length) }] },
+  { id: 'rovescia', t: 'Conto alla rovescia', d: 'Come a capodanno, fino al Via!', da: '// cinque, quattro, tre...\n', p: [
+    { t: 'Con un ciclo for scrivi 5, 4, 3, 2, 1, uno per riga, e poi Via!', a: 'Parti da i = 5, continua finché i >= 1 e togli uno con i--.', sol: 'for (let i = 5; i >= 1; i--) {\n  scrivi(i);\n}\nscrivi("Via!");', casi: [{}], ok: u => uguali(linee(u), ['5', '4', '3', '2', '1', 'via']) },
+    { t: 'Fai scegliere il numero di partenza con chiedi.', a: 'let da = Number(chiedi("Da quanto parto?")); e poi nel for parti da i = da.', sol: 'let da = Number(chiedi("Da quanto parto?"));\nfor (let i = da; i >= 1; i--) {\n  scrivi(i);\n}\nscrivi("Via!");', casi: ['3', '8', '1'].map(x => ({ risposte: [x] })), ok: (u, c) => uguali(linee(u), [...Array.from({ length: +c.risposte[0] }, (_, i) => String(+c.risposte[0] - i)), 'via']) },
+    { t: 'Negli ultimi tre numeri scrivi Ci siamo: davanti al numero.', a: 'Dentro il ciclo metti un if (i <= 3).', sol: 'let da = Number(chiedi("Da quanto parto?"));\nfor (let i = da; i >= 1; i--) {\n  if (i <= 3) {\n    scrivi("Ci siamo: " + i);\n  } else {\n    scrivi(i);\n  }\n}\nscrivi("Via!");', casi: ['5', '3', '10'].map(x => ({ risposte: [x] })), ok: (u, c) => uguali(linee(u), [...Array.from({ length: +c.risposte[0] }, (_, i) => { const n = +c.risposte[0] - i; return n <= 3 ? 'ci siamo ' + n : String(n); }), 'via']) }] },
+  { id: 'ristorante', t: 'Il conto al ristorante', d: 'Si divide tra amici, con la mancia.', da: 'let conto = Number(chiedi("Quanto è il conto?"));\n', p: [
+    { t: 'Chiedi anche in quanti siete e scrivi quanto paga ognuno, per esempio A testa: 15 euro.', a: 'Il conto diviso le persone si scrive conto / persone.', sol: 'let conto = Number(chiedi("Quanto è il conto?"));\nlet persone = Number(chiedi("In quanti siete?"));\nscrivi("A testa: " + conto / persone + " euro");', casi: [['60', '4'], ['90', '3'], ['50', '2']].map(r => ({ risposte: r })), ok: (u, c) => vicino(u, c.risposte[0] / c.risposte[1]) },
+    { t: 'Dopo le persone chiedi la mancia in percentuale (10 vuol dire il 10%) e aggiungila al conto prima di dividere.', a: 'La mancia è conto * mancia / 100.', sol: 'let conto = Number(chiedi("Quanto è il conto?"));\nlet persone = Number(chiedi("In quanti siete?"));\nlet mancia = Number(chiedi("Mancia in percentuale?"));\nlet totale = conto + conto * mancia / 100;\nscrivi("A testa: " + totale / persone + " euro");', casi: [['60', '4', '10'], ['100', '2', '0'], ['80', '5', '25']].map(r => ({ risposte: r })), ok: (u, c) => { const [a, b, m] = c.risposte.map(Number); return vicino(u, (a + a * m / 100) / b); } },
+    { t: 'Arrotonda la quota all\'euro di sopra con Math.ceil. Scrivi la quota e, nella riga sotto, quanto avanza.', a: 'let quota = Math.ceil(totale / persone); Avanza quota * persone - totale.', sol: 'let conto = Number(chiedi("Quanto è il conto?"));\nlet persone = Number(chiedi("In quanti siete?"));\nlet mancia = Number(chiedi("Mancia in percentuale?"));\nlet totale = conto + conto * mancia / 100;\nlet quota = Math.ceil(totale / persone);\nscrivi("A testa: " + quota + " euro");\nscrivi("Avanzano: " + (quota * persone - totale) + " euro");', casi: [['50', '4', '10'], ['60', '3', '10'], ['100', '4', '5']].map(r => ({ risposte: r })), ok: (u, c) => { const [a, b, m] = c.risposte.map(Number), tot = a + a * m / 100, q = Math.ceil(tot / b); return u.length === 2 && vicino([u[0]], q) && vicino(u, q * b - tot); } }] },
+  { id: 'forme', t: 'Disegnare con le forme', d: 'Cerchi, rettangoli e linee, fino a una casa.', disegno: true, da: '// il foglio è largo 300 e alto 200\n', p: [
+    { t: 'Disegna un quadrato e un cerchio. rettangolo(x, y, largo, alto, "colore") e cerchio(x, y, raggio, "colore"). La x va verso destra, la y verso il basso.', a: 'Un quadrato è un rettangolo largo quanto è alto, per esempio rettangolo(30, 50, 80, 80, "rosso").', sol: 'rettangolo(30, 60, 80, 80, "rosso");\ncerchio(200, 100, 40, "blu");', casi: [{}], ok: (u, c, d) => d.some(f => f.k === 'r' && f.n[2] > 0 && f.n[2] === f.n[3]) && d.some(f => f.k === 'c' && f.n[2] > 0) },
+    { t: 'Con un ciclo for disegna cinque cerchi in fila, uno accanto all\'altro.', a: 'La x cambia a ogni giro: cerchio(40 + i * 55, 100, 20, "verde").', sol: 'for (let i = 0; i < 5; i++) {\n  cerchio(40 + i * 55, 100, 20, "verde");\n}', casi: [{}], ok: (u, c, d) => { const file = {}; d.filter(f => f.k === 'c' && f.n[2] > 0).forEach(f => (file[f.n[1]] ||= new Set()).add(f.n[0])); return Object.values(file).some(x => x.size >= 5); } },
+    { t: 'Disegna una casa: un rettangolo per i muri, uno per la porta e due linee per il tetto. linea(x1, y1, x2, y2, "colore").', a: 'Il tetto sono due linee che partono dagli angoli in alto dei muri e si incontrano in mezzo.', sol: 'rettangolo(80, 90, 140, 90, "giallo");\nrettangolo(135, 130, 30, 50, "marrone");\nlinea(80, 90, 150, 30, "rosso");\nlinea(150, 30, 220, 90, "rosso");', casi: [{}], ok: (u, c, d) => d.filter(f => f.k === 'r').length >= 2 && d.filter(f => f.k === 'l').length >= 2 }] }];
+const statoP = id => D.p[id] || (D.p[id] = { passo: 0, codice: null });
+function vProgetti(metti) {
+  metti(el('h1', {}, 'Progetti'), el('p', {}, 'Programmini veri, un pezzo alla volta. Quando sono finiti li puoi cambiare come vuoi.'), el('div', { c: 'lezioni' }, PR.map((g, i) => { const n = D.p[g.id]?.passo || 0, f = n >= g.p.length; return bott([el('span', { c: 'n', 'aria-hidden': 'true' }, f ? '✓' : i + 1), el('span', { c: 't' }, g.t, el('div', { c: 'mut', style: 'color:inherit;font-weight:400' }, g.d)), el('span', { c: 'matita' }, f ? 'fatto' : n ? n + ' di ' + g.p.length : '')], () => vai('progetto', g.id), 'lez' + (f ? ' fatta' : '')); })));
+}
+function vProgetto(metti, id) {
+  const g = PR.find(x => x.id === id) || PR[0], s = statoP(g.id); let inCorso = false;
+  const t = editor(s.codice ?? g.da, 'Il codice del progetto', v => { s.codice = v; salva(); }, () => c.corri()), c = console_(() => t.value, {}), r = rallentatore(() => t.value, {});
+  t.rows = Math.max(10, t.rows);
+  const testa = el('div', { c: 'foglio tocca' }), voto = el('div', { c: 'voto matita', role: 'status' });
+  const passo = () => {
+    const n = s.passo, p = g.p[n], aiuto = el('div');
+    if (!p) return testa.replaceChildren(el('h2', {}, 'Finito!'), el('p', {}, 'Il programma è tuo. Cambia messaggi, numeri o colori e premi Esegui.'), el('div', { c: 'fila' }, bott('Rifai i passi', () => { s.passo = 0; salva(); voto.replaceChildren(); passo(); }), bott('Altri progetti', () => vai('progetti'), 'testo')));
+    testa.replaceChildren(el('h2', {}, 'Passo ' + (n + 1) + ' di ' + g.p.length), el('p', {}, el('b', {}, p.t)), el('div', { c: 'fila' }, bott('Controlla il passo', verifica, 'p'), bott('Un aiuto', () => aiuto.replaceChildren(el('div', { c: 'aiuto' }, p.a))), bott('Guarda la soluzione', () => aiuto.replaceChildren(el('div', { c: 'aiuto' }, el('b', {}, 'Una soluzione possibile:'), el('pre', {}, p.sol))), 'testo')), aiuto);
+  };
+  async function verifica() {
+    if (inCorso) return; inCorso = true; voto.className = 'voto matita'; voto.textContent = 'Correggo…';
+    const n = s.passo, esito = await controlla({ ...g.p[n], disegno: g.disegno }, t.value); inCorso = false; if (!voto.isConnected) return;
+    if (esito.ok) { s.passo = n + 1; salva(); voto.className = 'voto matita ok'; voto.replaceChildren(el('p', {}, s.passo < g.p.length ? '✓ Passo fatto! Il codice resta, adesso aggiungi il pezzo nuovo.' : '✓ Progetto finito!')); passo(); }
+    else voto.replaceChildren(el('p', {}, '✗ Non ancora. ' + esito.t));
+  }
+  passo();
+  metti(el('div', { c: 'etichetta' }, el('div', {}, el('small', {}, 'Progetto'), el('h1', {}, g.t))), testa, voto,
+    el('div', { c: 'foglio' }, t, el('div', { c: 'fila' }, bott('Esegui', c.corri, 'p'), bott('Al rallentatore', r.parti), bott('Ricomincia il progetto', () => { if (!confirm('Cancello il codice di questo progetto e riparto dal passo 1?')) return; s.codice = null; s.passo = 0; t.value = g.da; salva(); voto.replaceChildren(); passo(); }, 'testo')), c.o, r.o),
+    el('div', { c: 'fila' }, bott('Tutti i progetti', () => vai('progetti'), 'testo')));
+}
+/* ---- glossario ---- */
+const GLOSSARIO = [
+  ['programma', 'Una lista di ordini che il computer esegue dall\'alto in basso.', ''],
+  ['variabile', 'Una scatola con un nome, dove tieni un valore che puoi cambiare.', 'let punti = 0;'],
+  ['let', 'Crea una variabile che poi puoi cambiare.', 'let eta = 20;'],
+  ['const', 'Crea una scatola che non si può riempire di nuovo.', 'const giorni = 7;'],
+  ['testo (stringa)', 'Lettere e segni tra virgolette.', '"Ciao"'],
+  ['numero', 'Si scrive senza virgolette, con il punto per i decimali.', '2.5'],
+  ['true e false (vero e falso)', 'Le due risposte possibili di un confronto.', 'let piove = false;'],
+  ['=', 'Mette un valore nella scatola.', 'x = 5;'],
+  ['===', 'Chiede se due cose sono uguali.', 'if (x === 5)'],
+  ['!==', 'Chiede se due cose sono diverse.', 'if (x !== 0)'],
+  ['&& (e)', 'Vero solo se sono vere tutte e due.', 'eta > 10 && eta < 20'],
+  ['|| (oppure)', 'Vero se almeno una è vera.', 'giorno === "sabato" || giorno === "domenica"'],
+  ['! (non)', 'Gira il vero in falso e il falso in vero.', '!piove'],
+  ['% (resto)', 'Quello che avanza da una divisione. Utile per sapere se un numero è pari.', '7 % 2   // fa 1'],
+  ['if ed else', 'Se la condizione è vera fa una cosa, altrimenti l\'altra.', 'if (piove) { ... } else { ... }'],
+  ['ciclo for', 'Ripete contando.', 'for (let i = 0; i < 3; i++) { ... }'],
+  ['ciclo while', 'Ripete finché la condizione è vera.', 'while (x < 10) { x++; }'],
+  ['i++', 'Aumenta di uno. i-- toglie uno.', 'i++;'],
+  ['funzione', 'Un pezzo di programma con un nome, che usi quando vuoi.', 'function saluta() { ... }'],
+  ['parametro', 'L\'ingrediente che passi a una funzione tra parentesi.', 'function doppio(n) { ... }'],
+  ['return', 'La risposta che la funzione consegna. Dopo, la funzione finisce.', 'return n * 2;'],
+  ['elenco (array)', 'Una fila di valori con un solo nome, numerati da 0.', 'let voti = [6, 7];'],
+  ['indice', 'Il numero del posto in un elenco. Il primo è 0.', 'voti[0]'],
+  ['length', 'Quanti elementi ha un elenco, o quante lettere un testo.', 'voti.length'],
+  ['push e pop', 'push aggiunge in fondo, pop toglie l\'ultimo.', 'voti.push(8);'],
+  ['oggetto', 'Una scheda con voci che hanno un nome.', '{ nome: "Pepe", anni: 3 }'],
+  ['commento', 'Una nota per chi legge. Il computer la salta.', '// questo è il conto'],
+  ['errore di scrittura', 'Manca un segno o è al posto sbagliato, quindi il programma non parte.', ''],
+  ['bug', 'Un errore che fa fare al programma una cosa diversa da quella che volevi.', ''],
+  ['scrivi, chiedi, numeroACaso', 'Comandi di questa app: scrivere, fare una domanda, pescare un numero.', 'chiedi("Come ti chiami?")'],
+  ['Math.ceil, Math.floor, Math.round', 'Arrotondano in su, in giù, o al più vicino.', 'Math.ceil(13.2)   // fa 14']];
+function vGlossario(metti) {
+  const lista = el('div', { 'aria-live': 'polite' }), mostraVoci = q => { const c = q.trim().toLowerCase(), v = GLOSSARIO.filter(x => !c || x.join(' ').toLowerCase().includes(c)).sort((a, b) => c ? b[0].toLowerCase().includes(c) - a[0].toLowerCase().includes(c) : 0); lista.replaceChildren(...(v.length ? v.map(([n, d, e]) => el('div', { c: 'foglio voce' }, el('h2', {}, n), el('p', { style: 'margin:0' }, d), e ? el('pre', {}, e) : null)) : [el('p', {}, 'Non trovo niente. Prova con una parola più corta, per esempio «ciclo».')])); };
+  mostraVoci('');
+  metti(el('h1', {}, 'Glossario'), el('label', { for: 'cerca' }, 'Cerca una parola'), el('input', { id: 'cerca', type: 'search', maxlength: 40, placeholder: 'es. ciclo', autocapitalize: 'none', oninput: e => mostraVoci(e.target.value) }), el('div', { style: 'margin-top:14px' }, lista));
+}
+/* ---- attestato ---- */
+const tutte = () => L.every(l => D.l[l.id]?.ok), segnaFine = () => { if (tutte() && !D.finito) { D.finito = oggi(); salva(); } };
+function vAttestato(metti) {
+  segnaFine();
+  const mancano = L.filter(l => !D.l[l.id]?.ok), ok = !mancano.length, nome = el('strong', {}, D.nome || 'Il tuo nome');
+  const giorno = ok ? new Date(D.finito + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  metti(el('div', { c: 'nonstampa' }, el('h1', {}, 'L\'attestato'), ok ? [el('label', { for: 'chi' }, 'Il nome da scrivere'), el('input', { id: 'chi', maxlength: 60, value: D.nome, oninput: e => { D.nome = e.target.value; nome.textContent = D.nome || 'Il tuo nome'; salva(); } })] : el('p', {}, 'Ti mancano ' + mancano.length + (mancano.length === 1 ? ' lezione' : ' lezioni') + '. Qui sotto vedi come sarà.')),
+    el('div', { c: 'attestato' }, el('h2', {}, ok ? 'Attestato' : 'Esempio'), el('p', {}, ok ? 'Questo dice che' : 'Qui ci sarà il nome di chi'), nome, el('p', {}, 'ha finito le ' + L.length + ' lezioni di CodiceLab, le basi della programmazione in JavaScript: variabili, scelte, cicli, funzioni, elenchi, oggetti e ricerca degli errori.'), ok ? el('p', {}, giorno) : null, el('p', { c: 'mut', style: 'color:#4c5d78' }, 'È un ricordo del corso e non ha valore di titolo ufficiale.')),
+    el('div', { c: 'fila nonstampa' }, ok ? bott('Stampa l\'attestato', () => window.print(), 'p') : bott('Vai alla lezione che manca', () => vai('lezione', mancano[0].id), 'p'), bott('Tutte le lezioni', () => vai('lezioni'), 'testo')));
 }
 function pulisci(d) {
   const l = {}; for (const { id } of L) { const x = d.l?.[id]; if (x && typeof x === 'object') l[id] = { ok: x.ok === true, prove: intero(x.prove, 0, 999, 0), codice: typeof x.codice === 'string' ? x.codice.slice(0, 6000) : null }; }
-  return { l, foglio: typeof d.foglio === 'string' ? d.foglio.slice(0, 6000) : 'scrivi("Il mio primo programma");\n', ultima: L.some(x => x.id === d.ultima) ? d.ultima : '' };
+  const pr = {}; for (const g of PR) { const x = d.p?.[g.id]; if (x && typeof x === 'object') pr[g.id] = { passo: intero(x.passo, 0, g.p.length, 0), codice: typeof x.codice === 'string' ? x.codice.slice(0, 6000) : null }; }
+  return { l, p: pr, lento: typeof d.lento === 'string' ? d.lento.slice(0, 6000) : null, vel: VELOCITA.some(v => v[0] === d.vel) ? d.vel : 800, nome: testo(d.nome, 60), finito: giornoOk(d.finito), foglio: typeof d.foglio === 'string' ? d.foglio.slice(0, 6000) : 'scrivi("Il mio primo programma");\n', ultima: L.some(x => x.id === d.ultima) ? d.ultima : '' };
 }
-lab({ nome: 'CodiceLab', chiave: 'codicelab.v1', pulisci, viste: [['lezioni', 'Lezioni', vLezioni], ['foglio', 'Foglio libero', vFoglio], ['lezione', '', vLezione]] });
+lab({ nome: 'CodiceLab', chiave: 'codicelab.v1', pulisci, viste: [['lezioni', 'Lezioni', vLezioni], ['progetti', 'Progetti', vProgetti], ['foglio', 'Foglio', vFoglio], ['glossario', 'Glossario', vGlossario], ['lezione', '', vLezione], ['progetto', '', vProgetto], ['lento', '', vLento], ['attestato', '', vAttestato]] });
 </script></body></html>

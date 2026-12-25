@@ -21,8 +21,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--forte)}i
 .si{color:#17693f;font-weight:600}.no{color:#a92a1d;font-weight:600}
 @media(prefers-color-scheme:dark){.si{color:#7bdba9}.no{color:#ff9d8c}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--fondo);padding:12px 18px;border-radius:var(--r);z-index:20;width:max-content;max-width:92vw}
+@media(prefers-reduced-motion:no-preference){#m.entra>*{animation:entra .38s cubic-bezier(.2,.8,.3,1) backwards}#m.entra>:nth-child(2){animation-delay:.05s}#m.entra>:nth-child(3){animation-delay:.1s}#m.entra>:nth-child(n+4){animation-delay:.15s}#m button{transition:transform .12s}#m button:active{transform:scale(.97)}@keyframes entra{from{opacity:0;transform:translateY(16px)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:560px){#testa{padding:0 14px}#nav{margin:0;width:100%;justify-content:space-between}#nav button{padding:0 5px;min-height:46px;font-size:.96rem}#marchio{min-height:46px}}
+#info-tasto{margin-left:6px}@media(max-width:560px){#info-tasto{margin-left:auto}#testa{padding:0 14px}#nav{margin:0;width:100%;justify-content:space-between}#nav button{padding:0 5px;min-height:46px;font-size:.96rem}#marchio{min-height:46px}}
 summary{padding-block:10px}
 /* fascia iniziale: un colore pieno e un disegno grande. Ogni app sceglie --ef (fondo) e --ei (scritte). */
 body{overflow-x:hidden;overflow-x:clip}

@@ -5,7 +5,7 @@
   const CHIAVE = 'preventivolab.v1', ROVINATI = CHIAVE + '-rovinati';
   const UNITA = ['ora', 'pezzo', 'm²', 'giorno', 'a corpo'];
   const STATI = ['bozza', 'inviato', 'accettato', 'rifiutato'];
-  const MAX = { qta: 99999999, prezzo: 99999999999, pct: 10000, logo: 210000 };
+  const MAX = { qta: 99999999, prezzo: 99999999999, pct: 10000, logo: 210000, firma: 120000 };
 
   function vuoto() {
     return {
@@ -26,6 +26,7 @@
   const data = (x, opz) => { if (opz && !x) return ''; serve(C.dataValida(x), 'data non valida'); return x; };
   const lista = (x, max = 20000) => (serve(Array.isArray(x) && x.length <= max, 'elenco non valido'), x);
   const logo = x => { const s = testo(x, MAX.logo); serve(!s || /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s), 'logo non valido'); return s; };
+  const firma = x => { const s = testo(x, MAX.firma); serve(!s || /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s), 'firma non valida'); return s; };
 
   const controlla = {
     dati(x) {
@@ -39,7 +40,7 @@
     },
     cliente(x) {
       ogg(x, 'cliente');
-      return { id: ident(x.id), nome: testo(x.nome, 120), telefono: testo(x.telefono, 60), email: testo(x.email, 120), indirizzo: testo(x.indirizzo, 200), note: testo(x.note), esempio: x.esempio === true };
+      return { id: ident(x.id), nome: testo(x.nome, 120), telefono: testo(x.telefono, 60), email: testo(x.email, 120), indirizzo: testo(x.indirizzo, 200), note: testo(x.note), sconto: intero(x.sconto ?? 0, 0, MAX.pct), esempio: x.esempio === true };
     },
     voce(x) {
       ogg(x, 'voce');
@@ -58,6 +59,7 @@
         titolo: testo(x.titolo, 200), righe: lista(x.righe, 500).map(controlla.riga), sconto: intero(x.sconto, 0, MAX.pct), acconto: intero(x.acconto, 0, MAX.pct),
         ivaModo: uno(x.ivaModo, ['iva', 'senza']), notaIva: testo(x.notaIva, 500), note: testo(x.note, 3000),
         accettatoIl: data(x.accettatoIl, true), pagareEntro: data(x.pagareEntro, true),
+        inviatoIl: data(x.inviatoIl, true), firma: firma(x.firma), firmatoIl: data(x.firmatoIl, true),
         pagamenti: lista(x.pagamenti, 500).map(p => (ogg(p, 'pagamento'), { id: ident(p.id), data: data(p.data), cents: intero(p.cents, 1, Number.MAX_SAFE_INTEGER), nota: testo(p.nota, 200) })),
         esempio: x.esempio === true
       };

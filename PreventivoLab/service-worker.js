@@ -1,5 +1,5 @@
 /* Prima la rete, se non c'è la copia salvata. Cancella solo le proprie cache vecchie. */
-const PREFISSO = 'preventivolab-', CACHE = PREFISSO + 'v3';
+const PREFISSO = 'preventivolab-', CACHE = PREFISSO + 'v4';
 const FILE = ['./', 'index.html', 'stile.css', 'calcoli.js', 'dati.js', 'esempio.js', 'stampa.js', 'app.js', 'manifesto.svg', 'manifest.webmanifest', 'icona.svg', 'icona-192.png', 'icona-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

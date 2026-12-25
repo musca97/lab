@@ -1,0 +1,47 @@
+# Raccoglie le notizie di NotizieLab ogni 30 minuti e le mette sul ramo «notizie».
+# Il ramo «notizie» ha sempre un solo commit, riscritto a ogni giro.
+# Attenzione: nei depositi pubblici GitHub spegne i lavori a orario dopo 60 giorni senza attività.
+
+name: notizie
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notizie
+  cancel-in-progress: false
+
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Riprende i file del giro prima
+        run: |
+          mkdir -p "$RUNNER_TEMP/dati"
+          if git fetch --depth=1 origin notizie; then
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dati"
+          fi
+
+      - name: Legge i feed
+        run: python NotizieLab/raccogli.py --uscita "$RUNNER_TEMP/dati"
+
+      - name: Riscrive il ramo notizie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/dati"
+          git init -q -b notizie
+          git add ./*.json
+          git -c user.name=notizie -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Notizie"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" notizie

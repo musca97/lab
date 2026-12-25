@@ -9,12 +9,45 @@ const inEuro = (id, segnaposto, valore) => el('input', { id, inputmode: 'decimal
 function vistaProbabilita(metti) {
   const nuova = gioco => { bozza = { gioco }; vista = 'nuova'; disegna(); scrollTo(0, 0); };
   metti(el('h1', {}, '🎯 Che probabilità ho?'), el('p', { c: 'mut' }, 'Scegli il gioco. Il conto lo faccio io.'),
-    bott('🎫 Schedina', () => nuova(SCOMMESSE)), bott('🎰 Macchinetta o slot online', () => vai('macchinetta')),
+    bott('🧮 Ho una quota: che probabilità ho?', () => vai('quote')), bott('🎫 Schedina intera, anche da testo o PDF', () => nuova(SCOMMESSE)), bott('🎰 Macchinetta o slot online', () => vai('macchinetta')),
     bott('🎡 Roulette', () => vai('roulette')), bott('🎟️ Gratta e Vinci', () => vai('gratta')),
     bott('🔢 Lotto e SuperEnalotto', () => nuova(LOTTO)),
     el('div', { c: 'card', style: 'margin-top:12px' }, el('h2', {}, 'La regola che vale per tutti'),
       el('p', {}, 'Il banco paga sempre meno del giusto. Una sera si può vincere; giocando tanto, in media, si perde.')));
 }
+
+/* ---------- dalla quota alla probabilità ---------- */
+function vistaQuote(metti) {
+  const quote = [''], lista = el('div', {}), out = el('div', { 'aria-live': 'polite' }), soldi = inEuro('qsoldi', 'es. 10');
+  const leggi = t => { const n = Number(t.trim().replace(',', '.')); return quotaOk(n) ? n : null; };
+  const eventi = () => quote.filter(t => t.trim()).map(t => ({ e: '', p: '', q: leggi(t), esito: 'attesa', tutte: null }));
+  const conta = () => {
+    const ev = eventi(), m = leggiEuro(soldi.value), qt = quotaTotale(ev); out.textContent = '';
+    if (!qt) return;
+    if (ev.length > 1) out.append(el('p', { c: 'mut', style: 'margin-top:12px' }, 'Devono uscire tutte e ' + ev.length + '. Quota totale ' + decimale(qt) + '.'));
+    out.append(cartaSchedina(ev, m, null), bott('✋ Mi fermo: fai la pausa', () => vai('freno'), 'p'),
+      bott('Ho giocato: segna la schedina', () => { bozza = { gioco: SCOMMESSE, messo: m || undefined, eventi: ev }; vista = 'nuova'; disegna(); scrollTo(0, 0); }));
+  };
+  const righe = () => {
+    lista.textContent = '';
+    quote.forEach((t, i) => {
+      const dice = el('p', { c: 'mut', style: 'margin:4px 0 0' }), id = 'quota' + i;
+      const scrivi = () => { const q = leggi(quote[i]); dice.textContent = q ? 'Esce circa ' + percVera(probEvento({ q }).p) + ' delle volte.' : quote[i].trim() ? 'Scrivi la quota così: 1,10 oppure 3. Deve essere più alta di 1.' : ''; };
+      const campo = el('input', { id, inputmode: 'decimal', autocomplete: 'off', maxlength: 9, placeholder: 'es. 1,30', value: t || null, oninput: () => { quote[i] = campo.value; scrivi(); conta(); } });
+      lista.append(el('label', { for: id }, quote.length > 1 ? 'Quota ' + (i + 1) : 'Quota'), quote.length > 1
+        ? el('div', { style: 'display:flex;gap:6px' }, campo, el('button', { type: 'button', c: 'mini', 'aria-label': 'Togli la quota ' + (i + 1), onclick: () => { quote.splice(i, 1); righe(); conta(); } }, '✕')) : campo, dice);
+      scrivi();
+    });
+  };
+  const altra = bott('+ Aggiungi un\'altra quota', () => { if (quote.length >= 20) return toast('Al massimo 20 quote.'); quote.push(''); righe(); conta(); $('quota' + (quote.length - 1)).focus(); });
+  soldi.oninput = conta; righe();
+  metti(el('h1', {}, '🧮 Dalla quota alla probabilità'), el('div', { c: 'card' }, el('p', {}, 'Scrivi la quota che vedi sulla schedina. Se hai più partite, aggiungile tutte.'), lista, altra, campoDi('Quanto metti (€, facoltativo)', soldi)), out,
+    el('div', { c: 'card', style: 'margin-top:12px' }, el('h2', {}, 'Quante volte esce, circa'),
+      [1.1, 1.3, 2, 3, 10].map(q => el('div', { c: 'riga' }, el('span', {}, 'Quota ' + decimale2(q)), el('b', {}, Math.round(probEvento({ q }).p * 100) + ' volte su 100'))),
+      el('p', { c: 'mut', style: 'margin-top:10px' }, 'Più la quota è alta, più è difficile che esca. Il conto è 100 diviso la quota: con 1,10 fa 91. Il banco però paga meno del giusto, quindi tolgo circa il 6% e resta 86. È una stima: nello sport la probabilità esatta non la conosce nessuno.')),
+    bott('Altri giochi', () => vai('probabilita')));
+}
+const decimale2 = x => x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /* ---------- roulette: conto esatto ---------- */
 // [nome, numeri coperti, quanto paga per 1 puntato]
@@ -172,7 +205,7 @@ function cartaInizio() {
 let nascosta = 0;
 function bloccaSeServe() {
   if (!D || !cifrato || !nascosta || Date.now() - nascosta < 5 * 60000 || vista === 'nuova' || vista === 'esiti') return false;
-  Archivio.chiudi(); D = null; vista = 'oggi'; document.querySelectorAll('.velo').forEach(v => v.remove()); disegna(); return true;
+  Archivio.chiudi(); D = null; Conto.carica(null); vista = 'oggi'; document.querySelectorAll('.velo').forEach(v => v.remove()); disegna(); return true;
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) nascosta = Date.now(); else { bloccaSeServe(); nascosta = 0; } });
 
@@ -184,6 +217,6 @@ function cartaInstalla() {
   const mela = /iPhone|iPad/.test(navigator.userAgent);
   return card(el('h2', {}, '📲 Mettila sul telefono'), invito ? bott('Installa l\'app', async () => { const i = invito; invito = null; try { await i.prompt(); } catch { } disegna(); }, 'p')
     : el('p', {}, mela ? 'In Safari tocca Condividi, poi «Aggiungi alla schermata Home».' : 'Apri il menu del browser e tocca «Installa app» o «Aggiungi a schermata Home».'),
-    el('p', { c: 'mut' }, 'Poi si apre anche senza internet. I dati restano su questo dispositivo.'));
+    el('p', { c: 'mut' }, 'Poi si apre anche senza internet.' + (Conto.dentro ? '' : ' I dati restano su questo dispositivo.')));
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('service-worker.js').catch(() => {});

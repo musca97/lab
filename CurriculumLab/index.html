@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CurriculumLab</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="CurriculumLab"><meta property="og:description" content="Rispondi a una domanda alla volta e il curriculum si scrive."><meta property="og:url" content="https://musca97.github.io/lab/CurriculumLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/CurriculumLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../comune/curriculum-192.png">
+<meta name="description" content="Il curriculum si fa rispondendo a una domanda alla volta."><meta name="theme-color" content="#17245c"><link rel="icon" href="../comune/curriculum.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
+<style>
+:root{--fondo:#f4f1e8;--foglio:#fffdf7;--ink:#17245c;--mut:#555b78;--riga:#d9d3c0;--forte:#17245c;--sulforte:#fff;--accento:#b98a2e;--testa:#fffdf7;--sutesta:#17245c;--tit:Constantia,Cambria,"Hoefler Text",Georgia,serif;--r:4px;--largo:1100px;--rosso:#9b2f2f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#0e1230;--foglio:#191f45;--ink:#eef0fb;--mut:#b0b6d6;--riga:#343c6c;--forte:#c9d3ff;--sulforte:#10163a;--testa:#090c24;--sutesta:#eef0fb;--rosso:#ff9d92}}
+body{background-image:repeating-linear-gradient(transparent 0 31px,rgba(90,100,160,.09) 31px 32px)}
+#testa{border-bottom:3px double var(--sutesta)}#marchio{font-style:italic;font-size:1.5rem}
+h1,h2{font-weight:700;letter-spacing:-.005em}
+@media(max-width:360px){#testa{padding:0 8px}#nav button{padding:0 3px;font-size:.89rem}}
+.eroe{--ef:#17245c;--ei:#fbf8ef}
+.foglio{border-top:2px solid var(--ink);box-shadow:0 1px 0 var(--riga),0 8px 18px rgba(23,36,92,.07)}.foglio>h2:first-child{margin-top:0}
+.domandona{max-width:640px;margin:0 auto}.domandona h1{font-size:clamp(1.7rem,6vw,2.4rem)}.passi{display:flex;align-items:center;gap:10px;margin-bottom:14px}.passi .barra{flex:1;height:6px}
+.scelte{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.scelte button{min-height:44px;padding:8px 13px;font-weight:400;text-align:left;max-width:100%}.scelte button[aria-pressed=true]{background:var(--forte);border-color:var(--forte);color:var(--sulforte)}
+.quando{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+fieldset{border:0;padding:0;margin:14px 0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:6px}
+.spunta{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;margin:2px 0;overflow-wrap:anywhere}.spunta span{min-width:0}
+.voce{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--riga);padding:8px 0}.voce>div{min-width:0;flex:1 1 150px;overflow-wrap:anywhere}.voce button{min-height:44px}
+.frase{display:flex;gap:6px;align-items:flex-start;margin-bottom:8px}.frase textarea{flex:1;min-height:48px}.frase button{flex:none;width:44px;padding:0}
+.esempio{font-style:italic;color:var(--mut)}
+.banco{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.banco{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.banco>.destra{position:sticky;top:12px}}
+@media(max-width:899px){.banco>.destra:not(.aperta){display:none}}@media(min-width:900px){.solotel{display:none!important}}
+.modelli{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.modelli button{display:block;padding:5px;font-size:.85rem;min-width:0;overflow:hidden}.modelli button[aria-pressed=true]{outline:3px solid var(--accento)}.modelli svg{display:block;width:100%;height:auto;margin-bottom:4px;background:#fff}
+.colori{display:flex;flex-wrap:wrap;gap:8px}.colori button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--riga)}.colori button[aria-pressed=true]{border:3px solid var(--foglio);outline:3px solid var(--ink)}
+.vetro{width:100%;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(10,16,50,.25);position:relative}.vetro>.cv{transform-origin:0 0}
+.vetro>.taglio{position:absolute;left:0;right:0;border-top:2px dashed #b4443a;pointer-events:none;z-index:3}
+.lampo{position:fixed;inset:0;z-index:10000;background:#0b0f2b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;color:#fff}.lampo .vetro{max-width:min(96vw,calc((100vh - 110px)*.707))}.lampo>b{font:700 1.6rem var(--tit)}
+.cv [data-visto]{outline:3px solid #1c8a56;outline-offset:1px;background:rgba(40,170,100,.14)!important;color:inherit}.cv [data-perso]{outline:3px dashed #c4452f;outline-offset:1px}
+.annuncio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}mark{border-radius:3px;padding:1px 2px;color:#111}mark.c{background:#a9e6c2}mark.m{background:#ffd48a;text-decoration:underline dotted}
+.avviso{border-left:4px solid var(--accento);padding:2px 0 2px 12px;margin:0 0 14px}.avviso.g{border-color:var(--rosso)}.avviso p{margin:0 0 6px}
+.orig{width:96px;height:120px;object-fit:cover;border:1px solid var(--riga)}
+/* ---------- il foglio A4: uguale a video e in stampa, sempre chiaro ---------- */
+.cv{--c:#1d3478;--fc:Cambria,Georgia,serif;position:relative;width:210mm;min-height:297mm;background:#fff;color:#1d1d22;font:10pt/1.36 var(--fc);text-align:left;color-scheme:light;overflow-wrap:break-word;-webkit-text-size-adjust:none;text-size-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;isolation:isolate}
+.cv *{box-sizing:border-box;max-height:999999px}.cv p{margin:0;max-width:none}.cv h1,.cv h2,.cv h3{font-family:var(--fc);margin:0;letter-spacing:0;text-wrap:wrap}.cv ul{margin:1mm 0 0;padding-left:4.5mm}.cv li{margin:0}
+.cv table.pag{width:100%;border-collapse:collapse;table-layout:fixed}.cv table.pag td{padding:0;vertical-align:top}.cv .sp{height:11mm}
+.cv table.pag td.corpo{padding:0 16mm}
+.cv .entra,.cv .capo,.cv .testata,.cv .chiusa{break-inside:avoid;page-break-inside:avoid}
+.cv .entra{margin-bottom:2.6mm}.cv .entra.breve{margin-bottom:.9mm}.cv .sez{margin-top:3.8mm}.cv h2{font-size:12pt;color:var(--c);break-after:avoid;margin-bottom:2mm}
+.cv h3{font-size:11pt;font-weight:700}.cv .dove{color:#43434d}.cv .date{font-size:9.2pt;color:#55555f;font-variant-numeric:lining-nums tabular-nums}
+.cv .consenso{font-size:8pt;color:#4c4c55;margin-top:5mm;line-height:1.35}
+.cv .ritratto{width:30mm;height:37.5mm;object-fit:cover;display:block}
+.cv .contatti span{display:inline-block;margin-right:4mm}.cv .nome{font-size:25pt;line-height:1.08}.cv .titolo{font-size:12.5pt}
+.cv .riga1{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}.cv .riga1>.date{white-space:nowrap}
+/* 1 classico */
+.m-classico .testata{text-align:center;border-bottom:.6pt solid var(--c);padding-bottom:4mm;box-shadow:0 1.3mm 0 -1mm var(--c)}.m-classico .ritratto{margin:0 auto 2mm;width:22mm;height:27.5mm}.m-classico .nome{color:var(--c);font-weight:400;letter-spacing:.02em;text-transform:uppercase;font-size:23pt}.m-classico .titolo{font-style:italic;margin:1.5mm 0}.m-classico .contatti span{margin:0 2.5mm;font-size:9.5pt}
+.m-classico h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.04em;text-align:center;font-weight:700;border-bottom:.4pt solid #bbb;padding-bottom:1.2mm}
+/* 2 colonna */
+.m-colonna .striscia{position:absolute;left:0;top:0;bottom:0;width:66mm;background:var(--c);z-index:-1}
+.m-colonna table.pag td.corpo{padding:0}.m-colonna .lato{float:left;width:66mm;padding:0 7mm;color:#fff}.m-colonna .lato h2{color:#fff;font-size:10pt;text-transform:uppercase;letter-spacing:.03em;border-bottom:.5pt solid rgba(255,255,255,.55);padding-bottom:1mm}.m-colonna .lato .date,.m-colonna .lato .dove{color:#e8e8f2}.m-colonna .lato .ritratto{width:38mm;height:38mm;border-radius:50%;margin:0 auto 6mm;border:1mm solid #fff}.m-colonna .lato .contatti span{display:block;margin:0 0 1.8mm;font-size:9.5pt}
+.m-colonna .centro{margin-left:66mm;padding:0 12mm 0 9mm}.m-colonna .centro .testata{margin-bottom:2mm}.m-colonna .nome{color:var(--c);font-size:27pt}.m-colonna .titolo{margin-top:2mm;padding-top:2mm;border-top:2mm solid transparent;background:linear-gradient(var(--c),var(--c)) left top/18mm 1.2mm no-repeat}
+.m-colonna .centro h2{font-size:13pt}
+/* 3 fascia con linea del tempo */
+.m-fascia .testata{background:var(--c);color:#fff;margin:-11mm -16mm 1mm;padding:10mm 16mm 7mm;display:flex;gap:8mm;align-items:center}.m-fascia .testata>div{flex:1;min-width:0}.m-fascia .nome{font-size:31pt;font-weight:700}.m-fascia .titolo{font-size:13pt;margin:1.5mm 0 3mm;text-transform:uppercase;letter-spacing:.03em}.m-fascia .contatti{font-size:9.5pt}.m-fascia .ritratto{border:1.2mm solid #fff}
+.m-fascia h2{display:flex;align-items:center;gap:3mm}.m-fascia h2::after{content:"";flex:1;height:1.6mm;background:var(--c);opacity:.16}
+.m-fascia .tempo .entra{display:grid;grid-template-columns:30mm minmax(0,1fr);margin:0}.m-fascia .tempo .quandoc{text-align:right;padding-right:5mm;color:var(--c);font-weight:700}.m-fascia .tempo .quandoc .date{color:inherit}.m-fascia .tempo .cosa{border-left:.7mm solid var(--c);padding:0 0 3mm 6mm;position:relative}.m-fascia .tempo .cosa::before{content:"";position:absolute;left:-2.1mm;top:1.2mm;width:3.5mm;height:3.5mm;border-radius:50%;background:#fff;border:.8mm solid var(--c)}
+/* 4 margine: titoli di lato, tanto bianco */
+.m-margine table.pag td.corpo{padding:0 18mm}.m-margine .testata{display:flex;justify-content:space-between;gap:8mm;align-items:flex-end;padding:1mm 0 5mm;border-bottom:2.2mm solid #17171c}.m-margine .testata>div{min-width:0}.m-margine .nome{font-size:34pt;font-weight:400;line-height:.98;letter-spacing:-.02em}.m-margine .nome em{display:block;font-style:normal;font-weight:700;color:var(--c)}.m-margine .titolo{margin:4mm 0 2mm}.m-margine .contatti{font-size:9.2pt;color:#43434d}
+.m-margine .sez{display:flow-root;border-top:.4pt solid #999;padding-top:2.2mm;margin-top:2mm}.m-margine .sez:first-of-type{border-top:0}.m-margine h2{float:left;width:36mm;font-size:9pt;text-transform:uppercase;letter-spacing:.03em;line-height:1.5}.m-margine .dentro{margin-left:42mm}
+/* 5 riquadri: prima le cose che sai fare */
+.m-riquadri .testata{border:1.2mm solid var(--c);border-radius:4mm;padding:4mm 6mm;display:flex;gap:6mm;align-items:center}.m-riquadri .testata>div{flex:1;min-width:0}.m-riquadri .nome{color:var(--c)}.m-riquadri .titolo{display:inline-block;background:var(--c);color:#fff;border-radius:2mm;padding:.8mm 3mm;margin:2mm 0 3mm;font-size:11pt}.m-riquadri .ritratto{border-radius:3mm}
+.m-riquadri h2{font-size:11pt;color:#fff;background:var(--c);display:inline-block;padding:1mm 4mm;border-radius:10mm}
+.m-riquadri .caselle{display:flex;flex-wrap:wrap;gap:2.5mm}.m-riquadri .caselle .entra{flex:1 1 52mm;margin:0;background:#f0f1f6;border-radius:2.5mm;padding:2.6mm 3.5mm}.m-riquadri .sez>.entra,.m-riquadri .sez>.capo .entra{border-left:1.2mm solid var(--c);padding-left:4mm}.m-riquadri .caselle+.nulla{display:none}
+/* lettera */
+.cv.lettera table.pag td.corpo{padding:6mm 24mm}.cv.lettera{font-size:11.5pt;line-height:1.55}.cv.lettera .mitt{border-bottom:1.2mm solid var(--c);padding-bottom:4mm;margin-bottom:10mm}.cv.lettera .testo p{margin:0 0 4mm;white-space:pre-wrap}
+#stampa{display:none}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;overflow:visible!important}body>*:not(#stampa){display:none!important}#stampa{display:block!important}#stampa .cv{min-height:296mm}#stampa .m-colonna .striscia{position:fixed;height:100%}}
+</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+'use strict';
+const MODELLI = [['classico', 'Classico', 'Centrato, sobrio. Va bene quasi ovunque.'], ['colonna', 'Colonna', 'Contatti e lingue su una fascia di lato.'], ['fascia', 'Linea del tempo', 'Testata colorata e date in fila.'], ['margine', 'Arioso', 'Nome grande e tanto spazio bianco.'], ['riquadri', 'Riquadri', 'Mette in cima quello che sai fare. Buono se hai lavorato poco.']];
+const TINTE = [['#1d3478', 'Blu inchiostro'], ['#23232b', 'Nero'], ['#7a1f35', 'Bordeaux'], ['#1f5a44', 'Verde scuro'], ['#12586a', 'Ottanio']];
+const CARATTERI = [['cambria', 'Con le grazie', 'Cambria,Constantia,Georgia,serif'], ['calibri', 'Semplice', 'Calibri,Carlito,"Segoe UI",Arial,sans-serif'], ['palatino', 'Da libro', '"Palatino Linotype",Palatino,"Book Antiqua",serif'], ['trebuchet', 'Rotondo', '"Trebuchet MS","Segoe UI",sans-serif']];
+const TIPI = [['lavoro', 'Un lavoro', 'anche stagionale, a chiamata o nella ditta di famiglia'], ['stage', 'Stage o tirocinio', 'anche quello della scuola'], ['volont', 'Volontariato', 'oratorio, associazione, soccorso'], ['casa', 'Cura della famiglia o della casa', 'per esempio un nonno o i figli'], ['progetto', 'Un progetto mio', 'un lavoro di scuola, una pagina, un torneo organizzato'], ['pausa', 'Una pausa', 'un periodo senza lavoro']];
+const LIVELLI = [['madre', 'Madrelingua'], ['A1', 'A1, poche parole'], ['A2', 'A2, frasi semplici'], ['B1', 'B1, me la cavo'], ['B2', 'B2, parlo abbastanza bene'], ['C1', 'C1, molto bene'], ['C2', 'C2, come un madrelingua']];
+const CONSENSO = 'Autorizzo il trattamento dei miei dati personali presenti in questo curriculum ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003, ai fini della ricerca e selezione del personale.';
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const GIORNATE = [
+  ['Bar e ristorante', ['Servizio ai tavoli e presa delle ordinazioni', 'Preparazione di caffè e bevande al banco', 'Aiuto in cucina e preparazione degli ingredienti', 'Gestione della cassa e dei pagamenti', 'Pulizia della sala e del banco', 'Consegne a domicilio']],
+  ['Negozio', ['Assistenza ai clienti nella scelta dei prodotti', 'Gestione della cassa e dei pagamenti', 'Sistemazione della merce sugli scaffali', 'Controllo delle scadenze e delle scorte', 'Apertura e chiusura del negozio', 'Gestione di resi e cambi']],
+  ['Ufficio', ['Risposta al telefono e alle email', 'Inserimento di dati al computer', 'Archiviazione dei documenti', 'Gestione degli appuntamenti', 'Preparazione di fatture e documenti', 'Accoglienza delle persone in ingresso']],
+  ['Magazzino e fabbrica', ['Carico e scarico della merce', 'Preparazione degli ordini e imballaggio', 'Controllo di qualità dei pezzi', 'Lavoro in catena di montaggio', 'Uso del transpallet', 'Inventario del magazzino']],
+  ['Bambini e anziani', ['Assistenza a una persona anziana nelle attività quotidiane', 'Cura dei bambini e aiuto con i compiti', 'Preparazione dei pasti', 'Accompagnamento a visite e commissioni', 'Organizzazione di giochi e attività', 'Attenzione agli orari delle medicine']],
+  ['Cantiere, officina, pulizie', ['Pulizia di uffici, scale o appartamenti', 'Aiuto nei lavori di muratura o imbiancatura', 'Manutenzione e piccole riparazioni', 'Uso di attrezzi manuali ed elettrici', 'Cura del verde', 'Rispetto delle regole di sicurezza']]];
+const FUORI = [['Seguo o ho seguito un familiare anziano o malato', 'Assistenza quotidiana a un familiare', 'per due anni ho gestito orari, visite e medicine di mia nonna'], ['Tengo i conti e le scadenze di casa', 'Gestione di spese e scadenze', 'pago bollette e rate e controllo il bilancio di casa ogni mese'], ['Organizzo gli orari di più persone', 'Organizzazione di orari e appuntamenti', 'metto insieme scuola, sport e visite di tre persone'], ['Faccio volontariato', 'Lavoro in gruppo in un\'associazione', 'ogni sabato preparo i pacchi con altre sei persone'], ['Gioco o ho giocato in una squadra', 'Gioco di squadra e costanza', 'sei anni di pallavolo, tre allenamenti a settimana'], ['Faccio l\'animatore o alleno i più piccoli', 'Gestione di gruppi di ragazzi', 'due estati al centro estivo con venti bambini'], ['Cucino per tante persone', 'Organizzazione di pasti per gruppi', 'alle feste della parrocchia cucino per sessanta'], ['Aggiusto cose in casa o per gli amici', 'Piccole riparazioni', 'monto mobili, cambio prese, aggiusto biciclette'], ['Curo una pagina social o faccio video', 'Contenuti per i social', 'gestisco la pagina della squadra, due post a settimana'], ['Sbrigo le pratiche della famiglia agli sportelli', 'Pratiche e rapporti con gli uffici', 'ISEE, iscrizioni e prenotazioni le faccio io']];
+const SAPERI = ['Uso dell\'email', 'Word e documenti', 'Excel e fogli di calcolo', 'Uso della cassa', 'Attestato HACCP', 'Patentino del muletto', 'Attestato di primo soccorso', 'Corso sicurezza sul lavoro', 'Uso dei social', 'Programmi di grafica'];
+const PAUSE = [['Ho seguito la famiglia', 'Periodo dedicato alla cura della famiglia'], ['Sono stato a casa con un figlio piccolo', 'Congedo dal lavoro per la cura di un figlio'], ['Problemi di salute (non serve dire quali)', 'Pausa per motivi personali, oggi conclusa'], ['Ho studiato o fatto corsi', 'Periodo di studio e aggiornamento'], ['Cercavo lavoro', 'Ricerca di un nuovo impiego, con lavori occasionali e corsi'], ['Ero all\'estero o ho cambiato città', 'Trasferimento e periodo di ambientamento'], ['Motivi miei', 'Pausa per motivi personali']];
+/* ---------- dati ---------- */
+const lista = x => Array.isArray(x) ? x : [], ogg = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+const idOk = x => typeof x === 'string' && /^[a-z0-9]{1,30}$/i.test(x) ? x : nuovoId();
+const meseOk = x => typeof x === 'string' && /^(19|20)\d\d(-(0[1-9]|1[0-2]))?$/.test(x) ? x : '';
+const fotoOk = x => typeof x === 'string' && x.length < 120000 && /^data:image\/jpeg;base64,[\w+/=]+$/.test(x) ? x : '';
+const PASSI = ['nome', 'cerco', 'contatti', 'lavorato', 'e_tipo', 'e_ruolo', 'e_quando', 'e_giornata', 'e_frasi', 'e_altra', 'studio', 'lingue', 'sai', 'fuori', 'profilo'];
+const unaVersione = v => ({ id: idOk(v.id), nome: testo(v.nome, 60) || 'Il mio curriculum', titolo: testo(v.titolo, 90), profilo: testo(v.profilo, 800), annuncio: testo(v.annuncio, 6000), via: lista(v.via).filter(x => typeof x === 'string' && /^[a-z0-9]{1,30}$/i.test(x)).slice(0, 200),
+  mod: MODELLI.some(m => m[0] === v.mod) ? v.mod : 'classico', tinta: intero(v.tinta, 0, TINTE.length - 1, 0), car: CARATTERI.some(c => c[0] === v.car) ? v.car : 'cambria', conFoto: v.conFoto !== false, consenso: v.consenso !== false });
+function pulisci(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d) || d.esp !== undefined && !Array.isArray(d.esp)) throw new Error('dati non validi');
+  const c = ogg(d.chi), versioni = lista(d.versioni).slice(0, 40).map(v => unaVersione(ogg(v)));
+  if (!versioni.length) versioni.push(unaVersione({ id: 'base' }));
+  return { chi: { nome: testo(c.nome, 50), cognome: testo(c.cognome, 50), titolo: testo(c.titolo, 90), citta: testo(c.citta, 80), tel: testo(c.tel, 40), email: testo(c.email, 90), link: testo(c.link, 120), nascita: testo(c.nascita, 30), patente: testo(c.patente, 40), profilo: testo(c.profilo, 800), foto: fotoOk(c.foto) },
+    esp: lista(d.esp).slice(0, 60).map(e => ({ id: idOk(ogg(e).id), tipo: TIPI.some(t => t[0] === e?.tipo) ? e.tipo : 'lavoro', ruolo: testo(ogg(e).ruolo, 90), posto: testo(ogg(e).posto, 90), da: meseOk(ogg(e).da), a: meseOk(ogg(e).a), ora: ogg(e).ora === true, frasi: lista(ogg(e).frasi).filter(f => typeof f === 'string').slice(0, 12).map(f => f.slice(0, 220)) })),
+    studi: lista(d.studi).slice(0, 30).map(e => ({ id: idOk(ogg(e).id), titolo: testo(ogg(e).titolo, 110), scuola: testo(ogg(e).scuola, 110), da: meseOk(ogg(e).da), a: meseOk(ogg(e).a), ora: ogg(e).ora === true, nota: testo(ogg(e).nota, 220) })),
+    lingue: lista(d.lingue).slice(0, 15).map(l => ({ id: idOk(ogg(l).id), lingua: testo(ogg(l).lingua, 30), liv: LIVELLI.some(x => x[0] === l?.liv) ? l.liv : 'A2' })).filter(l => l.lingua),
+    comp: lista(d.comp).slice(0, 60).map(x => ({ id: idOk(ogg(x).id), t: testo(ogg(x).t, 90), es: testo(ogg(x).es, 180) })).filter(x => x.t),
+    interessi: testo(d.interessi, 250), versioni, corrente: versioni.some(v => v.id === d.corrente) ? d.corrente : versioni[0].id,
+    lettere: lista(d.lettere).slice(0, 40).map(l => ({ id: idOk(ogg(l).id), azienda: testo(ogg(l).azienda, 90), ruolo: testo(ogg(l).ruolo, 90), visto: testo(ogg(l).visto, 120), perche: testo(ogg(l).perche, 300), porto: testo(ogg(l).porto, 400), quando: testo(ogg(l).quando, 120), testo: testo(ogg(l).testo, 3000) })),
+    prove: lista(d.prove).slice(-20).map(p => ({ id: idOk(ogg(p).id), g: giornoOk(ogg(p).g) || oggi(), visti: intero(ogg(p).visti, 0, 20, 0), tot: intero(ogg(p).tot, 0, 20, 0) })),
+    passo: PASSI.includes(d.passo) ? d.passo : 'nome', dentro: testo(d.dentro, 30), fatta: d.fatta === true };
+}
+/* ---------- frasi: da «sistemavo gli scaffali» a «Sistemazione degli scaffali» ---------- */
+const VERBI = (() => {
+  const t = new Map(), v = (inf, nome, prep, extra) => { const r = inf.slice(0, -3), fine = inf.slice(-3); [inf, r + 'o', r + (fine === 'are' ? 'avo' : fine === 'ere' ? 'evo' : 'ivo'), 'ho ' + r + (fine === 'are' ? 'ato' : fine === 'ere' ? 'uto' : 'ito'), ...(extra || [])].forEach(f => t.set(f, [nome, prep])); };
+  v('servire', 'Servizio', 'a'); v('gestire', 'Gestione', 'di', ['gestisco']); v('sistemare', 'Sistemazione', 'di'); v('preparare', 'Preparazione', 'di'); v('pulire', 'Pulizia', 'di', ['pulisco']); v('rispondere', 'Risposta', '', ['ho risposto']); v('controllare', 'Controllo', 'di'); v('organizzare', 'Organizzazione', 'di'); v('seguire', 'Assistenza', 'a'); v('aiutare', 'Aiuto', 'a'); v('assistere', 'Assistenza', 'a', ['ho assistito']); v('vendere', 'Vendita', 'di'); v('consegnare', 'Consegna', 'di'); v('caricare', 'Carico', 'di'); v('scaricare', 'Scarico', 'di'); v('cucinare', 'Preparazione', 'di'); v('accogliere', 'Accoglienza', 'di', ['accolgo', 'ho accolto']); v('insegnare', 'Insegnamento', 'di'); v('montare', 'Montaggio', 'di'); v('riparare', 'Riparazione', 'di'); v('archiviare', 'Archiviazione', 'di'); v('inserire', 'Inserimento', 'di', ['inserisco']); v('compilare', 'Compilazione', 'di'); v('ordinare', 'Riordino', 'di'); v('guidare', 'Guida', 'di'); v('usare', 'Uso', 'di'); v('incassare', 'Incasso', 'di'); v('stirare', 'Stiratura', 'di'); v('lavare', 'Lavaggio', 'di'); v('curare', 'Cura', 'di'); v('accompagnare', 'Accompagnamento', 'di'); v('chiamare', 'Telefonate', 'a'); v('spiegare', 'Spiegazione', 'di'); v('fotografare', 'Fotografie', 'a'); v('portare', 'Trasporto', 'di'); v('chiudere', 'Chiusura', 'di'); v('aprire', 'Apertura', 'di', ['apro']);
+  v('fare', '', '', ['faccio', 'facevo', 'ho fatto']); v('tenere', 'Cura', 'di', ['tengo', 'ho tenuto']); v('mettere', 'Sistemazione', 'di', ['ho messo']); v('lavorare', 'Lavoro', '');
+  return t;
+})();
+const contrai = (prep, resto) => {
+  const m = resto.match(/^(il|lo|la|i|gli|le|un|uno|una)\s+|^(l['’])/i);
+  if (!prep) return ' ' + resto;
+  if (/^(a|al|allo|alla|ai|agli|alle|all['’]|in|nel|nello|nella|nei|negli|nelle|con|per|di|del|dello|della|dei|degli|delle|dell['’]|da|dal|su|sul)(\s|$|(?<=['’]))/i.test(resto)) return ' ' + resto;
+  if (!m || /^u/i.test(m[0])) return ' ' + (prep === 'di' ? 'di ' : 'a ') + resto;
+  const art = (m[1] || 'l\'').toLowerCase(), tab = prep === 'di' ? { il: 'del ', lo: 'dello ', la: 'della ', i: 'dei ', gli: 'degli ', le: 'delle ', 'l\'': 'dell\'' } : { il: 'al ', lo: 'allo ', la: 'alla ', i: 'ai ', gli: 'agli ', le: 'alle ', 'l\'': 'all\'' };
+  return ' ' + tab[art] + resto.slice(m[0].length);
+};
+const maiusc = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function monta(riga) {
+  let s = riga.trim().replace(/[.;,]+$/, '').replace(/\s+/g, ' ').replace(/^(io\s+)?(mi occupavo|mi occupo|mi sono occupat[oa])\s+(dell['’]|(?:dello|della|degli|delle|del|dei|di)(?=\s))\s*/i, (x, io, v, p) => 'gestivo ' + ({ di: '', del: 'il ', dello: 'lo ', della: 'la ', dei: 'i ', degli: 'gli ', delle: 'le ' }[p.toLowerCase()] ?? 'l\'')).replace(/^(io|poi|anche|e)\s+/i, '');
+  const parole = s.split(' '); let chiave = parole[0].toLowerCase(), n = 1; if (chiave === 'ho' && parole[1]) { chiave += ' ' + parole[1].toLowerCase(); n = 2; }
+  const v = VERBI.get(chiave), resto = parole.slice(n).join(' ');
+  if (v && resto && !v[0]) return maiusc(resto.replace(/^(il|lo|la|i|gli|le|un|uno|una)\s+|^l['’]/i, ''));
+  if (!v || !resto) return maiusc(s);
+  return v[0] + contrai(v[1], resto);
+}
+const spezza = t => t.split(/[\n;,]+|\.\s+|\s+e\s+(?=(?:poi\s+)?\S+(?:avo|evo|ivo)\b)/i).map(x => x.trim()).filter(x => x.length > 2).map(monta);
+/* ---------- date ---------- */
+const quandoTesto = m => !m ? '' : m.length === 4 ? m : MESI[+m.slice(5) - 1].slice(0, 3) + ' ' + m.slice(0, 4);
+const periodo = e => { const a = quandoTesto(e.da), b = e.ora ? 'oggi' : quandoTesto(e.a); return a && b ? (a === b ? a : a + ' – ' + b) : b || (a ? 'da ' + a : ''); };
+const mesiDi = (m, fine) => m ? +m.slice(0, 4) * 12 + (m.length > 4 ? +m.slice(5) - 1 : fine ? 11 : 0) : null;
+const adessoM = () => mesiDi(oggi().slice(0, 7));
+const perData = l => [...l].sort((x, y) => (y.ora ? 1e6 : mesiDi(y.a || y.da, true) ?? -1) - (x.ora ? 1e6 : mesiDi(x.a || x.da, true) ?? -1));
+function durata(e) {
+  const a = mesiDi(e.da), b = e.ora ? adessoM() : mesiDi(e.a, true); if (a === null || b === null || b < a) return '';
+  if (e.da.length === 4) { const n = +(e.ora ? oggi() : e.a).slice(0, 4) - +e.da; return n < 1 ? '' : n === 1 ? 'un anno' : n + ' anni'; }
+  const m = b - a + 1; return m < 2 ? 'un mese' : m < 12 ? m + ' mesi' : m < 24 ? 'un anno' + (m % 12 > 5 ? ' e mezzo' : '') : Math.floor(m / 12) + ' anni';
+}
+function proponiProfilo(d = D) {
+  const f = [], l = perData(d.esp.filter(e => e.ruolo && (e.tipo === 'lavoro' || e.tipo === 'stage'))), min = s => s.charAt(0).toLowerCase() + s.slice(1);
+  if (d.chi.titolo) f.push('Cerco lavoro come ' + min(d.chi.titolo) + '.');
+  if (l.length) f.push('Ho lavorato come ' + l.slice(0, 2).map(e => min(e.ruolo) + (durata(e) ? ' per ' + durata(e) : '') + (e.posto ? ' (' + e.posto + ')' : '')).join(' e come ') + '.');
+  else if (d.studi.find(s => s.titolo)) f.push((d.studi[0].ora ? 'Sto studiando per questo titolo: ' : 'Ho questo titolo di studio: ') + d.studi.find(s => s.titolo).titolo + '.');
+  const st = d.lingue.filter(x => x.liv !== 'madre'); if (st.length) f.push('Parlo ' + st.slice(0, 2).map(x => min(x.lingua) + ' (livello ' + x.liv + ')').join(' e ') + '.');
+  if (d.chi.patente) f.push('Ho la patente ' + d.chi.patente.replace(/^patente\s*/i, '') + '.');
+  return f.join(' ');
+}
+/* ---------- il foglio ---------- */
+const versione = () => D.versioni.find(v => v.id === D.corrente) || D.versioni[0];
+const ESEMPIO = () => pulisci({ chi: { nome: 'Giulia', cognome: 'Esempio', titolo: 'Addetta alle vendite', citta: 'Bologna', tel: '333 000 0000', email: 'giulia.esempio@example.com', patente: 'B', profilo: 'Cerco lavoro come addetta alle vendite. Ho lavorato per due anni in un panificio, al banco e alla cassa. Parlo inglese (livello B1).' },
+  esp: [{ id: 'e1', tipo: 'lavoro', ruolo: 'Commessa di panificio', posto: 'Panificio di quartiere, Bologna', da: '2023-03', a: '2025-04', frasi: ['Assistenza ai clienti al banco, circa cento al giorno', 'Gestione della cassa e dei pagamenti', 'Apertura del negozio alle 6:30'] }, { id: 'e2', tipo: 'stage', ruolo: 'Tirocinio in segreteria', posto: 'Studio di consulenza', da: '2022-02', a: '2022-05', frasi: ['Risposta al telefono e alle email', 'Archiviazione dei documenti'] }, { id: 'e3', tipo: 'volont', ruolo: 'Animatrice al centro estivo', posto: 'Oratorio San Paolo', da: '2021-06', a: '2021-08', frasi: ['Organizzazione di giochi per venti bambini'] }],
+  studi: [{ id: 's1', titolo: 'Diploma di ragioneria', scuola: 'Istituto tecnico economico', da: '2017', a: '2022', nota: 'Voto 82/100' }], lingue: [{ id: 'l1', lingua: 'Italiano', liv: 'madre' }, { id: 'l2', lingua: 'Inglese', liv: 'B1' }],
+  comp: [{ id: 'c1', t: 'Uso della cassa', es: 'chiusura serale per due anni' }, { id: 'c2', t: 'Excel e fogli di calcolo', es: 'tabella delle scorte' }, { id: 'c3', t: 'Attestato HACCP' }], interessi: 'Pallavolo, cucina, escursioni' });
+function foglio(d = D, v = versione()) {
+  const c = d.chi, si = x => !v.via.includes(x.id), k = (chiave, x) => ({ 'data-k': chiave, ...x });
+  const esp = perData(d.esp.filter(e => e.ruolo && si(e))), lav = esp.filter(e => ['lavoro', 'stage', 'pausa'].includes(e.tipo)), altre = esp.filter(e => !['lavoro', 'stage', 'pausa'].includes(e.tipo));
+  const studi = perData(d.studi.filter(s => s.titolo && si(s))), comp = d.comp.filter(si), lingue = d.lingue.filter(si), titolo = v.titolo || c.titolo, profilo = v.profilo || c.profilo;
+  const foto = v.conFoto && c.foto ? el('img', { c: 'ritratto', src: c.foto, alt: 'Foto' }) : null;
+  const contatti = () => el('p', k('contatti', { c: 'contatti' }), [c.citta, c.tel, c.email, c.link, c.nascita && 'Data di nascita: ' + c.nascita, c.patente && 'Patente ' + c.patente.replace(/^patente\s*/i, '')].filter(Boolean).map(x => el('span', {}, x)));
+  const nome = () => v.mod === 'margine' ? el('h1', k('nome', { c: 'nome' }), (c.nome || 'Nome') + ' ', el('em', {}, c.cognome || (c.nome ? '' : 'Cognome'))) : el('h1', k('nome', { c: 'nome' }), [c.nome, c.cognome].filter(Boolean).join(' ') || 'Nome e cognome');
+  const tit = () => titolo ? el('p', k('titolo', { c: 'titolo' }), titolo) : null;
+  const sez = (t, voci, classe) => { if (!voci.length) return null; const h = el('h2', {}, t); if (v.mod === 'margine') return el('section', { c: 'sez' }, el('div', { c: 'capo' }, h, el('div', { c: 'dentro' }, voci[0])), el('div', { c: 'dentro' }, voci.slice(1))); if (classe === 'caselle') return el('section', { c: 'sez' }, el('div', { c: 'capo' }, h, el('div', { c: 'caselle' }, voci))); return el('section', { c: 'sez' + (classe ? ' ' + classe : '') }, el('div', { c: 'capo' }, h, voci[0]), voci.slice(1)); };
+  const frasi = l => { const f = l.filter(x => x.trim()); return f.length ? el('ul', {}, f.map(x => el('li', {}, x))) : null; };
+  const voce = (chiave, t, sotto, quando, extra) => v.mod === 'fascia'
+    ? el('div', { c: 'entra' }, el('div', { c: 'quandoc' }, el('p', { c: 'date' }, quando)), el('div', { c: 'cosa' }, el('h3', k(chiave, {}), t), sotto ? el('p', { c: 'dove' }, sotto) : null, extra))
+    : el('div', { c: 'entra' }, el('div', { c: 'riga1' }, el('h3', k(chiave, {}), t), quando ? el('p', { c: 'date' }, quando) : null), sotto ? el('p', { c: 'dove' }, sotto) : null, extra);
+  const tempo = v.mod === 'fascia' ? 'tempo' : '';
+  const sPro = sez('Profilo', profilo ? [el('p', k('profilo', { c: 'entra breve' }), profilo)] : []);
+  const sLav = sez('Esperienze di lavoro', lav.map((e, i) => voce(i ? 'esp' + i : 'ultimo', e.ruolo, e.posto, periodo(e), frasi(e.frasi))), tempo);
+  const sAlt = sez('Altre esperienze', altre.map((e, i) => voce('altra' + i, e.ruolo, e.posto, periodo(e), frasi(e.frasi))), tempo);
+  const sStu = sez('Studi', studi.map((s, i) => voce(i ? 'studio' + i : 'studio', s.titolo, s.scuola, periodo(s), s.nota ? el('p', {}, s.nota) : null)), tempo);
+  const breve = x => v.mod === 'colonna' || v.mod === 'riquadri';
+  const sCom = sez('Cosa so fare', comp.map((x, i) => el('p', k(i ? 'comp' + i : 'comp', { c: 'entra breve' }), el('b', {}, x.t), x.es ? (breve() ? el('span', {}, el('br'), x.es) : ': ' + x.es) : '')), v.mod === 'riquadri' ? 'caselle' : '');
+  const sLin = sez('Lingue', lingue.map((l, i) => el('p', k(i ? 'lingua' + i : 'lingua', { c: 'entra breve' }), el('b', {}, l.lingua), ': ' + (l.liv === 'madre' ? 'madrelingua' : 'livello ' + l.liv))), v.mod === 'riquadri' ? 'caselle' : '');
+  const sInt = sez('Interessi', d.interessi ? [el('p', k('interessi', { c: 'entra breve' }), d.interessi)] : []);
+  const chiusa = v.consenso ? el('p', { c: 'consenso chiusa' }, CONSENSO) : null;
+  let corpo;
+  if (v.mod === 'colonna') corpo = [el('div', { c: 'lato' }, foto, el('div', {}, el('h2', {}, 'Contatti'), contatti()), sLin, sCom, sInt), el('div', { c: 'centro' }, el('header', { c: 'testata' }, nome(), tit()), sPro, sLav, sStu, sAlt, chiusa)];
+  else if (v.mod === 'riquadri') corpo = [el('header', { c: 'testata' }, el('div', {}, nome(), tit(), contatti()), foto), sPro, sCom, sLin, sStu, sLav, sAlt, sInt, chiusa];
+  else if (v.mod === 'classico') corpo = [el('header', { c: 'testata' }, foto, nome(), tit(), contatti()), sPro, sLav, sStu, sAlt, sCom, sLin, sInt, chiusa];
+  else corpo = [el('header', { c: 'testata' }, el('div', {}, nome(), tit(), contatti()), foto), sPro, sLav, sStu, sAlt, sCom, sLin, sInt, chiusa];
+  return involucro('m-' + v.mod, v, corpo, v.mod === 'colonna' ? el('div', { c: 'striscia' }) : null);
+}
+function involucro(classe, v, corpo, sfondo) {
+  const sp = () => el('tr', {}, el('td', {}, el('div', { c: 'sp' })));
+  return el('div', { c: 'cv ' + classe, lang: 'it', style: '--c:' + TINTE[v.tinta][0] + ';--fc:' + CARATTERI.find(x => x[0] === v.car)[2] }, sfondo, el('table', { c: 'pag', role: 'presentation' }, el('thead', {}, sp()), el('tbody', {}, el('tr', {}, el('td', { c: 'corpo' }, corpo))), el('tfoot', {}, sp())));
+}
+/* anteprima ridotta, con la riga dove finisce più o meno ogni pagina */
+function vetro(cv, dopo) {
+  const box = el('div', { c: 'vetro' }, cv);
+  const adatta = () => { if (!box.isConnected || !box.clientWidth) return; const k = box.clientWidth / cv.offsetWidth, h = cv.offsetHeight, a4 = cv.offsetWidth * 297 / 210, mm = cv.offsetWidth / 210;
+    cv.style.transform = 'scale(' + k + ')'; box.style.height = h * k + 'px'; box.querySelectorAll('.taglio').forEach(x => x.remove());
+    const n = h <= a4 + 3 ? 1 : Math.ceil((h - 22 * mm) / (a4 - 22 * mm) - .01); box.dataset.pagine = n;
+    for (let i = 1; i < n; i++) box.append(el('div', { c: 'taglio', style: 'top:' + (i * (a4 - 22 * mm) + 11 * mm) * k + 'px', 'aria-hidden': 'true' })); dopo && dopo(n); };
+  if (window.ResizeObserver) { const o = new ResizeObserver(adatta); o.observe(box); alCambio(() => o.disconnect()); }
+  requestAnimationFrame(adatta); box.adatta = adatta; return box;
+}
+let daStampare = null, titoloPagina = '';
+function preparaStampa(nodo) { $('stampa')?.remove(); document.body.append(el('div', { id: 'stampa' }, nodo)); }
+function stampa(fai, nomeFile) { daStampare = fai; preparaStampa(fai()); titoloPagina = document.title; document.title = nomeFile; const img = document.querySelector('#stampa img'); (img && img.decode ? img.decode().catch(() => { }) : Promise.resolve()).then(() => window.print()); }
+const nomeFile = t => (t + ' ' + D.chi.nome + ' ' + D.chi.cognome).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+addEventListener('beforeprint', () => { if (daStampare) preparaStampa(daStampare()); else if (vistaOra && vistaOra[0] === 'lettera' && vistaOra[1]) { const l = D.lettere.find(x => x.id === vistaOra[1]); if (l) preparaStampa(foglioLettera(l)); } else preparaStampa(foglio()); });
+addEventListener('afterprint', () => { daStampare = null; if (titoloPagina) document.title = titoloPagina; titoloPagina = ''; });
+const vuoto = () => !D.chi.nome && !D.esp.length && !D.studi.length;
+/* ---------- pezzi di modulo ---------- */
+function rifai() { const f = document.activeElement?.dataset?.f, y = scrollY; disegna(); scrollTo(0, y); if (f) document.querySelector('[data-f="' + f + '"]')?.focus({ preventScroll: true }); }
+const cambia = () => { salva(); rifai(); };
+function campo(nome, obj, k, p = {}, dopo) {
+  const id = 'f-' + (p.id || k), tag = p.righe ? 'textarea' : 'input';
+  return [el('label', { for: id }, nome), el(tag, { ...p, righe: null, rows: p.righe, id, value: obj[k], maxlength: p.maxlength || 90, 'data-f': id, oninput: e => { obj[k] = e.target.value; salva(); dopo && dopo(); } })];
+}
+function quando(etichetta, obj, k, id) {
+  const anno = (obj[k] || '').slice(0, 4), mese = (obj[k] || '').slice(5), ora = +oggi().slice(0, 4);
+  const m = el('select', { id: id + 'm', 'aria-label': etichetta + ', mese', 'data-f': id + 'm' }, el('option', { value: '' }, 'mese'), MESI.map((x, i) => el('option', { value: String(i + 1).padStart(2, '0'), selected: mese === String(i + 1).padStart(2, '0') }, x)));
+  const a = el('select', { id: id + 'a', 'aria-label': etichetta + ', anno', 'data-f': id + 'a' }, el('option', { value: '' }, 'anno'), Array.from({ length: 66 }, (_, i) => ora + 1 - i).map(x => el('option', { value: x, selected: anno === String(x) }, x)));
+  m.onchange = a.onchange = () => { obj[k] = a.value ? a.value + (m.value ? '-' + m.value : '') : ''; salva(); };
+  return el('fieldset', {}, el('legend', {}, etichetta), el('div', { c: 'quando' }, m, a));
+}
+const spunta = (t, on, fn, f) => el('label', { c: 'spunta' }, el('input', { type: 'checkbox', checked: on, 'data-f': f, onchange: e => fn(e.target.checked) }), el('span', {}, t));
+const scelta = (t, on, fn, altro) => bott(t, fn, '', { 'aria-pressed': String(!!on), ...altro });
+function blocco(e, conAnno = true) { return [quando('Da quando', e, 'da', 'da' + e.id), e.ora ? null : quando(conAnno ? 'Fino a quando' : 'Fino a', e, 'a', 'a' + e.id), spunta('Ci sono ancora', e.ora, v => { e.ora = v; cambia(); }, 'ora' + e.id)]; }
+function listaFrasi(e) {
+  return [e.frasi.map((f, i) => el('div', { c: 'frase' }, el('textarea', { rows: 2, maxlength: 220, value: f, 'aria-label': 'Frase ' + (i + 1), 'data-f': 'fr' + i, oninput: x => { e.frasi[i] = x.target.value; salva(); } }), bott('×', () => { e.frasi.splice(i, 1); cambia(); }, '', { 'aria-label': 'Togli la frase ' + (i + 1) }))),
+    e.frasi.length < 12 ? bott('Aggiungi una frase', () => { e.frasi.push(''); cambia(); }, 'testo') : null];
+}
+function scegliFrasi(e) {
+  const su = f => e.frasi.includes(f);
+  return GIORNATE.map(([t, l]) => el('details', { open: l.some(su), ontoggle: null }, el('summary', {}, t), el('div', { c: 'scelte' }, l.map(f => scelta(f, su(f), () => { const aperti = [...document.querySelectorAll('details')].map(x => x.open); if (su(f)) e.frasi = e.frasi.filter(x => x !== f); else if (e.frasi.length < 12) e.frasi.push(f); salva(); const y = scrollY; disegna(); document.querySelectorAll('details').forEach((x, i) => x.open = aperti[i]); scrollTo(0, y); document.querySelector('[data-f="' + CSS.escape(f) + '"]')?.focus({ preventScroll: true }); }, { 'data-f': f })))));
+}
+function scegliFoto(dopo) {
+  const f = el('input', { type: 'file', id: 'f-foto', accept: 'image/*', onchange: async x => { const file = x.target.files[0]; x.target.value = ''; if (!file) return;
+    try { const b = await createImageBitmap(file, { imageOrientation: 'from-image' }), w = 360, h = 450, k = Math.max(w / b.width, h / b.height), cv = el('canvas', { width: w, height: h }), g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(b, (w - b.width * k) / 2, (h - b.height * k) / 2, b.width * k, b.height * k);
+      let q = .86, u = cv.toDataURL('image/jpeg', q); while (u.length > 110000 && q > .4) u = cv.toDataURL('image/jpeg', q -= .12); D.chi.foto = fotoOk(u); dopo(); } catch { toast('Non riesco ad aprire questa foto. Prova con un\'altra.'); } } });
+  return [el('label', { for: 'f-foto' }, 'La tua foto (facoltativa)'), D.chi.foto ? el('p', {}, el('img', { c: 'orig', src: D.chi.foto, alt: 'La foto scelta' }), ' ', bott('Togli la foto', () => { D.chi.foto = ''; dopo(); }, 'testo')) : null, f, el('p', { c: 'mut' }, 'Meglio viso e spalle, sfondo semplice. La foto viene ritagliata qui sul tuo dispositivo.')];
+}
+/* ---------- prima schermata ---------- */
+const DISEGNO = '<g transform="rotate(-9 210 230)"><rect x="92" y="62" width="250" height="340" rx="3" fill="#cfd5ea"/></g><g transform="rotate(4 340 220)"><rect x="200" y="36" width="270" height="380" rx="3" fill="#fbf8ef"/><path fill="#17245c" d="M228 78h140v15h-140zM228 164h92v9h-92zM228 242h83v9h-83zM228 320h74v9h-74z"/><path fill="#9b2f2f" d="M228 102h96v7h-96z"/><path fill="#d9deee" d="M392 68h52v64h-52z"/><circle cx="418" cy="93" r="13" fill="#17245c"/><path d="M396 132c2-30 42-30 44 0z" fill="#17245c"/><path d="M228 142h216" stroke="#17245c" stroke-width="2"/><path stroke="#8c95b8" stroke-width="5" d="M228 186h216M228 199h198M228 212h160M228 264h204M228 277h186M228 290h148M228 342h192M228 355h174M228 368h136"/></g><path d="M262 96V34a22 22 0 0 0-44 0v74a14 14 0 0 0 28 0V44a6 6 0 0 0-12 0v56" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/><g transform="rotate(38 500 300)"><rect x="484" y="170" width="32" height="170" rx="14" fill="#0b1236" stroke="#8c95b8" stroke-width="2"/><rect x="484" y="300" width="32" height="10" fill="#d9a441"/><path d="M486 338h28l-14 46z" fill="#d9a441"/><rect x="510" y="186" width="7" height="80" rx="3" fill="#d9a441"/></g>';
+const vaiPasso = p => { D.passo = p; salva(); vai('domande', p); };
+function vInizio(metti) {
+  if (vuoto()) return metti(eroe([el('h1', {}, 'Il curriculum, una domanda alla volta'), el('p', {}, 'Tu racconti cosa hai fatto e l\'app lo mette in ordine sul foglio.'), el('p', { c: 'mut' }, 'Quello che scrivi resta in questo browser.'), el('div', { c: 'fila' }, bott('Comincia', () => vaiPasso('nome'), 'p'), bott('Guarda un esempio', () => vai('esempio'), 'testo'))], disegno(DISEGNO, '0 0 600 400')),
+    el('div', { c: 'due tre' }, [['Non sai cosa scrivere?', 'Le domande hanno gli esempi. Va bene anche il lavoretto d\'estate o il volontariato.'], ['Gli occhi di chi assume', 'Il foglio si vede sette secondi, poi controlli cosa è rimasto in testa.'], ['Incolla l\'annuncio', 'Ti segno le parole che contano e quali ci sono già nel tuo curriculum.']].map(([a, b]) => el('section', { c: 'foglio' }, el('h2', {}, a), el('p', {}, b)))));
+  const riga = (t, sotto, fn, f) => el('div', { c: 'voce' }, el('div', {}, el('b', {}, t), sotto ? el('div', { c: 'mut' }, sotto) : null), bott('Cambia', fn, '', { 'aria-label': 'Cambia: ' + t, 'data-f': f }));
+  metti(el('h1', {}, D.chi.nome ? 'Ciao ' + D.chi.nome : 'Il tuo curriculum'),
+    !D.fatta ? el('section', { c: 'foglio' }, el('p', {}, 'Le domande non sono finite.'), el('div', { c: 'fila' }, bott('Riprendi da dove eri', () => vaiPasso(D.passo), 'p'))) : null,
+    el('div', { c: 'due' },
+      el('section', { c: 'foglio' }, el('h2', {}, 'Gli occhi di chi assume'), el('p', {}, 'Chi riceve tanti curriculum li guarda in fretta. Prova a vedere il tuo per sette secondi, o fallo vedere a qualcuno.'), el('div', { c: 'fila' }, bott('Provo adesso', () => vai('occhi'), 'p'))),
+      el('section', { c: 'foglio' }, el('h2', {}, 'Rispondi a un annuncio'), el('p', {}, 'Incolli il testo e vedi quali parole importanti hai già scritto.'), el('div', { c: 'fila' }, bott('Incolla l\'annuncio', () => vai('annuncio'), 'p')))),
+    el('section', { c: 'foglio' }, el('h2', {}, 'Quello che hai scritto'),
+      riga('Nome e contatti', [D.chi.nome + ' ' + D.chi.cognome, D.chi.citta, D.chi.tel, D.chi.email].filter(x => x.trim()).join(' · ') || 'da scrivere', () => vai('dati'), 'r-dati'),
+      D.esp.map(e => riga(e.ruolo || 'Esperienza senza nome', [TIPI.find(t => t[0] === e.tipo)[1], periodo(e)].filter(Boolean).join(' · '), () => vai('esp', e.id), 'r-' + e.id)),
+      D.studi.map(s => riga(s.titolo || 'Studio senza nome', [s.scuola, periodo(s)].filter(Boolean).join(' · '), () => vai('studio', s.id), 'r-' + s.id)),
+      riga('Lingue e cose che sai fare', [...D.lingue.map(l => l.lingua), ...D.comp.map(x => x.t)].join(', ') || 'da scrivere', () => vai('saperi'), 'r-saperi'),
+      el('div', { c: 'fila' }, bott('Aggiungi un\'esperienza', () => { const e = nuovaEsp(); salva(); vai('esp', e.id); }), bott('Aggiungi uno studio', () => { const s = { id: nuovoId(), titolo: '', scuola: '', da: '', a: '', ora: false, nota: '' }; D.studi.push(s); salva(); vai('studio', s.id); }))),
+    el('div', { c: 'fila' }, bott('Vedi il foglio', () => vai('foglio'), 'p'), bott('Rifai le domande', () => vaiPasso('nome'), 'testo')));
+}
+function vEsempio(metti) {
+  const d = ESEMPIO(); let v = d.versioni[0]; const dove = el('div', { style: 'max-width:560px;margin:0 auto' });
+  const mostra = m => { v = { ...v, mod: m }; dove.replaceChildren(el('p', { c: 'mut' }, MODELLI.find(x => x[0] === m)[2]), vetro(foglio(d, v))); document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m))); };
+  metti(el('h1', {}, 'Un esempio inventato'), el('p', {}, 'Giulia non esiste. Tocca un modello per vedere come cambia il foglio.'), el('div', { c: 'scelte' }, MODELLI.map(([k, t]) => scelta(t, k === 'classico', () => mostra(k), { 'data-m': k }))), el('div', { c: 'fila' }, bott('Faccio il mio', () => vaiPasso('nome'), 'p')), dove); mostra('classico');
+}
+const nuovaEsp = (tipo = 'lavoro') => { const e = { id: nuovoId(), tipo, ruolo: '', posto: '', da: '', a: '', ora: false, frasi: [] }; D.esp.push(e); return e; };
+const espAperta = () => D.esp.find(e => e.id === D.dentro);
+/* ---------- l'intervista ---------- */
+const bozze = {}; // quello scritto a mano non si perde quando si tocca una frase pronta
+function vDomande(metti, p = D.passo) {
+  const c = D.chi, e = espAperta(); if (p.startsWith('e_') && p !== 'e_tipo' && p !== 'e_altra' && !e) p = 'e_tipo';
+  const n = PASSI.indexOf(p), avanti = (dopo, controllo) => ev => { ev.preventDefault(); if (controllo && controllo() === false) return; vaiPasso(dopo); };
+  const schermo = (titolo, aiuto, corpo, dopo, controllo, salta) => {
+    metti(el('div', { c: 'domandona' }, el('div', { c: 'passi' }, el('div', { c: 'barra', role: 'progressbar', 'aria-label': 'A che punto sei', 'aria-valuemin': 0, 'aria-valuemax': PASSI.length, 'aria-valuenow': n + 1 }, el('i', { style: 'width:' + (n + 1) / PASSI.length * 100 + '%' })), bott('Esco, riprendo dopo', () => vai('inizio'), 'testo')),
+      el('form', { novalidate: true, onsubmit: avanti(dopo, controllo) }, el('h1', {}, titolo), aiuto ? el('p', { c: 'esempio' }, aiuto) : null, corpo, dopo ? el('div', { c: 'fila' }, el('button', { type: 'submit', c: 'p', 'data-f': 'avanti' }, 'Avanti'), salta ? bott(salta[0], () => vaiPasso(salta[1]), 'testo') : null) : null)));
+  };
+  if (p === 'nome') return schermo('Come ti chiami?', null, [campo('Nome', c, 'nome', { autocomplete: 'given-name', maxlength: 50 }), campo('Cognome', c, 'cognome', { autocomplete: 'family-name', maxlength: 50 })], 'cerco', () => { if (!c.nome.trim()) { toast('Scrivi almeno il nome.'); return false; } });
+  if (p === 'cerco') return schermo('Che lavoro cerchi?', 'Per esempio «cameriere», «addetta alle pulizie», «impiegato amministrativo». Se non lo sai ancora, vai avanti.', campo('Il lavoro che vorresti', c, 'titolo'), 'contatti');
+  if (p === 'contatti') return schermo('Come ti possono chiamare?', 'Basta la città, l\'indirizzo di casa non serve.', [campo('Città', c, 'citta'), campo('Telefono', c, 'tel', { type: 'tel', autocomplete: 'tel', maxlength: 40 }), campo('Email', c, 'email', { type: 'email', autocomplete: 'email' }), campo('Patente (se ce l\'hai)', c, 'patente', { placeholder: 'es. B', maxlength: 40 })], 'lavorato', () => { if (!c.tel.trim() && !c.email.trim()) { toast('Metti almeno il telefono o l\'email, se no non ti trovano.'); return false; } });
+  if (p === 'lavorato') return schermo('Hai già fatto qualcosa che somiglia a un lavoro?', 'Contano anche le estati in un bar, le ripetizioni, il volontariato, i mesi passati a seguire un familiare.', el('div', { c: 'fila' }, bott('Sì, te lo racconto', () => vaiPasso('e_tipo'), 'p'), bott('No, per ora niente', () => vaiPasso('studio'))));
+  if (p === 'e_tipo') return schermo('Che cos\'era?', 'Comincia dall\'ultima cosa che hai fatto.', el('div', {}, TIPI.filter(t => t[0] !== 'pausa').map(([k, t, s]) => el('div', { c: 'fila' }, bott(t, () => { const x = nuovaEsp(k); D.dentro = x.id; vaiPasso('e_ruolo'); }, '', { style: 'width:100%;text-align:left' }), el('span', { c: 'mut' }, s)))));
+  if (p === 'e_ruolo') return schermo('Cosa facevi, e dove?', e.tipo === 'casa' ? 'Per esempio «Assistenza a un familiare». Il posto puoi lasciarlo vuoto.' : 'Per esempio «Cameriere» al «Bar Centrale, Lecce». Scrivi solo quello che è vero.', [campo('Come lo chiameresti?', e, 'ruolo'), campo('Dove?', e, 'posto')], 'e_quando', () => { if (!e.ruolo.trim()) { toast('Scrivi in due parole cosa facevi.'); return false; } });
+  if (p === 'e_quando') return schermo('Quando?', 'Se il mese non lo ricordi metti solo l\'anno.', blocco(e), 'e_giornata', () => { if (!e.ora && e.da && e.a && mesiDi(e.a, true) < mesiDi(e.da)) { toast('La fine viene prima dell\'inizio. Controlla le date.'); return false; } });
+  if (p === 'e_giornata') {
+    const t = el('textarea', { id: 'f-giorno', rows: 4, maxlength: 700, value: bozze[e.id] || '', 'data-f': 'f-giorno', oninput: x => bozze[e.id] = x.target.value });
+    return schermo('Cosa facevi in una giornata normale?', 'Scrivi come parleresti, per esempio «servivo i clienti, sistemavo gli scaffali, chiudevo la cassa». Oppure tocca le frasi già pronte, solo quelle vere.', [el('label', { for: 'f-giorno' }, 'Con parole tue, una cosa dopo l\'altra'), t, el('h2', {}, 'Frasi pronte'), scegliFrasi(e)], 'e_frasi', () => { e.frasi = [...e.frasi, ...spezza(t.value).filter(f => !e.frasi.includes(f))].slice(0, 12); delete bozze[e.id]; salva(); });
+  }
+  if (p === 'e_frasi') return schermo('Sul foglio viene così', 'Correggi quello che non ti torna. Se puoi, aggiungi un numero vero, per esempio quanti clienti al giorno o quanti coperti.', e.frasi.length ? listaFrasi(e) : [el('p', {}, 'Non c\'è ancora nessuna frase.'), listaFrasi(e)], 'e_altra', () => { e.frasi = e.frasi.filter(f => f.trim()); salva(); });
+  if (p === 'e_altra') return schermo('C\'è un\'altra esperienza?', D.esp.filter(x => x.ruolo).map(x => x.ruolo).join(', ') || null, el('div', { c: 'fila' }, bott('Sì, un\'altra', () => vaiPasso('e_tipo'), 'p'), bott('No, avanti', () => vaiPasso('studio'))));
+  if (p === 'studio') {
+    let s = D.studi[0]; const nuovo = !s; if (nuovo) s = { id: nuovoId(), titolo: '', scuola: '', da: '', a: '', ora: false, nota: '' };
+    const metti1 = () => { if (nuovo && s.titolo.trim() && !D.studi.includes(s)) { D.studi.push(s); salva(); } };
+    return schermo('Che scuola hai fatto?', 'L\'ultimo titolo che hai preso, o quello che stai prendendo. Per esempio «Licenza media», «Diploma alberghiero».', [campo('Titolo di studio', s, 'titolo', {}, metti1), campo('Scuola o ente', s, 'scuola'), quando('Anno di inizio', s, 'da', 'sda'), quando('Anno di fine', s, 'a', 'sa'), spunta('La sto ancora facendo', s.ora, v => { s.ora = v; salva(); }, 'sora'), campo('Qualcosa da aggiungere? (voto, tesi, materia)', s, 'nota', { maxlength: 220 })], 'lingue', metti1);
+  }
+  if (p === 'lingue') return schermo('Quali lingue parli?', 'Metti anche l\'italiano. Sii onesto sul livello, al colloquio possono provarti.', formLingue(), 'sai');
+  if (p === 'sai') return schermo('Cosa sai usare?', 'Programmi, macchine, attestati e corsi. Tocca solo quelli veri.', formSaperi(), 'fuori');
+  if (p === 'fuori') return schermo('E fuori dal lavoro?', 'Tante cose che fai a casa o per passione valgono anche per chi assume. Tocca quelle che fai davvero e scrivi un esempio tuo.', formFuori(), 'profilo');
+  if (!c.profilo) { c.profilo = proponiProfilo(); salva(); }
+  return schermo('Due righe su di te', 'Le ho messe insieme da quello che hai detto. Cambiale come vuoi.', [campo('Profilo', c, 'profilo', { righe: 6, maxlength: 800 }), bott('Riscrivi dalle mie risposte', () => { c.profilo = proponiProfilo(); cambia(); }, 'testo'), campo('Interessi (facoltativo)', D, 'interessi', { maxlength: 250 }), scegliFoto(cambia), el('div', { c: 'fila' }, bott('Ho finito, vedi il foglio', () => { D.fatta = true; salva(); vai('foglio'); }, 'p'))], null);
+}
+function formLingue() {
+  const n = el('input', { id: 'f-lingua', maxlength: 30, list: 'lingue', 'data-f': 'f-lingua' }), l = el('select', { id: 'f-liv', 'data-f': 'f-liv' }, LIVELLI.map(([k, t]) => el('option', { value: k, selected: k === 'A2' }, t)));
+  const metti1 = () => { const t = maiusc(n.value.trim()); if (!t) return n.focus(); D.lingue.push({ id: nuovoId(), lingua: t, liv: l.value }); n.value = ''; cambia(); };
+  n.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); metti1(); } };
+  return [D.lingue.map(x => el('div', { c: 'voce' }, el('div', {}, x.lingua + ': ' + LIVELLI.find(y => y[0] === x.liv)[1]), bott('Togli', () => { D.lingue = D.lingue.filter(y => y !== x); cambia(); }, 'testo', { 'aria-label': 'Togli ' + x.lingua }))),
+    el('datalist', { id: 'lingue' }, ['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Tedesco', 'Romeno', 'Arabo', 'Albanese', 'Cinese', 'Ucraino'].map(x => el('option', { value: x }))), el('label', { for: 'f-lingua' }, 'Lingua'), n, el('label', { for: 'f-liv' }, 'Come te la cavi'), l, el('div', { c: 'fila' }, bott('Aggiungi la lingua', metti1, '', { 'data-f': 'agglingua' }))];
+}
+const cercaComp = t => D.comp.find(x => x.t.toLowerCase() === t.toLowerCase());
+const righeComp = () => D.comp.map(x => el('div', { c: 'voce' }, el('div', {}, el('b', {}, x.t), el('input', { value: x.es, maxlength: 180, placeholder: 'un esempio vero (facoltativo)', 'aria-label': 'Esempio per ' + x.t, 'data-f': 'es' + x.id, oninput: e => { x.es = e.target.value; salva(); } })), bott('Togli', () => { D.comp = D.comp.filter(y => y !== x); cambia(); }, 'testo', { 'aria-label': 'Togli ' + x.t })));
+function formSaperi() {
+  const n = el('input', { id: 'f-saper', maxlength: 90, 'data-f': 'f-saper' });
+  const metti1 = () => { const t = maiusc(n.value.trim()); if (!t) return n.focus(); if (!cercaComp(t)) D.comp.push({ id: nuovoId(), t, es: '' }); n.value = ''; cambia(); };
+  n.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); metti1(); } };
+  return [el('div', { c: 'scelte' }, SAPERI.map(t => scelta(t, cercaComp(t), () => { if (cercaComp(t)) D.comp = D.comp.filter(x => x !== cercaComp(t)); else D.comp.push({ id: nuovoId(), t, es: '' }); cambia(); }, { 'data-f': 's-' + t }))), el('label', { for: 'f-saper' }, 'Qualcos\'altro'), n, el('div', { c: 'fila' }, bott('Aggiungi', metti1, '', { 'data-f': 'aggsaper' })), righeComp()];
+}
+function formFuori() {
+  return FUORI.map(([frase, t, es]) => { const x = cercaComp(t); return el('div', {}, spunta(frase, !!x, on => { if (on) D.comp.push({ id: nuovoId(), t, es: '' }); else D.comp = D.comp.filter(y => y !== cercaComp(t)); cambia(); }, 'fu-' + t),
+    x ? el('div', { c: 'avviso' }, el('p', {}, 'Sul foglio: ', el('b', {}, x.t)), el('label', { for: 'ex' + x.id }, 'Il tuo esempio'), el('input', { id: 'ex' + x.id, value: x.es, maxlength: 180, placeholder: 'es. ' + es, 'data-f': 'ex' + x.id, oninput: e => { x.es = e.target.value; salva(); } })) : null); });
+}
+/* ---------- modifica di un pezzo ---------- */
+const chiusura = (toglie, che) => el('div', { c: 'fila' }, bott('Fatto', () => vai('inizio'), 'p'), bott('Elimina', () => { if (!confirm('Elimino ' + che + '?')) return; toglie(); salva(); vai('inizio'); }, 'testo'));
+function vDati(metti) { const c = D.chi; metti(el('h1', {}, 'Nome e contatti'), el('section', { c: 'foglio' }, campo('Nome', c, 'nome', { maxlength: 50 }), campo('Cognome', c, 'cognome', { maxlength: 50 }), campo('Lavoro che cerchi', c, 'titolo'), campo('Città', c, 'citta'), campo('Telefono', c, 'tel', { type: 'tel', maxlength: 40 }), campo('Email', c, 'email', { type: 'email' }), campo('Sito o profilo LinkedIn (facoltativo)', c, 'link', { maxlength: 120 }), campo('Data di nascita (facoltativa)', c, 'nascita', { placeholder: 'es. 12/05/2004', maxlength: 30 }), campo('Patente', c, 'patente', { maxlength: 40 }), campo('Profilo', c, 'profilo', { righe: 5, maxlength: 800 }), campo('Interessi', D, 'interessi', { maxlength: 250 }), scegliFoto(cambia), el('div', { c: 'fila' }, bott('Fatto', () => vai('inizio'), 'p')))); }
+function vEsp(metti, id) {
+  const e = D.esp.find(x => x.id === id); if (!e) return vInizio(metti);
+  metti(el('h1', {}, e.tipo === 'pausa' ? 'La pausa' : 'Un\'esperienza'), el('section', { c: 'foglio' }, el('label', { for: 'f-tipo' }, 'Che cos\'era'), el('select', { id: 'f-tipo', onchange: x => { e.tipo = x.target.value; cambia(); } }, TIPI.map(([k, t]) => el('option', { value: k, selected: e.tipo === k }, t))), campo(e.tipo === 'pausa' ? 'Come la chiami sul foglio' : 'Cosa facevi', e, 'ruolo'), campo('Dove', e, 'posto'), blocco(e), el('h2', {}, 'Le frasi'), listaFrasi(e), el('details', {}, el('summary', {}, 'Frasi pronte'), scegliFrasi(e))), chiusura(() => D.esp = D.esp.filter(x => x !== e), 'questa esperienza'));
+}
+function vStudio(metti, id) {
+  const s = D.studi.find(x => x.id === id); if (!s) return vInizio(metti);
+  metti(el('h1', {}, 'Uno studio'), el('section', { c: 'foglio' }, campo('Titolo di studio', s, 'titolo', { maxlength: 110 }), campo('Scuola o ente', s, 'scuola', { maxlength: 110 }), blocco(s, false), campo('Qualcosa da aggiungere', s, 'nota', { maxlength: 220 })), chiusura(() => D.studi = D.studi.filter(x => x !== s), 'questo studio'));
+}
+function vSaperi(metti) { metti(el('h1', {}, 'Lingue e cose che sai fare'), el('section', { c: 'foglio' }, el('h2', {}, 'Lingue'), formLingue()), el('section', { c: 'foglio' }, el('h2', {}, 'Cose che sai usare'), formSaperi()), el('section', { c: 'foglio' }, el('h2', {}, 'Imparate fuori dal lavoro'), formFuori()), el('div', { c: 'fila' }, bott('Fatto', () => vai('inizio'), 'p'))); }
+/* ---------- il foglio e le versioni ---------- */
+const MINIA = { classico: '<path fill="C" d="M14 8h32v5h-32zM20 22h20v2h-20zM20 50h20v2h-20z"/><path stroke="C" d="M6 18h48"/><path stroke="#999" stroke-width="1.6" d="M8 29h44M8 34h40M8 39h44M8 57h44M8 62h36M8 67h42"/>', colonna: '<path fill="C" d="M0 0h20v84H0z"/><circle cx="10" cy="14" r="6" fill="#fff"/><path stroke="#fff" stroke-width="1.6" d="M4 28h12M4 33h10M4 44h12M4 49h12"/><path fill="C" d="M25 9h28v6H25zM25 25h16v3H25z"/><path stroke="#999" stroke-width="1.6" d="M25 34h30M25 39h26M25 44h30M25 56h30M25 61h24"/>', fascia: '<path fill="C" d="M0 0h60v24H0z"/><path fill="#fff" d="M7 7h28v6H7zM7 16h18v2H7z"/><path stroke="C" stroke-width="1.5" d="M20 32v44"/><g fill="C"><circle cx="20" cy="34" r="2.5"/><circle cx="20" cy="52" r="2.5"/><circle cx="20" cy="68" r="2.5"/><path d="M6 33h9v2H6zM6 51h9v2H6zM6 67h9v2H6z"/></g><path stroke="#999" stroke-width="1.6" d="M26 34h28M26 39h22M26 52h28M26 57h20M26 68h26"/>', margine: '<path fill="#222" d="M6 9h30v7H6zM6 27h48v2.5H6z"/><path fill="C" d="M6 18h36v7H6z"/><path fill="C" d="M6 36h10v2H6zM6 54h10v2H6zM6 70h10v2H6z"/><path stroke="#999" stroke-width="1.6" d="M22 37h32M22 42h26M22 55h32M22 60h28M22 71h30"/>', riquadri: '<rect x="4" y="5" width="52" height="20" rx="4" fill="none" stroke="C" stroke-width="2"/><path fill="C" d="M9 10h24v4H9zM9 17h16v4H9z"/><g fill="#dfe1ea"><rect x="4" y="34" width="25" height="13" rx="2"/><rect x="31" y="34" width="25" height="13" rx="2"/></g><path fill="C" d="M4 29h18v3H4zM4 53h18v3H4zM4 60h2v18H4z"/><path stroke="#999" stroke-width="1.6" d="M9 62h44M9 67h36M9 74h40"/>' };
+function vFoglio(metti) {
+  if (vuoto()) return metti(el('h1', {}, 'Il foglio'), el('section', { c: 'foglio' }, el('p', {}, 'Qui vedi il tuo curriculum in formato A4 e lo salvi in PDF. Prima servono almeno il nome e una cosa che hai fatto.'), el('div', { c: 'fila' }, bott('Comincia le domande', () => vaiPasso('nome'), 'p'), bott('Guarda un esempio', () => vai('esempio')))));
+  const v = versione(), pagine = el('p', { c: 'mut', role: 'status' });
+  let prev; const ridis = () => { const nuovo = vetro(foglio(), n => pagine.textContent = n === 1 ? 'Sta in una pagina.' : 'Sono circa ' + n + ' pagine' + (n > 2 ? '. Meglio non più di due: togli qualcosa qui accanto.' : '. La riga tratteggiata segna più o meno dove cambia.')); prev.replaceWith(nuovo); prev = nuovo; };
+  prev = el('div'); const destra = el('div', { c: 'destra' + (vFoglio.aperta ? ' aperta' : '') }, pagine, prev);
+  const imposta = (k, x) => { v[k] = x; cambia(); };
+  const nascondi = [...D.esp.filter(e => e.ruolo).map(e => [e.id, e.ruolo]), ...D.studi.filter(s => s.titolo).map(s => [s.id, s.titolo]), ...D.comp.map(x => [x.id, x.t]), ...D.lingue.map(x => [x.id, x.lingua])];
+  const sinistra = el('div', {},
+    el('div', { c: 'fila' }, bott('Salva in PDF o stampa', () => stampa(() => foglio(), nomeFile('Curriculum')), 'p'), bott(vFoglio.aperta ? 'Nascondi il foglio' : 'Guarda il foglio', () => { vFoglio.aperta = !vFoglio.aperta; rifai(); if (vFoglio.aperta) document.querySelector('.destra').scrollIntoView(); }, 'solotel', { 'data-f': 'guarda' })),
+    el('p', { c: 'mut' }, 'Nella finestra di stampa scegli «Salva come PDF», carta A4, e togli «Intestazioni e piè di pagina».'),
+    el('section', { c: 'foglio' }, el('h2', {}, 'Modello'), el('div', { c: 'modelli' }, MODELLI.map(([k, t]) => bott([disegno(MINIA[k].replaceAll('C', TINTE[v.tinta][0]), '0 0 60 84'), t], () => imposta('mod', k), '', { 'aria-pressed': String(v.mod === k), 'data-f': 'mod-' + k }))), el('p', { c: 'mut', style: 'margin-top:8px' }, MODELLI.find(m => m[0] === v.mod)[2]),
+      el('h3', {}, 'Colore'), el('div', { c: 'colori' }, TINTE.map(([x, t], i) => bott('', () => imposta('tinta', i), '', { style: 'background:' + x, 'aria-label': t, title: t, 'aria-pressed': String(v.tinta === i), 'data-f': 'tinta' + i }))),
+      el('label', { for: 'f-car' }, 'Caratteri'), el('select', { id: 'f-car', 'data-f': 'f-car', onchange: e => imposta('car', e.target.value) }, CARATTERI.map(([k, t]) => el('option', { value: k, selected: v.car === k }, t))),
+      D.chi.foto ? spunta('Metti la foto', v.conFoto, x => imposta('conFoto', x), 'confoto') : el('p', { c: 'mut', style: 'margin-top:10px' }, 'La foto si aggiunge da «Nome e contatti».'),
+      spunta('Metti in fondo il consenso ai dati', v.consenso, x => imposta('consenso', x), 'consenso'),
+      el('details', {}, el('summary', {}, 'Il consenso serve davvero?'), el('p', {}, 'La legge italiana (art. 111-bis del Codice privacy) dice che per un curriculum mandato di tua iniziativa, per essere assunto, il consenso non è dovuto. Molti annunci e moduli però lo chiedono lo stesso, e la frase non ti costa niente. Se l\'annuncio ne vuole una diversa usa la loro.'), el('p', { c: 'mut' }, 'Controllato il 25 dicembre 2026.'))),
+    el('section', { c: 'foglio' }, el('h2', {}, 'Versioni per annunci diversi'), el('p', { c: 'mut' }, 'I dati sono gli stessi. Ogni versione ha il suo modello, il suo titolo e può lasciare fuori qualcosa.'),
+      el('label', { for: 'f-ver' }, 'Versione'), el('select', { id: 'f-ver', 'data-f': 'f-ver', onchange: e => { D.corrente = e.target.value; cambia(); } }, D.versioni.map(x => el('option', { value: x.id, selected: x.id === v.id }, x.nome))),
+      el('div', { c: 'fila' }, bott('Nuova versione da questa', () => { if (D.versioni.length >= 40) return toast('Hai già quaranta versioni.'); const n = unaVersione({ ...v, id: nuovoId(), nome: 'Versione ' + (D.versioni.length + 1), via: [...v.via] }); D.versioni.push(n); D.corrente = n.id; cambia(); toast('Ho fatto una copia. Ora cambia quello che vuoi.'); }, '', { 'data-f': 'nuovaver' }), D.versioni.length > 1 ? bott('Elimina questa', () => { if (!confirm('Elimino la versione «' + v.nome + '»? I tuoi dati restano.')) return; D.versioni = D.versioni.filter(x => x !== v); D.corrente = D.versioni[0].id; cambia(); }, 'testo') : null),
+      campo('Nome della versione (lo vedi solo tu)', v, 'nome', { maxlength: 60, id: 'vnome' }), campo('Titolo sotto il nome', v, 'titolo', { placeholder: D.chi.titolo || 'es. cameriere', id: 'vtit' }, ridis), campo('Profilo diverso per questa versione', v, 'profilo', { righe: 3, maxlength: 800, placeholder: 'vuoto = quello di sempre', id: 'vpro' }, ridis),
+      nascondi.length ? el('details', { open: vFoglio.scelte, ontoggle: e => vFoglio.scelte = e.target.open }, el('summary', {}, 'Cosa c\'è in questa versione'), nascondi.map(([id, t]) => spunta(t, !v.via.includes(id), on => { v.via = on ? v.via.filter(x => x !== id) : [...v.via, id]; cambia(); }, 'via' + id))) : null));
+  metti(el('h1', {}, 'Il foglio'), el('div', { c: 'banco' }, sinistra, destra));
+  ridis();
+}
+/* ---------- gli occhi di chi assume ---------- */
+const NOMI_PEZZI = { nome: 'Il nome', titolo: 'Il lavoro che cerchi', contatti: 'I contatti', profilo: 'Il profilo', ultimo: 'L\'ultima esperienza', studio: 'Gli studi', comp: 'Cosa sai fare', lingua: 'Le lingue' };
+const semplice = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const paroleDi = s => semplice(s).split(/[^a-z0-9+#]+/).filter(Boolean);
+const radice = w => w.length > 5 ? w.slice(0, -2) : w.length > 3 ? w.slice(0, -1) : w;
+function pezzi() {
+  const v = versione(), f = foglio();
+  return Object.keys(NOMI_PEZZI).map(k => { const n = f.querySelector('[data-k="' + k + '"]'); if (!n) return null; const extra = k === 'ultimo' ? ' ' + (n.parentElement.parentElement.querySelector('.dove')?.textContent || '') : ''; return { k, t: k === 'contatti' ? [...n.children].map(x => x.textContent).join(' ') : n.textContent + extra }; }).filter(Boolean);
+}
+const CONSIGLI_PEZZI = { titolo: 'Il lavoro che cerchi non è rimasto. Scrivilo corto, con le parole dell\'annuncio se sono vere per te.', ultimo: 'L\'ultima esperienza è passata inosservata. Metti un titolo chiaro («Cameriere», non «Collaboratore») e prova un modello che la tiene più in alto.', profilo: 'Il profilo non è stato letto. Tagliane metà e metti la cosa più forte nella prima riga.', comp: 'Le cose che sai fare non si sono viste. Il modello «Riquadri» le porta in cima.', contatti: 'I contatti non si sono fissati. Va bene, basta che siano in alto e giusti.', studio: 'Gli studi non si sono visti. Contano molto se sei alla prima esperienza: in quel caso prova «Riquadri».', lingua: 'Le lingue non si sono viste. Se il lavoro le chiede, nominale anche nel profilo.', nome: 'Il nome non è rimasto. Capita se lo stavi già dando per scontato: fallo provare a qualcun altro.' };
+function vOcchi(metti) {
+  if (vuoto()) return vFoglio(metti);
+  const lancia = () => {
+    let s = 7; const conto = el('b', { role: 'timer' }, s), cv = foglio(), box = vetro(cv), velo = el('div', { c: 'lampo', role: 'dialog', 'aria-label': 'Sette secondi per guardare' }, conto, box, bott('Basta così', () => fine(false), 'testo', { style: 'color:#fff' }));
+    let t; const fine = ok => { clearInterval(t); velo.remove(); if (ok) domande(); };
+    document.body.append(velo); box.adatta(); alCambio(() => { clearInterval(t); velo.remove(); });
+    t = setInterval(() => { conto.textContent = --s; if (s <= 0) fine(true); }, 1000);
+  };
+  const zona = el('div');
+  const domande = () => {
+    const a = el('textarea', { id: 'ricordo', rows: 5, maxlength: 600 });
+    zona.replaceChildren(el('section', { c: 'foglio' }, el('h2', {}, 'Cosa ti ricordi?'), el('label', { for: 'ricordo' }, 'Scrivi tutto quello che ti è rimasto, senza guardare'), a, el('div', { c: 'fila' }, bott('Avanti', () => controlla(a.value), 'p'))));
+    a.focus();
+  };
+  const controlla = scritto => {
+    const l = pezzi(), dette = new Set(paroleDi(scritto).filter(w => w.length > 2).map(radice));
+    l.forEach(p => p.ok = paroleDi(p.t).some(w => w.length > 2 && !['per', 'con', 'del', 'della', 'che', 'dei'].includes(w) && dette.has(radice(w))));
+    zona.replaceChildren(el('section', { c: 'foglio' }, el('h2', {}, 'Ho capito bene?'), el('p', {}, 'Ho spuntato quello che ho riconosciuto nelle tue parole. Correggi tu.'), l.map(p => spunta(NOMI_PEZZI[p.k], p.ok, v => p.ok = v, 'p-' + p.k)), el('div', { c: 'fila' }, bott('Mostrami il risultato', () => risultato(l), 'p'))));
+  };
+  const risultato = l => {
+    const visti = l.filter(p => p.ok), persi = l.filter(p => !p.ok); D.prove.push({ id: nuovoId(), g: oggi(), visti: visti.length, tot: l.length }); D.prove = D.prove.slice(-20); salva();
+    const cv = foglio(); l.forEach(p => cv.querySelector('[data-k="' + p.k + '"]')?.setAttribute(p.ok ? 'data-visto' : 'data-perso', ''));
+    const sotto = persi.filter(p => { return ['titolo', 'ultimo', 'comp', 'profilo'].includes(p.k); });
+    zona.replaceChildren(el('section', { c: 'foglio' }, el('h2', {}, 'Rimaste in testa ' + visti.length + ' cose su ' + l.length), visti.length ? el('p', { c: 'si' }, 'Si è visto: ' + visti.map(p => NOMI_PEZZI[p.k].toLowerCase()).join(', ') + '.') : null, persi.length ? el('p', { c: 'no' }, 'È sfuggito: ' + persi.map(p => NOMI_PEZZI[p.k].toLowerCase()).join(', ') + '.') : el('p', {}, 'Non è sfuggito niente.'), (sotto.length ? sotto : persi).slice(0, 3).map(p => el('p', { c: 'avviso' }, CONSIGLI_PEZZI[p.k])), el('p', { c: 'mut' }, 'È una prova fatta da una persona sola, serve a farti un\'idea. Nel foglio qui sotto il verde è quello ricordato, il tratteggio rosso quello sfuggito.'), el('div', { c: 'fila' }, bott('Riprova', lancia, 'p'), bott('Torna al foglio', () => vai('foglio')))), el('div', { style: 'max-width:600px;margin:0 auto' }, vetro(cv)));
+    scrollTo(0, 0);
+  };
+  metti(el('h1', {}, 'Gli occhi di chi assume'), zona);
+  zona.append(el('section', { c: 'foglio' }, el('p', {}, 'Il foglio compare per sette secondi e poi sparisce. Dopo scrivi quello che ricordi.'), el('p', {}, 'Il tuo lo conosci già, quindi la prova riesce meglio se passi il telefono a qualcuno che non l\'ha mai visto.'), el('div', { c: 'fila' }, bott('Mostra il foglio', lancia, 'p')), D.prove.length ? el('p', { c: 'mut' }, 'L\'ultima volta: ' + D.prove.at(-1).visti + ' cose su ' + D.prove.at(-1).tot + '.') : null));
+}
+/* ---------- l'annuncio ---------- */
+const STOP = new Set(('a ad al allo alla ai agli alle anche ancora avere che chi ci come con contro cui da dal dalla dai degli dei del della delle dello di dove e ed è essere gli ha hanno ho i il in io la le lo loro ma mi ne nei nel nella nelle nello no noi non nostro nostra nostri nostre o od per più può quale quali quando quello questo questa se sei si sia siamo sono su sua sue sul sulla suo suoi tra fra un una uno vi voi vostro tu tuo tua ti lui lei presso nonché oppure inoltre proprio ogni tutti tutto tutte molto essere sarà verrà dovrà potrà cerchiamo cerca cercasi ricerca ricerchiamo ricercato richiede richiesta richiesto richiesti requisiti requisito offriamo offre offresi offerta azienda aziende società agenzia cliente candidato candidata candidati candidature candidatura figura risorsa persona persone lavoro posizione profilo annuncio sede zona provincia contratto tempo inserimento selezione inviare invia curriculum cv mail email preferibile preferibilmente gradita gradito richiede mansioni mansione attività principali seguenti gestione servirà servire gestirà gestire aiuterà aiutare svolgerà occuperà occuperai sarai avrai entrambi sessi ambosessi legge esperienza anni anno mese mesi giorni ore settimana possibilità capacità conoscenza buona ottima ottimo buone ottime disponibilità serietà importante interessati privacy sensi dlgs decreto nostra presso dovrai ti offriamo inquadramento retribuzione ccnl livello scopo finalizzato nuovo nuova settore team').split(' ').map(semplice));
+const FRASI_NOTE = ['patente b', 'patente c', 'automunito', 'part time', 'full time', 'lavoro di squadra', 'turni', 'weekend', 'notturno', 'pacchetto office', 'excel', 'word', 'haccp', 'muletto', 'carrellista', 'primo soccorso', 'contatto con il pubblico', 'servizio al cliente', 'inglese', 'francese', 'tedesco', 'spagnolo', 'cassa', 'problem solving', 'diploma', 'laurea', 'licenza media'];
+const cvTesto = () => { const f = foglio(); f.querySelector('.consenso')?.remove(); const t = []; const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.parentElement.tagName !== 'H2') t.push(w.currentNode.textContent); return t.join(' '); };
+function analizza(annuncio, cv) {
+  const mie = new Set(paroleDi(cv).map(radice)), testoCv = ' ' + paroleDi(cv).join(' ') + ' ', ha = k => k.includes(' ') ? testoCv.includes(' ' + k + ' ') : mie.has(radice(k));
+  const piatto = ' ' + paroleDi(annuncio).join(' ') + ' ', trovate = [], usate = new Set();
+  FRASI_NOTE.forEach(f => { if (piatto.includes(' ' + f + ' ')) { trovate.push({ k: f, forma: f }); f.split(' ').forEach(x => usate.add(radice(x))); } });
+  const conta = new Map();
+  (annuncio.match(/[\p{L}][\p{L}0-9+#]*/gu) || []).forEach((w, i) => { const s = semplice(w); if (s.length < 4 || STOP.has(s)) return; const r = radice(s); if (usate.has(r)) return; const x = conta.get(r) || { k: s, forma: w.toLowerCase(), n: 0, i }; x.n++; conta.set(r, x); });
+  [...conta.values()].sort((a, b) => b.n - a.n || a.i - b.i).slice(0, Math.max(0, 18 - trovate.length)).forEach(x => trovate.push(x));
+  return trovate.map(x => ({ ...x, c: ha(x.k) }));
+}
+function evidenzia(annuncio, parole) {
+  const per = new Map(); parole.forEach(p => p.k.split(' ').length === 1 ? per.set(radice(p.k), p) : p.k.split(' ').forEach(w => w.length > 3 || /^[bc]$/.test(w) ? per.set(radice(w), p) : 0));
+  return el('div', { c: 'annuncio' }, annuncio.split(/([\p{L}0-9+#]+)/u).map((t, i) => { if (!(i % 2)) return t; const p = per.get(radice(semplice(t))); return p ? el('mark', { c: p.c ? 'c' : 'm', title: p.c ? 'c\'è nel curriculum' : 'manca' }, t) : t; }));
+}
+function vAnnuncio(metti) {
+  if (vuoto()) return vFoglio(metti);
+  const v = versione(), esito = el('div');
+  const area = el('textarea', { id: 'f-ann', rows: 7, maxlength: 6000, value: v.annuncio, placeholder: 'Copia qui il testo dell\'annuncio: cosa farai, cosa chiedono…', 'data-f': 'f-ann' });
+  const leggi = () => {
+    v.annuncio = area.value; salva(); if (!v.annuncio.trim()) { esito.replaceChildren(); return; }
+    const l = analizza(v.annuncio, cvTesto()), si = l.filter(x => x.c), no = l.filter(x => !x.c);
+    if (!l.length) { esito.replaceChildren(el('p', {}, 'Il testo è troppo corto, non trovo parole da confrontare. Incolla l\'annuncio intero.')); return; }
+    const aggiungi = p => { const i = el('input', { id: 'f-prova', maxlength: 180 }), box = $('chiedi'); box.replaceChildren(el('div', { c: 'avviso' }, el('p', {}, 'Aggiungi «' + p.forma + '» solo se è vero.'), el('label', { for: 'f-prova' }, 'Quando l\'hai fatto o usato?'), i, el('div', { c: 'fila' }, bott('Aggiungi al curriculum', () => { if (i.value.trim().length < 5) { toast('Scrivi un esempio vero, anche breve.'); return i.focus(); } D.comp.push({ id: nuovoId(), t: p.forma === 'haccp' ? 'HACCP' : p.forma === 'patente b' || p.forma === 'patente c' ? 'Patente ' + p.forma.at(-1).toUpperCase() : maiusc(p.forma), es: i.value.trim() }); salva(); toast('Aggiunto.'); leggi(); }, 'p'), bott('Lascia stare', () => box.replaceChildren(), 'testo')))); i.focus(); };
+    esito.replaceChildren(el('section', { c: 'foglio' }, el('h2', {}, 'Ci sono già ' + si.length + ' parole su ' + l.length), si.length ? el('p', {}, si.map(x => [el('mark', { c: 'c' }, x.forma), ' '])) : null, no.length ? [el('h3', {}, 'Mancano'), el('p', { c: 'mut' }, 'Se una è vera anche per te, toccala e scrivi un esempio. Se non è vera lasciala fuori.'), el('div', { c: 'scelte' }, no.map(x => bott(x.forma, () => aggiungi(x), '', { 'data-f': 'manca-' + x.k })))] : null, el('div', { id: 'chiedi' }), el('p', { c: 'mut' }, 'È un confronto di parole fatto dal tuo dispositivo. Alcune possono contare poco e certi sinonimi mi sfuggono.')),
+      el('section', { c: 'foglio' }, el('h2', {}, 'L\'annuncio'), evidenzia(v.annuncio, l), el('p', { c: 'mut' }, 'Verde: c\'è nel curriculum. Giallo sottolineato: manca.')));
+  };
+  metti(el('h1', {}, 'Incolla l\'annuncio'), el('p', {}, 'Confronto con la versione «' + v.nome + '».'), el('section', { c: 'foglio' }, el('label', { for: 'f-ann', style: 'margin-top:0' }, 'Testo dell\'annuncio'), area, el('div', { c: 'fila' }, bott('Confronta', leggi, 'p'), bott('Scrivi la lettera', () => vai('lettera')))), esito); leggi();
+}
+/* ---------- controlla ---------- */
+const VUOTE = [['ottime capacità relazionali', 'capacità relazionali'], ['problem solving'], ['team working', 'teamworking', 'lavorare in team', 'lavoro di squadra', 'lavorare in squadra'], ['dinamico', 'dinamica'], ['volenteroso', 'volenterosa', 'voglia di imparare', 'voglia di fare'], ['motivato', 'motivata'], ['flessibile', 'flessibilità'], ['proattivo', 'proattiva'], ['solare'], ['multitasking'], ['doti comunicative', 'capacità comunicative'], ['capacità organizzative']];
+function controlli() {
+  const r = [], c = D.chi, v = versione(), dico = (g, t, s, fn, b) => r.push({ g, t, s, fn, b }), aDati = () => vai('dati');
+  if (!c.nome.trim() || !c.cognome.trim()) dico(1, 'Manca il nome o il cognome.', '', aDati, 'Scrivilo');
+  if (!c.tel.trim()) dico(1, 'Manca il telefono.', 'Spesso chi assume chiama.', aDati, 'Aggiungilo');
+  if (!c.email.trim()) dico(1, 'Manca l\'email.', '', aDati, 'Aggiungila');
+  else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(c.email.trim())) dico(1, 'L\'email sembra scritta male.', c.email, aDati, 'Correggila');
+  else if (/(cucciol|bomber|sexy|princip|princess|king|queen|love|amore|tigr|piccol|diavol|dark|killer|crazy|pazz|stell|gatt|ultras|boss|baby|\d{5,}|xx)/i.test(c.email.split('@')[0])) dico(0, 'L\'indirizzo email sembra poco serio.', 'Meglio uno con nome e cognome, anche gratuito.', aDati, 'Cambialo');
+  const tutto = [...Object.values(c).filter((x, i) => x !== c.foto), v.profilo, v.titolo, D.interessi, ...D.esp.flatMap(e => [e.ruolo, e.posto, ...e.frasi]), ...D.studi.flatMap(s => [s.titolo, s.nota]), ...D.comp.flatMap(x => [x.t, x.es])].join(' \n ');
+  if (/\b[a-z]{6}\d{2}[a-z]\d{2}[a-z]\d{3}[a-z]\b/i.test(tutto)) dico(1, 'C\'è un codice fiscale.', 'Sul curriculum non serve. Lo daranno da compilare se ti assumono.', aDati, 'Toglilo');
+  if (/\b(celibe|nubile|coniugat[oa]|sposat[oa]|divorziat[oa]|separat[oa]|stato civile)\b/i.test(tutto)) dico(0, 'Si parla dello stato civile.', 'È meglio non metterlo.', () => vai('inizio'), 'Guarda i testi');
+  if (/\b(religione|cattolic[oa]|musulman[oa]|partito|tesserat[oa] sindacal|sindacato|invalidità|malattia|diagnosi)\b/i.test(tutto)) dico(0, 'C\'è un dato delicato (religione, politica o salute).', 'Di solito è meglio non scriverlo, a meno che serva per quel posto (per esempio le categorie protette).', () => vai('inizio'), 'Guarda i testi');
+  if (/\b(via|viale|piazza|corso)\s+[^,\n]{2,30},?\s*(n\.?\s*)?\d+/i.test(c.citta)) dico(0, 'C\'è l\'indirizzo completo di casa.', 'Basta la città.', aDati, 'Accorcia');
+  D.esp.filter(e => e.ruolo).forEach(e => {
+    const a = () => vai('esp', e.id), da = mesiDi(e.da), fine = mesiDi(e.a, true);
+    if (!e.da && !e.a) dico(0, '«' + e.ruolo + '» non ha date.', 'Anche solo l\'anno.', a, 'Metti le date');
+    else if (!e.ora && !e.a) dico(0, '«' + e.ruolo + '» ha l\'inizio ma non la fine.', 'Se ci sei ancora spunta «Ci sono ancora».', a, 'Completa');
+    if (da !== null && !e.ora && fine !== null && fine < da) dico(1, 'In «' + e.ruolo + '» la fine viene prima dell\'inizio.', '', a, 'Correggi');
+    if (da !== null && da > adessoM() || !e.ora && e.a && mesiDi(e.a) > adessoM()) dico(1, 'In «' + e.ruolo + '» c\'è una data nel futuro.', '', a, 'Correggi');
+    if (e.tipo !== 'pausa' && !e.frasi.some(f => f.trim())) dico(0, 'Di «' + e.ruolo + '» non dici cosa facevi.', 'Due o tre frasi bastano.', a, 'Scrivile');
+  });
+  const prove = [c.profilo, v.profilo].join(' ') + ' ' + D.comp.filter(x => !x.es.trim()).map(x => x.t).join(' . ');
+  VUOTE.forEach(g => { const t = g.find(x => new RegExp('(^|[^a-zà-ù])' + x + '($|[^a-zà-ù])', 'i').test(prove)); if (t) dico(0, '«' + t + '» da solo dice poco.', 'Mettici accanto un fatto vero, per esempio «nel fine settimana servivo quaranta persone con un solo collega», oppure toglilo.', () => vai(D.comp.some(x => !x.es && x.t.toLowerCase().includes(t)) ? 'saperi' : 'dati'), 'Aggiungi un esempio'); });
+  if (tutto.split(/\n/).some(x => x.trim().length > 15 && x === x.toUpperCase() && /[A-Z]{4}/.test(x))) dico(0, 'C\'è una frase tutta in maiuscolo.', 'Si legge peggio.', () => vai('inizio'), 'Guarda i testi');
+  buchi().forEach(b => dico(0, 'Tra ' + b.da + ' e ' + b.a + ' non c\'è niente.', 'Capita a tante persone. Puoi dirlo in una riga, senza inventare.', () => vai('pausa', b.k), 'Aiutami a dirlo'));
+  return r.sort((a, b) => b.g - a.g);
+}
+/* buchi di più di sei mesi fra studi ed esperienze (e dall'ultima a oggi) */
+function buchi() {
+  const t = [...D.esp.filter(e => e.ruolo), ...D.studi].map(e => { const a = mesiDi(e.da || e.a), b = e.ora ? adessoM() : mesiDi(e.a || e.da, true); return a === null || b === null || b < a ? null : [a, b]; }).filter(Boolean).sort((x, y) => x[0] - y[0]);
+  const r = [], nome = m => ({ t: MESI[m % 12] + ' ' + Math.floor(m / 12), k: Math.floor(m / 12) + '-' + String(m % 12 + 1).padStart(2, '0') }); if (!t.length) return r; let fino = t[0][1];
+  const buco = (a, b) => r.push({ da: nome(a).t, a: nome(b).t, k: nome(a).k + '_' + nome(b).k });
+  t.slice(1).forEach(([a, b]) => { if (a - fino > 7) buco(fino + 1, a - 1); fino = Math.max(fino, b); }); if (adessoM() - fino > 7) buco(fino + 1, adessoM());
+  return r;
+}
+function vControlla(metti) {
+  if (vuoto()) return metti(el('h1', {}, 'Controlla'), el('section', { c: 'foglio' }, el('p', {}, 'Qui trovi gli errori che capitano spesso: date che non tornano, frasi che dicono poco, dati da non mettere. Prima scrivi qualcosa.'), el('div', { c: 'fila' }, bott('Comincia le domande', () => vaiPasso('nome'), 'p'))));
+  const l = controlli(), lungo = el('div'), prova = vetro(foglio(), n => lungo.replaceChildren(n > 2 ? el('p', { c: 'avviso g' }, 'Il curriculum è di circa ' + n + ' pagine. Meglio stare in una o due: togli le cose vecchie o lontane dal lavoro che cerchi.') : el('p', { c: 'si' }, 'Lunghezza a posto: circa ' + (n === 1 ? 'una pagina.' : 'due pagine.'))));
+  metti(el('h1', {}, 'Controlla'), el('section', { c: 'foglio' }, el('h2', {}, l.length ? (l.length === 1 ? 'C\'è una cosa da guardare' : 'Ci sono ' + l.length + ' cose da guardare') : 'Non vedo errori comuni'), l.map(x => el('div', { c: 'avviso' + (x.g ? ' g' : '') }, el('p', {}, el('b', {}, x.t), x.s ? ' ' + x.s : ''), bott(x.b, x.fn))), lungo, el('p', { c: 'mut' }, 'Gli errori di ortografia non li vedo tutti: fallo rileggere a qualcuno.')),
+    el('section', { c: 'foglio' }, el('h2', {}, 'Una pausa da spiegare'), el('p', {}, 'Se sei stato fermo per un po\', una riga chiara è meglio di un buco.'), el('div', { c: 'fila' }, bott('Scrivi la pausa', () => vai('pausa')))),
+    el('section', { c: 'foglio' }, el('h2', {}, 'Le regole in breve'), el('ul', {}, ['Una o due pagine.', 'Prima le cose più recenti.', 'Solo cose vere, che sai raccontare al colloquio.', 'Cambialo un po\' per ogni annuncio.', 'Niente codice fiscale, stato civile o religione.', 'La foto è facoltativa, a meno che l\'annuncio la chieda.', 'Mandalo in PDF, con un nome tipo «Curriculum Nome Cognome».'].map(x => el('li', {}, x)))),
+    el('div', { style: 'position:absolute;left:-9999px;width:600px', 'aria-hidden': 'true' }, prova));
+}
+function vPausa(metti, k) {
+  const [da, a] = typeof k === 'string' ? k.split('_') : ['', ''], p = { da: meseOk(da), a: meseOk(a), ora: false, ruolo: '' };
+  if (p.a === oggi().slice(0, 7)) { p.ora = true; p.a = ''; }
+  const t = el('input', { id: 'f-pausa', maxlength: 90 }), date = el('div'), ridate = () => date.replaceChildren(quando('Da quando', p, 'da', 'pda'), p.ora ? '' : quando('Fino a quando', p, 'a', 'pa'), spunta('Dura ancora', p.ora, v => { p.ora = v; ridate(); }, 'pora'));
+  ridate();
+  metti(el('h1', {}, 'Come dire una pausa'), el('section', { c: 'foglio' }, el('p', {}, 'Tocca il motivo più vicino al tuo, poi cambia la frase come vuoi. Non sei tenuto a raccontare fatti privati.'), el('div', { c: 'scelte' }, PAUSE.map(([m, f]) => bott(m, () => { t.value = f; t.focus(); }))), el('label', { for: 'f-pausa' }, 'La frase sul foglio'), t, date, el('p', { c: 'mut' }, 'Se in quel periodo hai fatto un corso o qualche lavoretto, aggiungilo a parte: conta.'), el('div', { c: 'fila' }, bott('Mettila nel curriculum', () => { if (!t.value.trim()) { toast('Scrivi la frase.'); return t.focus(); } const e = nuovaEsp('pausa'); Object.assign(e, { ruolo: t.value.trim(), da: p.da, a: p.a, ora: p.ora }); salva(); toast('Aggiunta.'); vai('controlla'); }, 'p'), bott('Annulla', () => vai('controlla'), 'testo'))));
+}
+/* ---------- lettera di presentazione ---------- */
+function componi(l) {
+  const c = D.chi, nome = [c.nome, c.cognome].filter(Boolean).join(' '), p = s => s.trim().replace(/[.\s]+$/, '');
+  return ['Gentili signori' + (l.azienda ? ' di ' + l.azienda.trim() : '') + ',',
+    'mi chiamo ' + (nome || '…') + (c.citta ? ' e abito a ' + c.citta : '') + '. Vi scrivo per candidarmi ' + (l.ruolo ? 'al posto di ' + p(l.ruolo).replace(/^\p{Lu}(?=\p{Ll})/u, x => x.toLowerCase()) : 'a lavorare con voi') + (l.visto ? ', dopo aver visto l\'annuncio ' + p(l.visto) : '') + '.',
+    l.perche.trim() ? p(maiusc(l.perche.trim())) + '.' : '', l.porto.trim() ? p(maiusc(l.porto.trim())) + '.' : '',
+    (l.quando.trim() ? p(maiusc(l.quando.trim())) + '. ' : '') + 'Allego il mio curriculum e sono disponibile per un colloquio' + (c.tel ? ', potete chiamarmi al ' + c.tel : '') + '.',
+    'Grazie per l\'attenzione.\nCordiali saluti\n' + nome].filter(Boolean).join('\n\n');
+}
+function foglioLettera(l) {
+  const c = D.chi, v = versione();
+  return involucro('lettera', v, [el('div', { c: 'mitt' }, el('h1', { c: 'nome' }, [c.nome, c.cognome].join(' ').trim()), el('p', { c: 'contatti' }, [c.citta, c.tel, c.email].filter(Boolean).map(x => el('span', {}, x)))), el('p', { style: 'text-align:right;margin-bottom:8mm' }, new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })), el('div', { c: 'testo' }, l.testo.split(/\n\s*\n/).map(x => el('p', {}, x)))]);
+}
+function vLettera(metti, id) {
+  const l = D.lettere.find(x => x.id === id);
+  if (!l) return metti(el('h1', {}, 'Lettera di presentazione'), el('p', {}, 'Poche righe da mandare insieme al curriculum. Rispondi a cinque domande e la metto insieme.'), el('div', { c: 'fila' }, bott('Nuova lettera', () => { const n = { id: nuovoId(), azienda: '', ruolo: versione().titolo || D.chi.titolo, visto: '', perche: '', porto: '', quando: '', testo: '' }; D.lettere.unshift(n); D.lettere = D.lettere.slice(0, 40); salva(); vai('lettera', n.id); }, 'p')),
+    D.lettere.length ? el('section', { c: 'foglio' }, el('h2', {}, 'Le tue lettere'), D.lettere.map(x => el('div', { c: 'voce' }, el('div', {}, el('b', {}, x.azienda || 'Azienda da scrivere'), el('div', { c: 'mut' }, x.ruolo)), bott('Apri', () => vai('lettera', x.id))))) : el('section', { c: 'foglio' }, el('h2', {}, 'Per esempio'), el('p', { c: 'esempio' }, 'Gentili signori del Forno Rossi, mi chiamo Giulia Esempio e abito a Bologna. Vi scrivo per candidarmi al posto di commessa…')));
+  const t = el('textarea', { id: 'f-let', rows: 16, maxlength: 3000, value: l.testo, oninput: e => { l.testo = e.target.value; salva(); } });
+  const suggerimenti = [...D.esp.filter(e => e.ruolo && e.tipo !== 'pausa').map(e => ['Ho lavorato come ' + e.ruolo.toLowerCase(), 'Ho già lavorato come ' + e.ruolo.toLowerCase() + (e.posto ? ' presso ' + e.posto : '') + (durata(e) ? ' per ' + durata(e) : '')]), ...D.comp.filter(x => x.es).map(x => [x.t, x.t + ': ' + x.es])].slice(0, 6);
+  const porto = campo('Cosa porti? Un fatto vero che c\'entra con quel posto', l, 'porto', { righe: 3, maxlength: 400 });
+  metti(el('h1', {}, 'La lettera'), el('section', { c: 'foglio' }, campo('A quale azienda o negozio?', l, 'azienda'), campo('Per quale posto?', l, 'ruolo'), campo('Dove hai visto l\'annuncio? (se c\'è)', l, 'visto', { placeholder: 'es. sul vostro sito, in vetrina', maxlength: 120 }), campo('Perché proprio loro?', l, 'perche', { righe: 2, maxlength: 300, placeholder: 'es. Vengo spesso nel vostro negozio e mi piace come trattate i clienti' }), porto,
+      suggerimenti.length ? el('div', { c: 'scelte' }, suggerimenti.map(([a, b]) => bott(a, () => { const x = $('f-porto'); x.value = l.porto = (l.porto.trim() ? l.porto.trim().replace(/\.?$/, '. ') : '') + b; salva(); }))) : null,
+      campo('Da quando puoi cominciare?', l, 'quando', { placeholder: 'es. Posso cominciare subito', maxlength: 120 }),
+      el('div', { c: 'fila' }, bott(l.testo ? 'Riscrivi dalle risposte' : 'Scrivi la lettera', () => { if (l.testo && l.testo !== componi(l) && !confirm('Riscrivo il testo? Le tue correzioni si perdono.')) return; l.testo = componi(l).slice(0, 3000); cambia(); $('f-let').scrollIntoView({ block: 'center' }); }, 'p'))),
+    l.testo ? el('section', { c: 'foglio' }, el('label', { for: 'f-let', style: 'margin-top:0' }, 'La tua lettera, correggila pure'), t, el('div', { c: 'fila' }, bott('Salva in PDF o stampa', () => stampa(() => foglioLettera(l), nomeFile('Lettera')), 'p'), bott('Copia il testo', async () => { try { await navigator.clipboard.writeText(l.testo); toast('Copiata. Incollala nell\'email.'); } catch { t.select(); toast('Ho selezionato il testo: copialo tu.'); } }))) : null,
+    el('div', { c: 'fila' }, bott('Tutte le lettere', () => vai('lettera')), bott('Elimina questa', () => { if (!confirm('Elimino questa lettera?')) return; D.lettere = D.lettere.filter(x => x !== l); salva(); vai('lettera'); }, 'testo')));
+}
+lab({ nome: 'CurriculumLab', chiave: 'curriculumlab.v1', pulisci, viste: [['inizio', 'Domande', vInizio], ['foglio', 'Foglio', vFoglio], ['controlla', 'Controlla', vControlla], ['lettera', 'Lettera', vLettera], ['domande', '', vDomande], ['esempio', '', vEsempio], ['dati', '', vDati], ['esp', '', vEsp], ['studio', '', vStudio], ['saperi', '', vSaperi], ['occhi', '', vOcchi], ['annuncio', '', vAnnuncio], ['pausa', '', vPausa]] });
+</script></body></html>

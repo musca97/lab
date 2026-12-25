@@ -38,7 +38,9 @@
     const note = el('section', { class: 'f-note' },
       !iva && q.notaIva ? righeTxt(q.notaIva).map(x => el('p', {}, x)) : null,
       q.note ? [el('p', { class: 'f-piccolo' }, 'Note'), righeTxt(q.note).map(x => el('p', {}, x))] : null);
-    const firma = el('section', { class: 'f-firma' }, el('p', {}, 'Data e firma per accettazione'), el('p', { class: 'f-linea' }));
+    const firma = el('section', { class: 'f-firma' }, el('p', {}, 'Data e firma per accettazione'),
+      q.firma ? el('img', { class: 'f-firma-img', src: q.firma, alt: 'Firma del cliente' }) : null,
+      el('p', { class: 'f-linea' }), q.firmatoIl ? el('p', { class: 'f-piccolo' }, 'Firmato il ' + C.dataIt(q.firmatoIl)) : null);
     return el('div', { class: 'foglio' }, q.esempio ? el('p', { class: 'f-esempio' }, 'ESEMPIO: DATI INVENTATI') : null,
       testa, per, q.titolo ? el('p', { class: 'f-oggetto' }, q.titolo) : null, tabella,
       el('div', { class: 'f-chiusa' }, tot, note, firma, el('p', { class: 'f-avviso' }, AVVISO)));
@@ -72,7 +74,7 @@
     return 'Buongiorno' + (q.cliente.nome ? ' ' + q.cliente.nome : '') + ',\n' +
       'le scrivo per ricordarle un pagamento: per il preventivo n. ' + numeroDi(q) + (q.titolo ? ' (' + q.titolo + ')' : '') +
       ' resta da saldare ' + C.euro(inc.residuo) + (q.pagareEntro ? ', con scadenza ' + C.dataIt(q.pagareEntro) : '') + '.\n' +
-      'Se ha già pagato, non tenga conto di questo messaggio.\nGrazie e buona giornata' + (dati.nome ? '\n' + dati.nome : '');
+      'Se ha già pagato, non tenga conto di questo messaggio.\nGrazie e buona giornata.' + (dati.nome ? '\n' + dati.nome : '');
   }
 
   g.Stampa = { foglio, testo, sollecito, numeroDi, pct, AVVISO };

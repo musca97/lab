@@ -20,7 +20,7 @@ const Lezioni = (() => {
     { id: 'acronimi', nome: 'Acronimi e frasi', breve: 'Usa le lettere iniziali.', stima: 55, pronta: true, prove: 'Prove poche e miste (ricerca breve).' }
   ];
 
-  const PASSI = ['Sfida', 'Teoria', 'Guidato', 'Gioco', 'Confronto', 'Usala oggi'];
+  const PASSI = ['Cos’è', 'Come si fa', 'Insieme', 'Gioco', 'Risultato', 'Usala oggi'];
 
   // Le due liste hanno gli stessi 12 tipi di parola, nello stesso ordine.
   // La seconda serve solo se si esce a metà dopo aver visto la prima.
@@ -71,6 +71,12 @@ const Lezioni = (() => {
   };
 
   const link = {
+    inizio: { titolo: 'Link Method: cos’è', cosa: 'In italiano vuol dire «metodo della catena». Unisci le parole due alla volta con una scena buffa, così la prima ti fa venire in mente la seconda, la seconda la terza, e così via.', quando: 'La spesa, le cose da fare, le cose da mettere in valigia. Va bene per tutte le liste da ricordare in ordine.' },
+    passo: { caso: 'Devi ricordare pane, ombrello, cane e chiavi.', mosse: [
+      'Pane e ombrello: apri l’ombrello e ti cadono addosso dei panini.',
+      'Ombrello e cane: un cane ti ruba l’ombrello e scappa.',
+      'Cane e chiavi: il cane si ferma e sputa un mazzo di chiavi.',
+      'Per ricordare parti dal pane. I panini cadono dall’ombrello, l’ombrello ce l’ha il cane, il cane sputa le chiavi. Hai detto tutta la lista.'] },
     sfida: { titolo: 'Dieci parole, senza trucchi', testo: 'Leggi dieci parole e prova a ricordarle a modo tuo. Alla fine della lezione ci riprovi con la tecnica, su parole diverse.' },
     teoria: {
       titolo: 'Una catena di immagini',
@@ -114,6 +120,12 @@ const Lezioni = (() => {
   };
 
   const chunking = {
+    inizio: { titolo: 'Chunking: cos’è', cosa: 'In italiano vuol dire «dividere in blocchi». Una cosa lunga la spezzi in pochi pezzi, e a ogni pezzo dai un significato.', quando: 'Numeri di telefono, codici non segreti, date, liste lunghe della spesa.' },
+    passo: { caso: 'Devi ricordare 3471985630.', mosse: [
+      'Lo spezzi in tre: 347, 1985, 630.',
+      'Cerchi qualcosa che conosci. 347 sembra l’inizio di un cellulare, 1985 è un anno, 630 sono le sei e mezza.',
+      'Lo dici con le pause: trecentoquarantasette, poi 1985, poi sei e mezza.',
+      'Le cifre sono dieci, ma tu devi ricordare solo tre cose.'] },
     sfida: { titolo: 'Dodici cifre, senza trucchi', testo: 'Guarda un numero di dodici cifre e prova a ricordarlo a modo tuo. Alla fine ci riprovi con la tecnica, su un altro numero.' },
     teoria: {
       titolo: 'Pochi blocchi al posto di tante cifre',
@@ -160,6 +172,13 @@ const Lezioni = (() => {
   // ---- Palazzo della memoria: la casa è disegnata in corsi.js, i posti sono nello stesso ordine
   const LUOGHI = ['porta di casa', 'attaccapanni', 'divano', 'televisore', 'tavolo', 'frigorifero', 'fornelli', 'lavandino', 'vasca', 'letto'];
   const palazzo = {
+    inizio: { titolo: 'Palazzo della memoria: cos’è', cosa: 'Il palazzo è un posto che conosci bene, per esempio casa tua. Con la mente ci lasci dentro le cose da ricordare, una per ogni punto. Poi rifai il giro e le ritrovi.', quando: 'Discorsi, liste lunghe, argomenti da studiare in ordine.' },
+    passo: { caso: 'Devi comprare pane, uova e sapone.', mosse: [
+      'Scegli tre punti di casa nell’ordine in cui li incontri: la porta, il divano, il letto.',
+      'Alla porta c’è un pane così grande che non riesci a entrare.',
+      'Sul divano le uova saltano e si rompono tutte.',
+      'Il letto è pieno di sapone e dalle coperte escono le bolle.',
+      'Al supermercato rientri in casa con la mente. Porta, divano, letto: pane, uova, sapone.'] },
     sfida: { titolo: 'Dieci parole, senza trucchi', testo: 'Leggi dieci parole e prova a ricordarle a modo tuo. Alla fine della lezione ci riprovi con la tecnica, su parole diverse.' },
     // le due liste hanno gli stessi dieci tipi di parola
     liste: [
@@ -248,6 +267,12 @@ const Lezioni = (() => {
     'vaso foto vino fumo faro filo faccia fuoco fava fibbia ' +
     'pizza botte pane puma pera palla pace buco baffo pipa').split(' ');
   const fonetico = {
+    inizio: { titolo: 'Sistema fonetico: cos’è', cosa: 'Ogni cifra diventa un suono, e con i suoni fai una parola. Una parola si vede nella mente, un numero no.', quando: 'Numeri civici, autobus, anni, date.' },
+    passo: { caso: 'Devi ricordare l’autobus 14.', mosse: [
+      'Guardi la tabella: 1 è la T, 4 è la R.',
+      'Ci metti le vocali che vuoi, tanto non contano. T e R possono diventare «toro».',
+      'Immagini un toro che guida l’autobus.',
+      'Alla fermata pensi al toro. T vale 1, R vale 4: è il 14.'] },
     sfida: { titolo: 'Dieci cifre, senza trucchi', testo: 'Guarda un numero di dieci cifre e prova a ricordarlo a modo tuo. Alla fine della lezione ci riprovi con la tecnica, su un altro numero.' },
     teoria: {
       titolo: 'I numeri diventano parole',
@@ -281,6 +306,12 @@ const Lezioni = (() => {
 
   // ---- Richiamo attivo: parole di un'isola inventata
   const richiamo = {
+    inizio: { titolo: 'Richiamo attivo: cos’è', cosa: 'Vuol dire farsi le domande da soli. Copri la risposta, provi a dirla e poi controlli. Rileggere sembra più comodo, però ricordi meno.', quando: 'Per studiare, per imparare parole straniere, per ricordare i nomi.' },
+    passo: { caso: 'Devi ricordare che la capitale dell’Australia è Canberra.', mosse: [
+      'Prendi un foglietto. Davanti scrivi «Capitale dell’Australia?» e dietro «Canberra».',
+      'Fai altro per qualche minuto. Poi leggi solo la domanda e prova a rispondere.',
+      'Giri il foglietto e controlli. Se hai sbagliato, lo rimetti nel mazzo e ci riprovi dopo.',
+      'Domani rifai la domanda, sempre senza guardare prima la risposta.'] },
     sfida: { titolo: 'Dieci parole di un’isola', testo: 'Sull’isola inventata si parla una lingua nuova. Impara dieci parole rileggendole, poi ti interrogo.' },
     liste: [
       [['zuki', 'gatto'], ['pelma', 'pane'], ['tovo', 'mare'], ['rindo', 'chiave'], ['faleno', 'libro'], ['mupa', 'sole'], ['cresto', 'sedia'], ['lobu', 'latte'], ['vantu', 'porta'], ['nerpa', 'fiore']],
@@ -339,6 +370,12 @@ const Lezioni = (() => {
 
   // ---- Ripetizione dilazionata: chi porta che cosa alla festa
   const dilazionata = {
+    inizio: { titolo: 'Ripetizione dilazionata: cos’è', cosa: 'Vuol dire ripassare poche volte, lasciando passare sempre più giorni tra una volta e l’altra.', quando: 'Le cose da ricordare per mesi, come una lingua, un esame o le regole della patente.' },
+    passo: { caso: 'Lunedì impari cinque parole d’inglese.', mosse: [
+      'Martedì, dopo un giorno, provi a dirle senza guardare.',
+      'Venerdì, dopo altri tre giorni, ci riprovi.',
+      'Il venerdì dopo passa una settimana intera, e le ripeti di nuovo.',
+      'Se una la sbagli, la ripassi già il giorno dopo. Le altre vanno avanti.'] },
     sfida: { titolo: 'Dieci amici alla festa', testo: 'Ognuno porta una cosa. Vedi ogni coppia tre volte di fila, come quando si ripete tutto subito. Poi ti interrogo.' },
     liste: [
       [['Ada', 'pane'], ['Bruno', 'vino'], ['Carla', 'torta'], ['Dino', 'sedie'], ['Elsa', 'fiori'], ['Fabio', 'ghiaccio'], ['Gina', 'olive'], ['Ivo', 'piatti'], ['Lina', 'candele'], ['Marco', 'formaggio']],
@@ -410,6 +447,11 @@ const Lezioni = (() => {
     ['piatto con forchetta', 'La forchetta è l’1, il piatto è lo 0.']
   ];
   const pioli = {
+    inizio: { titolo: 'Sistema dei pioli: cos’è', cosa: 'I pioli sono dieci oggetti che impari una volta sola, uno per ogni numero. Sono come dei ganci: ci appendi le cose da ricordare con una scena buffa.', quando: 'Le liste numerate, quando vuoi sapere subito qual era la terza cosa.' },
+    passo: { caso: 'Devi ricordare 1 latte e 2 giornale.', mosse: [
+      'Il piolo dell’1 è la candela, perché è dritta. Immagini una candela che si scioglie dentro il latte.',
+      'Il piolo del 2 è il cigno, per la forma del collo. Immagini un cigno che legge il giornale.',
+      'Ti chiedono la numero 2. Pensi al cigno e vedi il giornale.'] },
     sfida: { titolo: 'Dieci cose numerate', testo: 'Ogni cosa ha un numero. Prova a ricordarle a modo tuo: poi ti chiedo i numeri in ordine sparso.' },
     liste: [
       ['tromba', 'ananas', 'martello', 'cavallo', 'ombrello', 'torta', 'razzo', 'gufo', 'valigia', 'sapone'],
@@ -472,6 +514,12 @@ const Lezioni = (() => {
   // ---- Elaborazione: fatti veri, ognuno con il suo perché
   // [frase, domanda, risposte accettate separate da |, perché, perché sbagliato 1, perché sbagliato 2]
   const elaborazione = {
+    inizio: { titolo: 'Elaborazione: cos’è', cosa: 'Vuol dire fermarsi e chiedersi perché una cosa è così. Se la sai spiegare con parole tue, la ricordi meglio.', quando: 'Per studiare e per ricordare le cose che leggi.' },
+    passo: { caso: 'Leggi che in inverno i vetri di casa si appannano dalla parte di dentro.', mosse: [
+      'Ti chiedi perché. L’aria di casa è umida, e quando tocca il vetro freddo l’umidità diventa goccioline.',
+      'Lo leghi a una cosa che conosci: succede anche allo specchio del bagno dopo la doccia.',
+      'Lo spieghi a voce, come se lo raccontassi a un amico.',
+      'Controlli su un libro o su un sito serio di averlo detto giusto.'] },
     sfida: { titolo: 'Dieci fatti, senza trucchi', testo: 'Leggi dieci fatti veri e prova a ricordarli a modo tuo. Alla fine ti faccio una domanda per ognuno.' },
     liste: [
       [
@@ -540,6 +588,12 @@ const Lezioni = (() => {
 
   // ---- Pratica alternata: riconoscere quale calcolo serve. {a} e {b} sono numeri scelti a caso
   const alternata = {
+    inizio: { titolo: 'Pratica alternata: cos’è', cosa: 'Vuol dire mescolare esercizi diversi, invece di farne tanti uguali di fila. Così ogni volta devi capire quale regola serve.', quando: 'Matematica, grammatica, musica, sport.' },
+    passo: { caso: 'Devi ripassare il presente, il passato e il futuro dei verbi inglesi.', mosse: [
+      'Fai un paio di frasi per ogni tempo, giusto per capire come funziona.',
+      'Poi le mescoli: una al passato, una al futuro, una al presente, un’altra al passato.',
+      'Prima di scrivere ti chiedi: quando succede questa cosa?',
+      'Se sbagli tempo riguardi solo quella regola, poi continui a mescolare.'] },
     sfida: { titolo: 'Dieci problemi mescolati', testo: 'Non devi fare i conti: devi solo dire quale calcolo serve.' },
     regole: [
       { nome: 'Perimetro', uso: 'la lunghezza del bordo, tutto intorno', forma: '(a + b) × 2' },
@@ -621,6 +675,11 @@ const Lezioni = (() => {
 
   // ---- Acronimi e frasi
   const acronimi = {
+    inizio: { titolo: 'Acronimi e frasi: cos’è', cosa: 'Prendi la prima lettera di ogni cosa da ricordare e ci fai una parola, oppure una frase.', quando: 'Le liste corte che conosci già, ma di cui dimentichi sempre un pezzo.' },
+    passo: { caso: 'Devi comprare riso, sale, tonno e miele.', mosse: [
+      'Le iniziali sono R, S, T, M. Una parola non viene.',
+      'Allora fai una frase con le stesse iniziali: «Rita Suona Troppa Musica».',
+      'Al supermercato dici la frase. Rita è il riso, Suona è il sale, Troppa è il tonno, Musica è il miele.'] },
     sfida: { titolo: 'Dieci cose, senza trucchi', testo: 'Leggi dieci cose in ordine e prova a ricordarle a modo tuo. Alla fine ci riprovi con la tecnica.' },
     liste: [
       ['forbici', 'spago', 'colla', 'nastro', 'busta', 'pomodori', 'basilico', 'pasta', 'formaggio', 'vino'],

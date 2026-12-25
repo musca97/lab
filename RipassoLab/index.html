@@ -31,6 +31,14 @@ details{background:var(--foglio);border-radius:var(--r);padding:4px 18px;margin:
 .spiegato{white-space:pre-wrap;line-height:2}.lunga{background:rgba(240,180,76,.35);border-bottom:3px solid #d08a1c}.spiegato mark{background:none;color:inherit;border-bottom:3px dotted var(--rossa);font-weight:700}
 @media(max-width:560px){body{font-size:17px}.foglio{padding:14px}.scatole{gap:5px}.scatola span{font-size:.66rem}.voti button{font-size:.95rem}}
 .mazzi .foglio+.foglio{margin-top:0}@media(max-width:759px){.mazzi{display:grid;gap:14px;margin-bottom:14px}.mazzi .foglio{margin:0}}
+/* modi di ripasso, appunti, voce */
+.modi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px}.modi button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-top:8px solid var(--c);background:var(--foglio);color:var(--ink);padding:9px 11px;border-radius:4px;line-height:1.25}.modi small{font-weight:400;font-size:.84rem;color:var(--mut)}.modi button[aria-pressed=true]{background:#f0b44c;color:#22211c;border-top-color:#c6392f}.modi button[aria-pressed=true] small{color:#22211c}@media(max-width:759px){.modi{grid-template-columns:1fr 1fr}.modi button:last-child:nth-child(odd){grid-column:1/-1}}
+.pronte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}@media(max-width:700px){.pronte{grid-template-columns:minmax(0,1fr)}}.pronte .foglio{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}.pronte .foglio button{margin-top:auto}
+.bozza{border-top:1px solid var(--linea);padding:12px 0}.bozza p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}.bozza .fila{margin:8px 0 0}.bozza button{min-height:44px;padding:7px 14px}.bozza.via p{opacity:.5;text-decoration:line-through}.bozza .tipo{display:inline-block;font-size:.8rem;font-weight:700;border-radius:4px;padding:0 8px;margin:0 0 6px;background:var(--linea);color:var(--ink)}.bozza .d1{font-weight:700}.bozza button[aria-pressed=true]{background:#3f7a45;border-color:#3f7a45;color:#fff}
+.opzioni{display:grid;gap:9px;margin:14px 0}.opzioni button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:var(--foglio);color:var(--ink);font-weight:600;min-height:56px;overflow-wrap:anywhere;opacity:1}.opzioni button i{flex:none;font:700 1rem/1.5 var(--tit);width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:var(--linea);font-style:normal}.opzioni button span{min-width:0}.opzioni .giusta{background:#a9d693;color:#1c1b17}.opzioni .sbagliata{background:#f4a09a;color:#1c1b17}
+.esito{border-radius:var(--r);padding:10px 14px;font-weight:700;color:#1c1b17;background:#f6c96f;margin:0 0 12px;max-width:none}.esito.bene{background:#a9d693}.esito.male{background:#f4a09a}.voti button.cons{outline:4px solid var(--sufondo);outline-offset:2px}
+.parlata{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:14px 0}.parlata svg{width:74px;height:74px}.parlata p{margin:0;font-weight:600}.parlata .onda{animation:onda 1.1s ease-in-out infinite alternate}@keyframes onda{from{opacity:.25}to{opacity:1}}
+.stretta .fila>button.p{flex:1 1 220px}.bianco{color:var(--sufondo)}
 .eroe{--ef:#f0b44c;--ei:#22211c}main .eroe button.p{background:#22211c;border-color:#22211c;color:#fff6df}
 @media(min-width:760px){.mazzi{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mazzi{margin-bottom:14px}.mazzi .foglio{margin:0}.scatola{padding:14px 2px 16px}.scatola b{font-size:2rem}}
 /* schermate interne */
@@ -43,19 +51,55 @@ details{background:var(--foglio);border-radius:var(--r);padding:4px 18px;margin:
 .mazzo{border-left:0;border-top:14px solid var(--c);align-content:flex-start}.mazzo div{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start}.mazzo div p{grid-column:1}.mazzo .quante{grid-column:2;grid-row:1/3;text-align:center;font:700 2.4rem/1 var(--tit)}.mazzo .quante small{display:block;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.mazzo button{flex:1}
 .carta p:first-child{font-size:1.15rem}
 main:has(#ric)>h1{grid-column:1/-1}@media(min-width:760px){main:has(#ric){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start;align-items:start}main:has(#ric)>p.mut,main:has(#ric)>[role=alert]{grid-column:1/-1}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/lab.js"></script><script>
+</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 const PARTENZA = [
   { id: 'capitali', n: 'Capitali d\'Europa', c: 'Francia:Parigi|Spagna:Madrid|Portogallo:Lisbona|Germania:Berlino|Austria:Vienna|Belgio:Bruxelles|Paesi Bassi:Amsterdam|Regno Unito:Londra|Irlanda:Dublino|Danimarca:Copenaghen|Norvegia:Oslo|Svezia:Stoccolma|Finlandia:Helsinki|Polonia:Varsavia|Repubblica Ceca:Praga|Ungheria:Budapest|Grecia:Atene|Romania:Bucarest|Bulgaria:Sofia|Croazia:Zagabria'.split('|').map(x => x.split(':')).map(([p, c]) => ['Capitale: ' + p, c]) },
   { id: 'tecniche', n: 'Tecniche di studio', c: [['Che cos\'è il ripasso a intervalli?', 'Rivedere la stessa cosa a distanza di giorni sempre più lunghi.'], ['Che cos\'è il richiamo attivo?', 'Provare a ricordare senza guardare, prima di controllare.'], ['Qual è l\'idea della tecnica di Feynman?', 'Spiegare un argomento con parole semplici, come a un bambino, per scoprire cosa non hai capito.'], ['Come funziona la tecnica del pomodoro?', '25 minuti di lavoro su una cosa sola, poi 5 di pausa.'], ['Che cos\'è il sistema Leitner?', 'Schede in scatole: se la sai passa avanti e la rivedi più di rado, se la sbagli torna all\'inizio.'], ['Che cosa vuol dire alternare gli argomenti?', 'Mescolare tipi diversi di esercizi invece di farne tanti uguali di fila.'], ['Che cos\'è il palazzo della memoria?', 'Immaginare le cose da ricordare dentro un luogo che conosci bene, lungo un percorso.'], ['Perché dividere in gruppetti aiuta?', 'Pochi gruppi si ricordano meglio di tanti pezzi sciolti, come un numero di telefono.'], ['Che cosa funziona di più, rileggere o interrogarsi?', 'Interrogarsi. Quando rileggi ti sembra di sapere già tutto, ma spesso non è vero.'], ['Perché dormire aiuta lo studio?', 'Durante il sonno il cervello consolida i ricordi.']] }];
 const MAX_NUOVE = 20, MAX_CARTE = 5000, COL = ['#d9534f', '#e8a33d', '#d9c23f', '#6fa85a', '#4f8fcb'];
+/* ---- modi di ripasso, lingue, confronto delle risposte ---- */
+const MODI = [['giro', 'Normale', 'Rispondi a mente e poi guarda'], ['contrario', 'Al contrario', 'Vedi la risposta, trovi la domanda'], ['scrivi', 'Scrivi', 'La risposta la scrivi tu'], ['scelta', 'A scelta', 'Fino a quattro risposte, una è giusta'], ['voce', 'A voce', 'L\'app ti interroga parlando']], PAUSE = ['4', '8', '15'];
+const LINGUE = { it: ['Italiano', 'it-IT'], en: ['Inglese', 'en-GB'], fr: ['Francese', 'fr-FR'], es: ['Spagnolo', 'es-ES'], de: ['Tedesco', 'de-DE'] };
+const BUCO = '_____', liscia = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), senzaArt = s => s.replace(/^(il|lo|la|i|gli|le|l|un|uno|una|the|a|an) (?=.)/, '');
+function distanza(a, b) { // quante lettere cambiano; due lettere scambiate valgono uno
+  let p2 = [], p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) { r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[j] = Math.min(r[j], p2[j - 2] + 1); } p2 = p; p = r; }
+  return p[b.length];
+}
+const tolleranza = n => n < 4 ? 0 : n < 9 ? 1 : 2, numeri = s => (s.match(/\d+/g) || []).join(' ');
+/* 'si' giusta, 'quasi' un errore di battitura, 'tu' risposta lunga da confrontare a occhio, 'no' sbagliata */
+function confronta(data, giusta) {
+  const x = senzaArt(liscia(data)); if (!x) return 'no';
+  const tutte = [giusta, giusta.replace(/\([^)]*\)/g, ' '), ...(giusta.split('/').every(p => p.trim().length > 2) ? giusta.split('/') : [])].map(s => senzaArt(liscia(s))).filter(Boolean);
+  if (tutte.includes(x)) return 'si';
+  if (tutte.some(g => numeri(g) === numeri(x) && distanza(x, g) <= tolleranza(Math.min(g.length, x.length)))) return 'quasi';
+  const parole = tutte[0].split(' ').filter(w => w.length > 3); if (tutte[0].split(' ').length < 5 || !parole.length) return 'no';
+  const mie = x.split(' '), prese = parole.filter(w => mie.some(m => distanza(m, w) <= tolleranza(w.length))).length; return prese / parole.length >= .4 ? 'tu' : 'no';
+}
+const forma = t => /^[\d\s.,%°]+$/.test(t) ? 0 : t.length < 28 ? 1 : 2;
+/* risposte sbagliate per la scelta multipla: prese dal mazzo, le più simili per lunghezza */
+function altreRisposte(c, di) {
+  const giusta = di(c), viste = new Set([liscia(giusta)]), l = [];
+  for (const x of mescola(carte(c.z))) { const r = di(x), k = liscia(r); if (viste.has(k)) continue; viste.add(k); l.push(r); }
+  return mescola(l.sort((a, b) => (forma(a) !== forma(giusta)) - (forma(b) !== forma(giusta)) || Math.abs(a.length - giusta.length) - Math.abs(b.length - giusta.length)).slice(0, 7)).slice(0, 3);
+}
+/* voce del dispositivo: finisce anche se il browser non avvisa */
+const Voce = {
+  c: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function', SR: window.SpeechRecognition || window.webkitSpeechRecognition,
+  zitta() { if (this.c) speechSynthesis.cancel(); },
+  di(t, l) { return new Promise(ok => { if (!this.c) return ok(); this.zitta(); const u = new SpeechSynthesisUtterance(t.replace(/_{3,}/g, ', puntini, ').slice(0, 700)), sigla = LINGUE[l || 'it'][1], v = speechSynthesis.getVoices(); u.lang = sigla; u.voice = v.find(x => x.lang.replace('_', '-') === sigla) || v.find(x => x.lang.slice(0, 2) === sigla.slice(0, 2)) || null; u.rate = .95; const x = setTimeout(ok, v.length ? 4000 + t.length * 110 : 900); u.onend = u.onerror = () => { clearTimeout(x); ok(); }; this.u = u; speechSynthesis.speak(u); }); }
+};
+if (Voce.c) speechSynthesis.getVoices(); // alcune le caricano dopo
+function sceltaModo() {
+  const g = el('div', { c: 'modi', role: 'group', 'aria-label': 'Come vuoi ripassare' }); MODI.forEach(([k, n, t], i) => g.append(bott([n, el('small', {}, t)], () => { D.modo = k; salva(); [...g.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); }, '', { 'aria-pressed': String(D.modo === k), style: '--c:' + COL[i] }))); return g;
+}
 const nuova = (z, m, d) => ({ id: nuovoId(), z, m: m.slice(0, 300), d: d.slice(0, 1000), g: 0, quando: '', e: 0 });
 function pulisci(x) {
-  if (!Array.isArray(x.mazzi)) return { mazzi: PARTENZA.map(p => ({ id: p.id, n: p.n })), carte: PARTENZA.flatMap(p => p.c.map(([m, d], i) => ({ ...nuova(p.id, m, d), id: p.id + i }))), nuove: { giorno: '', n: 0 }, spiega: { tema: '', t: '' } };
+  if (!Array.isArray(x.mazzi)) return { mazzi: PARTENZA.map(p => ({ id: p.id, n: p.n })), carte: PARTENZA.flatMap(p => p.c.map(([m, d], i) => ({ ...nuova(p.id, m, d), id: p.id + i }))), nuove: { giorno: '', n: 0 }, spiega: { tema: '', t: '' }, modo: 'giro', pausa: '8' };
   const visti = new Set(), unico = id => { if (!id || visti.has(id)) id = nuovoId(); visti.add(id); return id; };
-  const mazzi = x.mazzi.filter(m => m && testo(m.id, 40) && testo(m.n, 80).trim()).slice(0, 200).map(m => ({ id: testo(m.id, 40), n: testo(m.n, 80) })), ok = new Set(mazzi.map(m => m.id));
+  const mazzi = x.mazzi.filter(m => m && testo(m.id, 40) && testo(m.n, 80).trim()).slice(0, 200).map(m => ({ id: testo(m.id, 40), n: testo(m.n, 80), ...(LINGUE[m.ld] && { ld: m.ld }), ...(LINGUE[m.lr] && { lr: m.lr }) })), ok = new Set(mazzi.map(m => m.id));
   const carte = (Array.isArray(x.carte) ? x.carte : []).filter(c => c && ok.has(c.z) && testo(c.m, 300).trim() && testo(c.d, 1000).trim()).slice(0, MAX_CARTE).map(c => ({ id: unico(testo(c.id, 40)), z: c.z, m: testo(c.m, 300), d: testo(c.d, 1000), g: intero(c.g, 0, INTERVALLI.length, 0), quando: giornoOk(c.quando), e: intero(c.e, 0, 999, 0) }));
-  return { mazzi, carte, nuove: { giorno: giornoOk(x.nuove?.giorno), n: intero(x.nuove?.n, 0, 1000, 0) }, spiega: { tema: testo(x.spiega?.tema, 80), t: testo(x.spiega?.t, 5000) } };
+  return { mazzi, carte, nuove: { giorno: giornoOk(x.nuove?.giorno), n: intero(x.nuove?.n, 0, 1000, 0) }, spiega: { tema: testo(x.spiega?.tema, 80), t: testo(x.spiega?.t, 5000) }, modo: MODI.some(m => m[0] === x.modo) ? x.modo : 'giro', pausa: PAUSE.includes(x.pausa) ? x.pausa : '8' };
 }
 /* ---- conti ---- */
 const carte = z => z ? D.carte.filter(c => c.z === z) : D.carte;
@@ -80,46 +124,85 @@ const SCHEDE = [[-15, '#c6392f', 70, 96], [-7, '#3f8a5a', 88, 74], [2, '#2f6db0'
 function vOggi(metti) {
   const k = conti();
   metti(eroe([el('h1', {}, k.oggi ? (k.oggi === 1 ? 'Oggi hai 1 scheda' : 'Oggi hai ' + k.oggi + ' schede') : 'Per oggi hai finito'),
-    k.oggi ? el('p', {}, 'Leggi la domanda, rispondi a mente, poi guarda la risposta. Bastano pochi minuti.') : null,
-    k.oggi ? el('div', { c: 'fila' }, bott('Comincia il ripasso', () => vai('sessione', ''), 'p')) : el('p', {}, D.carte.length ? 'Per oggi basta. Torna domani, perché ripassare poco e spesso funziona meglio.' : 'Non ci sono schede. Aprine un mazzo e scrivi la prima.')], disegno(SCHEDE, '0 0 600 370')),
+    k.oggi ? el('p', {}, 'Leggi la domanda, rispondi, poi controlla. Bastano pochi minuti.') : null,
+    k.oggi ? el('div', { c: 'fila' }, bott('Comincia il ripasso', () => vai('sessione', ''), 'p')) : [el('p', {}, D.carte.length ? 'Per oggi basta. Torna domani, perché ripassare poco e spesso funziona meglio.' : 'Non ci sono schede. Aprine un mazzo e scrivi la prima.'), D.carte.length > 0 && el('div', { c: 'fila' }, bott('Allenati lo stesso', () => vai('sessione', { z: '', libero: true })))]], disegno(SCHEDE, '0 0 600 370')),
+    D.carte.length > 0 && [el('h2', { style: 'margin-top:0' }, 'Come vuoi ripassare?'), sceltaModo()],
+    el('div', { c: 'pronte' }, el('section', { c: 'foglio' }, el('h2', {}, 'Incolla i tuoi appunti'), el('p', {}, 'Leggo il testo e preparo le schede con il buco al posto di date, nomi e definizioni. Tu tieni quelle buone. Gli appunti restano qui.'), bott('Prova con i tuoi appunti', () => vai('appunti'), 'p')),
+      D.carte.length > 0 && el('section', { c: 'foglio' }, el('h2', {}, 'Fatti interrogare a voce'), el('p', {}, 'Ti leggo la domanda, aspetto che rispondi e poi ti leggo la risposta. Va bene anche mentre cucini.'), bott('Interrogami', () => { D.modo = 'voce'; salva(); vai('sessione', k.oggi ? '' : { z: '', libero: true }); }, 'p'))),
     el('div', { c: 'numeri' }, [[k.oggi, 'oggi'], [k.domani, 'domani'], [k.settimana, 'in 7 giorni']].map(([n, t]) => el('div', {}, el('b', {}, n), el('span', {}, t)))),
     el('p', { c: 'mut' }, 'Al massimo ' + MAX_NUOVE + ' schede nuove al giorno. Nuove ancora da vedere: ' + k.nuove + '.'), scatole(),
     D.mazzi.length ? el('div', { c: 'mazzi' }, D.mazzi.map(m => riga(m))) : el('div', { c: 'fila' }, bott('Crea un mazzo', () => vai('mazzi'), 'p')));
 }
 function riga(m) {
   const k = conti(m.id), t = carte(m.id).length;
-  return el('div', { c: 'foglio mazzo', style: '--c:' + colore(m.id) }, el('div', {}, el('b', {}, m.n), el('p', { c: 'mut', style: 'margin:0' }, t + (t === 1 ? ' scheda' : ' schede')), el('span', { c: 'quante' }, k.oggi, el('small', {}, 'per oggi'))), k.oggi > 0 && bott('Ripassa', () => vai('sessione', m.id), 'p', { 'aria-label': 'Ripassa ' + m.n }), bott('Apri', () => vai('mazzo', m.id), '', { 'aria-label': 'Apri ' + m.n }));
+  return el('div', { c: 'foglio mazzo', style: '--c:' + colore(m.id) }, el('div', {}, el('b', {}, m.n), el('p', { c: 'mut', style: 'margin:0' }, t + (t === 1 ? ' scheda' : ' schede')), el('span', { c: 'quante' }, k.oggi, el('small', {}, 'per oggi'))), k.oggi > 0 ? bott('Ripassa', () => vai('sessione', m.id), 'p', { 'aria-label': 'Ripassa ' + m.n }) : t > 0 && bott('Allenati', () => vai('sessione', { z: m.id, libero: true }), '', { 'aria-label': 'Allenati con ' + m.n }), bott('Apri', () => vai('mazzo', m.id), '', { 'aria-label': 'Apri ' + m.n }));
 }
-function vSessione(metti, z) {
-  const t = carte(z), coda = [...mescola(t.filter(c => c.quando && c.quando <= oggi())), ...t.filter(c => !c.quando).slice(0, nuoveRimaste())], totale = coda.length, zona = el('div'), dove = el('p', { c: 'mut', role: 'status' }), sopra = el('div'), piena = el('i', { style: 'width:0' }), barra = el('div', { c: 'barra', 'aria-hidden': 'true' }, piena);
-  let c, aperta = false, occupato = false, fatte = 0;
-  const tasti = e => { if (!aperta || occupato || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const v = ['1', '2', '3'].indexOf(e.key); if (v >= 0) { e.preventDefault(); giudica(v); } };
-  document.addEventListener('keydown', tasti); alCambio(() => { document.removeEventListener('keydown', tasti); document.querySelectorAll('.volante').forEach(x => x.remove()); });
+/* arg: codice del mazzo ('' per tutti) oppure { z, libero }. Con libero si gira tutto il mazzo senza cambiare le date. */
+function vSessione(metti, arg) {
+  const { z, libero } = arg && typeof arg === 'object' ? arg : { z: arg || '', libero: false }; if (z && !mazzo(z)) return vMazzi(metti);
+  const modo = D.modo, t = carte(z), coda = libero ? mescola(t).slice(0, 20) : [...mescola(t.filter(c => c.quando && c.quando <= oggi())), ...t.filter(c => !c.quando).slice(0, nuoveRimaste())], totale = coda.length, zona = el('div'), dove = el('p', { c: 'mut', role: 'status' }), sopra = el('div'), piena = el('i', { style: 'width:0' }), barra = el('div', { c: 'barra', 'aria-hidden': 'true' }, piena);
+  /* le schede con il buco non si possono girare */
+  const gira = c => modo === 'contrario' && !c.m.includes(BUCO), domanda = c => gira(c) ? c.d : c.m, risposta = c => gira(c) ? c.m : c.d, sbagliate = new Set();
+  let c, aperta = false, occupato = false, fatte = 0, turno = 0, orol, ascolto = null, tastiScelta = null;
+  const fermaVoce = () => { turno++; clearInterval(orol); Voce.zitta(); if (ascolto) { try { ascolto.abort(); } catch { } ascolto = null; } };
+  const tasti = e => { if (occupato || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (tastiScelta) { const b = tastiScelta[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } return; } if (!aperta) return; const v = ['1', '2', '3'].indexOf(e.key); if (v >= 0) { e.preventDefault(); giudica(v); } };
+  document.addEventListener('keydown', tasti); alCambio(() => { fermaVoce(); document.removeEventListener('keydown', tasti); document.querySelectorAll('.volante').forEach(x => x.remove()); });
   function carta() {
-    sopra.replaceChildren(scatole()); c = coda[0]; aperta = false;
-    if (!c) { barra.hidden = !totale; piena.style.width = '100%'; dove.textContent = ''; zona.replaceChildren(el('div', { c: 'foglio finito' }, totale ? disegno('<g transform="rotate(-8 170 90)"><rect x="80" y="30" width="180" height="120" rx="10" fill="#efe2bd"/></g><rect x="80" y="30" width="180" height="120" rx="10" fill="#fffaea" stroke="#d9ceac" stroke-width="2"/><path d="M80 62h180" stroke="#c6392f" stroke-width="3"/><circle cx="170" cy="108" r="34" fill="#3f8a5a"/><path d="M153 108l12 12 23-25" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', '0 0 340 180') : null, el('h2', {}, totale ? 'Finito!' : 'Niente da ripassare qui'), el('p', {}, totale ? 'Hai ripassato ' + (totale === 1 ? '1 scheda' : totale + ' schede') + '.' : 'Torna domani o aggiungi schede.'), bott('Torna a oggi', () => vai('oggi'), 'p'))); return; }
-    const r = el('p', { c: 'r', tabindex: '-1', 'aria-live': 'polite' }), sotto = el('div'), mostra = bott('Mostra la risposta', () => {
-      aperta = true; r.textContent = c.d; const n = c.g; r.focus({ preventScroll: true });
-      sotto.replaceChildren(el('div', { c: 'voti' }, [['Non la sapevo', 'torna oggi'], ['A fatica', 'tra ' + giorni(INTERVALLI[Math.max(1, n) - 1])], ['La sapevo', 'tra ' + giorni(INTERVALLI[Math.min(n, INTERVALLI.length - 1)])]].map(([a, b], v) => bott([a, el('small', {}, b)], () => giudica(v), '', { 'aria-keyshortcuts': String(v + 1) }))));
-    }, 'p');
-    sotto.append(el('div', { c: 'fila' }, mostra));
-    zona.replaceChildren(el('div', { c: 'scheda' }, el('span', { c: 'linguetta', style: '--c:' + colore(c.z) }, mazzo(c.z).n), el('p', { c: 'd' }, c.m), r), c.e >= 4 ? el('div', { c: 'foglio' }, el('span', { c: 'etic' }, 'Riscrivila più semplice'), el('p', { style: 'margin:8px 0' }, 'Questa ti è sfuggita ' + c.e + ' volte.'), bott('Riscrivi ora', e => e.target.parentNode.replaceChildren(modulo(c, carta)))) : '', sotto);
-    dove.textContent = 'Fatte ' + fatte + ' di ' + totale; piena.style.width = fatte / totale * 100 + '%'; mostra.focus({ preventScroll: true });
+    fermaVoce(); tastiScelta = null; sopra.replaceChildren(libero ? '' : scatole()); c = coda[0]; aperta = false;
+    if (!c) { barra.hidden = !totale; piena.style.width = '100%'; dove.textContent = ''; const bene = totale - sbagliate.size; zona.replaceChildren(el('div', { c: 'foglio finito' }, totale ? disegno('<g transform="rotate(-8 170 90)"><rect x="80" y="30" width="180" height="120" rx="10" fill="#efe2bd"/></g><rect x="80" y="30" width="180" height="120" rx="10" fill="#fffaea" stroke="#d9ceac" stroke-width="2"/><path d="M80 62h180" stroke="#c6392f" stroke-width="3"/><circle cx="170" cy="108" r="34" fill="#3f8a5a"/><path d="M153 108l12 12 23-25" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', '0 0 340 180') : null, el('h2', {}, totale ? 'Finito!' : 'Niente da ripassare qui'), el('p', {}, totale ? (libero ? 'Hai rivisto ' : 'Hai ripassato ') + (totale === 1 ? '1 scheda' : totale + ' schede') + '. ' + (bene === totale ? 'Le sapevi tutte al primo colpo.' : 'Al primo colpo ne sapevi ' + bene + '.') : 'Torna domani o aggiungi schede.'), libero && totale ? el('p', { c: 'mut', style: 'max-width:none' }, 'Era un giro in più, quindi le date del ripasso restano quelle di prima.') : null, el('div', { c: 'fila' }, bott('Torna a oggi', () => vai('oggi'), 'p')), t.length > 0 && bott(libero ? 'Un altro giro' : 'Allenati ancora', () => vai('sessione', { z, libero: true }), 'testo'))); return; }
+    const r = el('p', { c: 'r', tabindex: '-1', 'aria-live': 'polite' }), sotto = el('div'), D1 = domanda(c), R1 = risposta(c), M = mazzo(c.z), lingue = gira(c) ? [M.lr, M.ld] : [M.ld, M.lr];
+    /* scopre la risposta e mette i tre voti; cons è il voto consigliato */
+    const mostra = (cons, esito) => {
+      aperta = true; tastiScelta = null; r.textContent = R1; const n = c.g; r.focus({ preventScroll: true });
+      sotto.replaceChildren(esito || '', el('div', { c: 'voti' }, [['Non la sapevo', libero ? 'tra poco' : 'torna oggi'], ['A fatica', libero ? 'va bene' : 'tra ' + giorni(INTERVALLI[Math.max(1, n) - 1])], ['La sapevo', libero ? 'va bene' : 'tra ' + giorni(INTERVALLI[Math.min(n, INTERVALLI.length - 1)])]].map(([a, b], v) => bott([a, el('small', {}, b)], () => giudica(v), cons === v ? 'cons' : '', { 'aria-keyshortcuts': String(v + 1) }))));
+      if (cons !== undefined) sotto.querySelector('.cons')?.focus({ preventScroll: true });
+    };
+    const giudizio = data => { const e = confronta(data, R1), [cl, tx, v] = { si: ['bene', 'Giusto.', 2], quasi: ['bene', 'Giusto, a parte una lettera. Guarda come si scrive.', 2], tu: ['', 'Ci sono diverse parole giuste. Confronta le due risposte e decidi tu.', 1], no: ['male', 'Non è questa. Se secondo te va bene lo stesso, scegli tu il voto.', 0] }[e]; return { v, p: el('p', { c: 'esito ' + cl, role: 'status' }, tx) }; };
+    zona.replaceChildren(el('div', { c: 'scheda' }, el('span', { c: 'linguetta', style: '--c:' + colore(c.z) }, M.n), el('p', { c: 'd' }, D1), r), c.e >= 4 ? el('div', { c: 'foglio' }, el('span', { c: 'etic' }, 'Riscrivila più semplice'), el('p', { style: 'margin:8px 0' }, 'Questa ti è sfuggita ' + c.e + ' volte.'), bott('Riscrivi ora', e => { fermaVoce(); e.target.parentNode.replaceChildren(modulo(c, carta)); })) : '', sotto);
+    dove.textContent = 'Fatte ' + fatte + ' di ' + totale; piena.style.width = fatte / totale * 100 + '%';
+    const altre = modo === 'scelta' ? altreRisposte(c, risposta) : [];
+    if (modo === 'scrivi') {
+      const i = el('input', { id: 'mia', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', maxlength: 300, enterkeyhint: 'done' });
+      sotto.append(el('form', { onsubmit: e => { e.preventDefault(); if (!i.value.trim()) return i.focus(); const g = giudizio(i.value); mostra(g.v, el('div', {}, el('p', { c: 'bianco' }, 'Hai scritto: ' + i.value.trim()), g.p)); } }, el('label', { for: 'mia' }, 'La tua risposta'), i, el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Controlla'), bott('Non la so', () => mostra(0), 'testo')), el('p', { c: 'mut bianco' }, 'Accenti e maiuscole non contano.'))); i.focus({ preventScroll: true });
+    } else if (altre.length) {
+      const b = mescola([R1, ...altre]).map((x, k) => { const q = bott([el('i', { 'aria-hidden': 'true' }, k + 1), el('span', {}, x.length > 220 ? x.slice(0, 220) + '…' : x)], () => { const ok = x === R1; tastiScelta = null; b.forEach(y => { y.disabled = true; }); q.classList.add(ok ? 'giusta' : 'sbagliata'); b.find(y => y.r === R1).classList.add('giusta'); r.textContent = R1; const av = bott('Avanti', () => giudica(ok ? 2 : 0), 'p'); sotto.append(el('p', { c: 'esito ' + (ok ? 'bene' : 'male'), role: 'status' }, ok ? 'Giusto.' : 'No, era la ' + (b.findIndex(y => y.r === R1) + 1) + '.'), el('div', { c: 'fila' }, av)); av.focus({ preventScroll: true }); }); q.r = x; return q; });
+      sotto.append(el('div', { c: 'opzioni', role: 'group', 'aria-label': 'Risposte' }, b)); tastiScelta = b;
+    } else if (modo === 'voce') aVoce(sotto, D1, R1, lingue, mostra, giudizio);
+    else { const vedi = bott('Mostra la risposta', () => mostra(), 'p'); sotto.append(modo === 'scelta' ? el('p', { c: 'bianco' }, 'In questo mazzo non ci sono altre risposte da mescolare, quindi questa la fai a mente.') : '', el('div', { c: 'fila' }, vedi)); vedi.focus({ preventScroll: true }); }
+  }
+  /* legge la domanda, aspetta, legge la risposta. Il microfono è una scelta in più. */
+  async function aVoce(sotto, d, ris, [ld, lr], mostra, giudizio) {
+    const mio = ++turno, vivo = () => mio === turno && zona.isConnected, dice = el('p', { role: 'status' }, 'Ti leggo la domanda.'), fila = el('div', { c: 'fila' });
+    const volto = disegno('<circle cx="40" cy="40" r="38" fill="#f0b44c"/><path d="M18 33h10l14-12v38L28 47H18z" fill="#22211c"/><g class="onda" fill="none" stroke="#22211c" stroke-width="5" stroke-linecap="round"><path d="M50 32q6 8 0 16"/><path d="M57 25q12 15 0 30"/></g>', '0 0 80 80');
+    const dilla = async (g, avviso) => { clearInterval(orol); if (ascolto) { try { ascolto.abort(); } catch { } ascolto = null; } mostra(g ? g.v : undefined, el('div', {}, avviso || '', g ? g.p : '')); const io = ++turno; await Voce.di((g && g.v === 2 ? 'Giusto. ' : 'La risposta è: '), 'it'); if (io === turno && zona.isConnected) await Voce.di(ris, lr); };
+    fila.append(bott('Dimmi la risposta', () => dilla(), 'p'), bott('Ripeti la domanda', () => { clearInterval(orol); aVoce(sotto, d, ris, [ld, lr], mostra, giudizio); }));
+    if (Voce.SR) fila.append(bott('Rispondi al microfono', () => {
+      clearInterval(orol); Voce.zitta(); if (ascolto) return; let sentito = false; const s = ascolto = new Voce.SR(); s.lang = LINGUE[lr || 'it'][1]; s.interimResults = false; s.maxAlternatives = 3; dice.textContent = 'Ti ascolto. Parla adesso.';
+      s.onresult = e => { if (ascolto !== s) return; sentito = true; const frasi = [...e.results[0]].map(a => a.transcript), g = frasi.map(giudizio).sort((a, b) => b.v - a.v)[0]; ascolto = null; dilla(g, el('p', { c: 'bianco' }, 'Ho sentito: ' + frasi[0])); };
+      s.onerror = e => { if (ascolto !== s || e.error === 'aborted') return; sentito = true; ascolto = null; dice.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Il browser non mi lascia usare il microfono. Rispondi a mente e premi «Dimmi la risposta».' : e.error === 'no-speech' ? 'Non ho sentito niente. Riprova, oppure rispondi a mente.' : 'Il riconoscimento della voce adesso non funziona. Rispondi a mente.'; };
+      s.onend = () => { if (ascolto === s) { ascolto = null; if (!sentito) dice.textContent = 'Non ho sentito niente. Riprova, oppure rispondi a mente.'; } }; try { s.start(); } catch { ascolto = null; }
+    }));
+    const attesa = el('select', { id: 'attesa', onchange: e => { D.pausa = e.target.value; salva(); } }, PAUSE.map(p => el('option', { value: p, selected: D.pausa === p }, p + ' secondi')));
+    sotto.replaceChildren(el('div', { c: 'parlata' }, volto, dice), fila, el('div', { style: 'max-width:260px' }, el('label', { for: 'attesa', c: 'bianco' }, 'Quanto aspetto prima di rispondere'), attesa), el('p', { c: 'mut bianco', style: 'margin-top:12px' }, (Voce.c ? '' : 'Questo browser non sa leggere ad alta voce, quindi leggi tu. ') + (Voce.SR ? 'Il microfono si accende solo se premi il suo pulsante. In quel caso la voce la trascrive il browser, che può mandarla al suo servizio su internet.' : '')));
+    await Voce.di(d, ld); if (!vivo() || aperta) return; let n = +D.pausa; const conta = () => { dice.textContent = 'Rispondi ad alta voce o a mente. Tra ' + n + (n === 1 ? ' secondo' : ' secondi') + ' ti dico la risposta.'; }; if (ascolto) return; conta();
+    clearInterval(orol); orol = setInterval(() => { if (!vivo() || aperta || ascolto) return clearInterval(orol); if (--n > 0) return conta(); dilla(); }, 1000);
   }
   async function giudica(v) {
-    if (occupato) return; occupato = true; const da = zona.querySelector('.scheda').getBoundingClientRect();
-    vota(c, v); coda.shift(); if (v) fatte++; else coda.push(c);
-    toast(v ? 'Scatola ' + scatola(c) + ': torna il ' + c.quando.split('-').reverse().join('/') : 'Scatola 1: la rivedi tra poco.');
-    sopra.replaceChildren(scatole()); const b = sopra.querySelector('[data-n="' + scatola(c) + '"]'); b.classList.add('arriva');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.body.animate) {
-      const a = b.getBoundingClientRect(), x = el('div', { c: 'volante' }); document.body.append(x);
-      const q = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-      zona.querySelector('.scheda').style.visibility = 'hidden';
-      try { await x.animate([q(da), { ...q(a), opacity: .5 }], { duration: 450, easing: 'ease-in', fill: 'forwards' }).finished; } catch { } x.remove(); await aspetta(150);
+    if (occupato) return; occupato = true; fermaVoce(); const da = zona.querySelector('.scheda').getBoundingClientRect(); if (!v) sbagliate.add(c.id);
+    if (!libero) vota(c, v); coda.shift(); if (v) fatte++; else coda.push(c);
+    if (!libero) {
+      toast(v ? 'Scatola ' + scatola(c) + ': torna il ' + c.quando.split('-').reverse().join('/') : 'Scatola 1: la rivedi tra poco.');
+      sopra.replaceChildren(scatole()); const b = sopra.querySelector('[data-n="' + scatola(c) + '"]'); b.classList.add('arriva');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.body.animate) {
+        const a = b.getBoundingClientRect(), x = el('div', { c: 'volante' }); document.body.append(x);
+        const q = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+        zona.querySelector('.scheda').style.visibility = 'hidden';
+        try { await x.animate([q(da), { ...q(a), opacity: .5 }], { duration: 450, easing: 'ease-in', fill: 'forwards' }).finished; } catch { } x.remove(); await aspetta(150);
+      }
     }
     occupato = false; if (zona.isConnected) carta();
   }
-  metti(el('div', { c: 'stretta' }, el('h1', {}, z ? mazzo(z).n : 'Ripasso di oggi'), barra, dove, zona, sopra, el('div', { c: 'fila' }, bott('Smetti', () => vai('oggi'), 'testo')), el('p', { c: 'mut' }, 'Con la tastiera premi Invio per vedere la risposta, poi 1 se non la sapevi, 2 se l\'hai detta a fatica, 3 se la sapevi.')));
+  metti(el('div', { c: 'stretta' }, el('h1', {}, z ? mazzo(z).n : libero ? 'Un giro in più' : 'Ripasso di oggi'), barra, dove, zona, sopra, el('div', { c: 'fila' }, bott('Smetti', () => vai('oggi'), 'testo')), el('p', { c: 'mut' }, 'Modo: ' + MODI.find(m => m[0] === modo)[1].toLowerCase() + '. ' + (modo === 'scelta' ? 'Con la tastiera premi il numero della risposta.' : modo === 'scrivi' ? 'Con la tastiera premi Invio per controllare e di nuovo Invio per accettare il voto consigliato.' : 'Con la tastiera premi Invio per vedere la risposta, poi 1 se non la sapevi, 2 se l\'hai detta a fatica, 3 se la sapevi.'))));
   setTimeout(() => zona.isConnected && carta());
 }
 /* ---- mazzi e schede ---- */
@@ -129,20 +212,27 @@ function modulo(c, dopo) {
   return el('form', { onsubmit: e => { e.preventDefault(); if (!m.value.trim() || !d.value.trim()) return toast('Servono domanda e risposta.'); c.m = m.value.trim(); c.d = d.value.trim(); c.e = 0; salva(); toast('Scheda cambiata.'); dopo(); } }, campo('mm' + c.id, 'Domanda', m), campo('md' + c.id, 'Risposta', d), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Salva'), bott('Annulla', dopo)));
 }
 function creaMazzo(n) { const m = { id: nuovoId(), n: n.trim().slice(0, 80) }; D.mazzi.push(m); return m; }
+let apriElenco = false;
 function vMazzi(metti) {
-  const i = el('input', { maxlength: 80, autocomplete: 'off' });
-  metti(el('h1', {}, 'I tuoi mazzi'), el('div', { c: 'mazzi' }, D.mazzi.map(riga)),
-    el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); if (!i.value.trim()) return toast('Scrivi il nome del mazzo.'); const m = creaMazzo(i.value); salva(); vai('mazzo', m.id); } }, campo('nm', 'Nome del nuovo mazzo', i), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Crea il mazzo'))),
-    D.carte.length > 0 && el('div', { c: 'fila' }, bott('Cerca in tutte le schede', () => vai('mazzo', ''))));
+  const i = el('input', { maxlength: 80, autocomplete: 'off', placeholder: 'es. Storia, capitolo 5' }), out = el('div');
+  const parti = come => () => { if (!i.value.trim()) { toast('Prima scrivi il nome del mazzo.'); return i.focus(); } const m = creaMazzo(i.value); salva(); if (come === 'appunti') return vai('appunti', m.id); apriElenco = come === 'elenco'; vai('mazzo', m.id); };
+  const f = el('input', { type: 'file', accept: '.txt,.md,.tsv,.csv,text/plain,text/markdown', onchange: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; if (x.size > 1e6) return toast('File troppo grande: al massimo 1 MB.'); let t; try { t = await x.text(); } catch { return toast('Non riesco a leggere il file.'); } const { buone, saltate } = leggiRighe(t, null); if (!buone.length) return toast('In questo file non trovo schede.'); const n = /^\uFEFF?#\s*(.+)/.exec(t); out.replaceChildren(revisione(buone.map(([m, d]) => ({ m, d })), { nome: (n ? n[1] : x.name.replace(/\.\w+$/, '')).trim().slice(0, 80), saltate })); out.scrollIntoView({ block: 'start' }); } });
+  metti(el('h1', {}, 'I tuoi mazzi'), el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); parti('mano')(); } }, el('h2', {}, 'Fai un mazzo tuo'), campo('nm', 'Nome del nuovo mazzo', i), el('p', { style: 'margin:14px 0 0' }, 'Come vuoi riempirlo?'), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Crea il mazzo e scrivo io'), bott('Incollo un elenco', parti('elenco')), bott('Parto dagli appunti', parti('appunti')))),
+    el('div', { c: 'mazzi' }, D.mazzi.map(riga)),
+    D.carte.length > 0 && el('div', { c: 'fila' }, bott('Cerca in tutte le schede', () => vai('mazzo', ''))),
+    el('div', { c: 'foglio' }, el('h2', {}, 'Un amico ti ha mandato un mazzo?'), el('p', {}, 'Scegli il file che ti è arrivato. Prima di salvarlo ti faccio vedere le schede. Per mandare uno dei tuoi, aprilo e premi «Manda a un amico».'), campo('amico', 'File del mazzo', f)), out);
 }
+/* separatori: vince quello che si trova in più righe, gli altri valgono come riserva */
+const SEPARA = [/::/, /\t/, /;/, /\s[-–—]\s/, /\s*[=→]\s*/, /:\s/, /\?\s+(?=\S)/];
 function leggiRighe(t, z) {
-  const buone = [], saltate = [], viste = new Set(carte(z).map(c => c.m.toLowerCase()));
-  t.replace(/^\uFEFF/, '').split(/\r?\n|\r/).forEach((grezza, i) => {
-    const r = grezza.replace(/<!--.*?-->/g, '').replace(/^\s*(?:[-*+•]|\d{1,3}[.)])\s+/, '').replace(/\*\*(.+?)\*\*/g, '$1').trim(); if (!r) return;
-    const salta = perche => saltate.push({ n: i + 1, r: r.slice(0, 80), perche });
-    let k = r.indexOf('::'), l = 2; if (k < 0) { k = r.indexOf('\t'); l = 1; }
-    if (k < 0) return salta(/^(::|#|---)/.test(r) ? 'è un titolo' : 'manca il separatore ::');
-    const m = r.slice(0, k).trim().slice(0, 300), d = r.slice(k + l).replace(/^:/, '').replace(/\t+/g, ' ').trim().slice(0, 1000);
+  const buone = [], saltate = [], viste = new Set(z === null ? [] : carte(z).map(c => c.m.toLowerCase())), righe = t.replace(/^\uFEFF/, '').split(/\r?\n|\r/).map(g => g.replace(/<!--.*?-->/g, '').replace(/^\s*(?:[-*+•]|\d{1,3}[.)])\s+/, '').replace(/\*\*(.+?)\*\*/g, '$1').trim());
+  const quante = SEPARA.map((s, i) => [righe.filter(r => s.test(r)).length, -i, s]).sort((a, b) => b[0] - a[0] || b[1] - a[1]), ordine = [/::/, /\t/, ...quante.filter(q => q[0]).map(q => q[2])];
+  righe.forEach((r, i) => {
+    if (!r) return;
+    const salta = perche => saltate.push({ n: i + 1, r: r.slice(0, 80), perche }); if (/^(#|---)/.test(r)) return salta('è un titolo');
+    const s = ordine.find(s => s.test(r)); if (!s) return salta('non capisco dove finisce la domanda');
+    const x = s.exec(r), k = x.index + (x[0][0] === '?' ? 1 : 0), pulito = v => v.replace(/⏎/g, '\n').trim();
+    const m = pulito(r.slice(0, k)).slice(0, 300), d = pulito(r.slice(x.index + x[0].length).replace(/^:/, '').replace(/\t+/g, ' ')).slice(0, 1000);
     if (!m || !d) return salta(m ? 'manca la risposta' : 'manca la domanda');
     if (viste.has(m.toLowerCase())) return salta('domanda già presente');
     if (D.carte.length + buone.length >= MAX_CARTE) return salta('troppe schede');
@@ -150,20 +240,40 @@ function leggiRighe(t, z) {
   });
   return { buone, saltate };
 }
+/* anteprima unica per elenchi, file e appunti: si tiene, si scarta, si corregge, poi si salva */
+function revisione(lista, { z, nome = '', saltate = [], fatto }) {
+  const LIM = 120, conto = el('p', { role: 'status' }), righe = el('div'), salvaB = el('div', { c: 'fila' }), n = el('input', { maxlength: 80, value: nome, autocomplete: 'off' }), dove = el('select', { onchange: () => { nuovo.hidden = !!dove.value; } }, el('option', { value: '' }, 'Un mazzo nuovo'), D.mazzi.map(m => el('option', { value: m.id, selected: m.id === z }, m.n))), nuovo = el('div', { hidden: !!z }, campo('rn', 'Nome del mazzo nuovo', n));
+  lista.forEach(x => { if (x.tieni === undefined) x.tieni = true; });
+  const aggiorna = () => { const k = lista.filter(x => x.tieni).length; conto.textContent = k === 1 ? 'Tieni 1 scheda su ' + lista.length + '.' : 'Tieni ' + k + ' schede su ' + lista.length + '.'; salvaB.replaceChildren(bott(k === 1 ? 'Salva la scheda' : 'Salva le ' + k + ' schede', registra, 'p', { disabled: !k })); };
+  const registra = () => {
+    let m = dove.value; const ok = lista.filter(x => x.tieni && x.m.trim() && x.d.trim()); if (!m && !n.value.trim()) { toast('Dai un nome al mazzo nuovo.'); return n.focus(); } if (D.carte.length + ok.length > MAX_CARTE) return toast('Troppe schede: al massimo ' + MAX_CARTE + ' in tutto.');
+    const c0 = D.carte.length, m0 = D.mazzi.length; if (!m) m = creaMazzo(n.value).id; D.carte.push(...ok.map(x => nuova(m, x.m.trim(), x.d.trim()))); if (!salva()) { D.carte.length = c0; D.mazzi.length = m0; return; } toast(ok.length === 1 ? 'Scheda salvata.' : 'Schede salvate: ' + ok.length); if (fatto) fatto(m); vai('mazzo', m);
+  };
+  const una = x => {
+    const b = el('div'), vedi = () => { b.className = 'bozza' + (x.tieni ? '' : ' via'); b.replaceChildren(...[x.tipo && el('span', { c: 'tipo' }, x.tipo), el('p', { c: 'd1' }, x.m), el('p', {}, x.d), el('div', { c: 'fila' }, bott(x.tieni ? 'La tengo' : 'Scartata', () => { x.tieni = !x.tieni; vedi(); aggiorna(); b.querySelector('button').focus({ preventScroll: true }); }, '', { 'aria-pressed': String(x.tieni), 'aria-label': (x.tieni ? 'Scarta: ' : 'Tieni: ') + x.m }), bott('Correggi', () => { const m = el('textarea', { rows: 2, maxlength: 300, value: x.m, 'aria-label': 'Domanda' }), d = el('textarea', { rows: 2, maxlength: 1000, value: x.d, 'aria-label': 'Risposta' }); b.replaceChildren(el('form', { onsubmit: e => { e.preventDefault(); if (!m.value.trim() || !d.value.trim()) return toast('Servono domanda e risposta.'); x.m = m.value.trim(); x.d = d.value.trim(); x.tieni = true; vedi(); aggiorna(); } }, m, el('div', { style: 'height:8px' }), d, el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Va bene'), bott('Annulla', vedi)))); m.focus(); }, 'testo', { 'aria-label': 'Correggi: ' + x.m }))].filter(Boolean)); };
+    vedi(); return b;
+  };
+  const tutte = () => { righe.replaceChildren(...lista.slice(0, LIM).map(una)); aggiorna(); }; tutte();
+  return el('div', { c: 'foglio' }, el('h2', {}, 'Guarda le schede prima di salvarle'), conto, saltate.length > 0 && el('details', { style: 'padding:0;box-shadow:none' }, el('summary', {}, saltate.length === 1 ? '1 riga saltata' : saltate.length + ' righe saltate'), el('ul', { c: 'anteprima mut' }, saltate.slice(0, 12).map(s => el('li', {}, 'Riga ' + s.n + ' («' + s.r + '»): ' + s.perche)))),
+    el('div', { c: 'fila' }, bott('Tienile tutte', () => { lista.forEach(x => { x.tieni = true; }); tutte(); }), bott('Scartale tutte', () => { lista.forEach(x => { x.tieni = false; }); tutte(); }), bott('Scambia domanda e risposta', () => { lista.forEach(x => { if (!x.m.includes(BUCO)) [x.m, x.d] = [x.d.slice(0, 300), x.m]; }); tutte(); }, 'testo')),
+    righe, lista.length > LIM && el('p', { c: 'mut' }, 'Qui vedi le prime ' + LIM + '. Le altre ' + (lista.length - LIM) + ' seguono la stessa scelta e le puoi correggere dopo.'), campo('rd', 'Dove le metto', dove), nuovo, salvaB);
+}
 const esporta = z => carte(z).map(c => c.m.replace(/\s+/g, ' ').replace(/::/g, ': :') + ' :: ' + c.d.replace(/\s+/g, ' ')).join('\n') + '\n';
 function incolla(z, fatto) {
-  const out = el('div', { role: 'status' }), t = el('textarea', { rows: 6, placeholder: 'domanda :: risposta', oninput: () => out.replaceChildren() });
-  const anteprima = () => {
-    const { buone, saltate } = leggiRighe(t.value, z);
-    out.replaceChildren(el('p', {}, el('b', {}, buone.length === 1 ? '1 scheda pronta' : buone.length + ' schede pronte'), saltate.length ? ', ' + saltate.length + (saltate.length === 1 ? ' riga saltata.' : ' righe saltate.') : '.'),
-      el('ul', { c: 'anteprima' }, buone.slice(0, 8).map(([m, d]) => el('li', {}, el('b', {}, m), ' → ', d)), buone.length > 8 && el('li', {}, '… e altre ' + (buone.length - 8))),
-      saltate.length > 0 && el('ul', { c: 'anteprima mut' }, saltate.slice(0, 10).map(s => el('li', {}, 'Riga ' + s.n + ' («' + s.r + '»): ' + s.perche))),
-      buone.length > 0 && bott(buone.length === 1 ? 'Salva la scheda' : 'Salva le ' + buone.length + ' schede', () => { const n = D.carte.length; D.carte.push(...buone.map(([m, d]) => nuova(z, m, d))); if (!salva()) { D.carte.length = n; return; } toast('Schede salvate: ' + buone.length); fatto(); }, 'p'));
-  };
+  const out = el('div', { role: 'status' }), t = el('textarea', { rows: 6, placeholder: 'Capitale della Francia ; Parigi\nCapitale della Spagna ; Madrid', oninput: () => out.replaceChildren() });
+  const anteprima = () => { const { buone, saltate } = leggiRighe(t.value, z); out.replaceChildren(buone.length ? revisione(buone.map(([m, d]) => ({ m, d })), { z, saltate, fatto }) : el('p', {}, el('b', {}, 'Non trovo schede. '), 'Scrivine una per riga, con la domanda, un punto e virgola e la risposta.')); };
   const f = el('input', { type: 'file', accept: '.md,.txt,.tsv,text/plain,text/markdown', onchange: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; if (x.size > 1e6) return toast('File troppo grande: al massimo 1 MB.'); try { t.value = await x.text(); anteprima(); } catch { toast('Non riesco a leggere il file.'); } } });
   const richiesta = 'Prepara delle schede di ripasso dal testo che trovi in fondo.\n\nRegole:\n- una scheda per riga, scritta così: domanda :: risposta\n- solo le righe delle schede: niente titoli, numeri, elenchi o commenti\n- da 10 a 20 schede, sulle cose che contano di più\n- una sola informazione per scheda, risposta di massimo 20 parole\n- domande che obbligano a ricordare, non da sì o no\n- usa solo quello che c\'è nel testo: se una cosa non c\'è, non inventarla\n\nTesto:\n';
-  const conAI = el('details', {}, el('summary', {}, 'Falle preparare a un\'AI'), el('ol', {}, el('li', {}, 'Copia la richiesta e incollala nell\'AI che usi (ChatGPT, Gemini, Claude).'), el('li', {}, 'In fondo aggiungi i tuoi appunti e invia.'), el('li', {}, 'Copia la risposta e incollala qui sopra.')), el('div', { c: 'fila' }, bott('Copia la richiesta', async () => { try { await navigator.clipboard.writeText(richiesta); toast('Copiata: ora incollala nell\'AI.'); } catch { t.value = richiesta; t.select(); toast('Premi Ctrl e C per copiare.'); } })), el('p', { c: 'mut' }, 'Rileggi le risposte prima di studiarle: le AI possono sbagliare. Non incollare cose private.'));
-  return el('details', {}, el('summary', {}, 'Aggiungine tante insieme'), el('p', {}, 'Una per riga: domanda :: risposta (come in Obsidian), oppure due colonne copiate da un foglio di calcolo.'), campo('inc', 'Incolla qui', t), el('div', { c: 'fila' }, bott('Guarda l\'anteprima', anteprima)), out, conAI, campo('fil', 'Oppure scegli un file .md o .txt', f));
+  const conAI = el('details', { style: 'padding:0;box-shadow:none' }, el('summary', {}, 'Falle preparare a un\'AI'), el('ol', {}, el('li', {}, 'Copia la richiesta e incollala nell\'AI che usi (ChatGPT, Gemini, Claude).'), el('li', {}, 'In fondo aggiungi i tuoi appunti e invia.'), el('li', {}, 'Copia la risposta e incollala qui sopra.')), el('div', { c: 'fila' }, bott('Copia la richiesta', async () => { try { await navigator.clipboard.writeText(richiesta); toast('Copiata: ora incollala nell\'AI.'); } catch { t.value = richiesta; t.select(); toast('Premi Ctrl e C per copiare.'); } })), el('p', { c: 'mut' }, 'Rileggi le risposte prima di studiarle: le AI possono sbagliare. Non incollare cose private.'));
+  const apri = apriElenco; apriElenco = false; if (apri) setTimeout(() => t.isConnected && t.focus());
+  return el('details', { open: apri }, el('summary', {}, 'Incolla un elenco'), el('p', {}, 'Una scheda per riga: domanda, punto e virgola, risposta. Vanno bene anche il trattino, due colonne copiate da un foglio di calcolo e i due doppi punti :: di Obsidian.'), campo('inc', 'Incolla qui', t), el('div', { c: 'fila' }, bott('Guarda l\'anteprima', anteprima, 'p')), out, conAI, campo('fil', 'Oppure scegli un file .md o .txt', f));
+}
+/* il mazzo da mandare è un file di testo che si legge anche senza l'app */
+const fileMazzo = m => '# ' + m.n + '\n' + carte(m.id).map(c => [c.m, c.d].map(x => x.replace(/\r?\n/g, '⏎').replace(/::/g, ': :').replace(/\s+/g, ' ').trim()).join(' :: ')).join('\n') + '\n', nomeFile = m => m.n.replace(/[^\p{L}\p{N} -]+/gu, '').trim() || 'mazzo';
+async function manda(m) {
+  if (!carte(m.id).length) return toast('Il mazzo è vuoto.'); const nome = nomeFile(m) + '.txt', t = fileMazzo(m), f = typeof File === 'function' ? new File([t], nome, { type: 'text/plain' }) : null;
+  if (f && navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [f], title: m.n }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  scarica(nome, t, 'text/plain'); toast('File scaricato. Mandalo come allegato: chi lo riceve lo apre da «Mazzi».');
 }
 function vMazzo(metti, z) {
   const m = z ? mazzo(z) : null; if (z && !m) return vMazzi(metti);
@@ -177,16 +287,62 @@ function vMazzo(metti, z) {
       mostra(); return b;
     }));
   }
-  const dom = el('textarea', { rows: 2, maxlength: 300 }), ris = el('textarea', { rows: 2, maxlength: 1000 });
+  let aggiunte = 0; const finito = bott('Ho finito', () => vai('mazzo', z), '', { hidden: true }), quanteNuove = el('p', { c: 'mut', role: 'status', style: 'margin:0' }), invio = fn => e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); fn(); } };
+  const ris = el('textarea', { rows: 2, maxlength: 1000, enterkeyhint: 'done', placeholder: 'es. Parigi', onkeydown: invio(() => form.requestSubmit ? form.requestSubmit() : form.onsubmit(new Event('submit')))}), dom = el('textarea', { rows: 2, maxlength: 300, enterkeyhint: 'next', placeholder: 'es. Capitale della Francia', onkeydown: invio(() => ris.focus()) });
+  const form = m && el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); if (!dom.value.trim() || !ris.value.trim()) { toast('Servono domanda e risposta.'); return (dom.value.trim() ? ris : dom).focus(); } if (D.carte.length >= MAX_CARTE) return toast('Troppe schede.'); D.carte.push(nuova(z, dom.value.trim(), ris.value.trim())); salva(); dom.value = ris.value = ''; aggiunte++; quanteNuove.textContent = aggiunte === 1 ? 'Aggiunta. Scrivi la prossima.' : 'Aggiunte ' + aggiunte + '. Scrivi la prossima.'; finito.hidden = false; elenco(); dom.focus(); } }, el('h2', {}, 'Nuova scheda'), campo('nd', 'Domanda', dom), campo('nr', 'Risposta', ris), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Aggiungi'), finito, quanteNuove), el('p', { c: 'mut', style: 'margin:0' }, 'Con Invio passi alla risposta e poi alla scheda dopo. Per andare a capo premi Maiusc e Invio.'));
+  const lingua = (k, nome) => el('div', {}, campo('l' + k, nome, el('select', { onchange: e => { if (e.target.value === 'it') delete m[k]; else m[k] = e.target.value; salva(); } }, Object.entries(LINGUE).map(([v, [n]]) => el('option', { value: v, selected: (m[k] || 'it') === v }, n)))));
+  const piene = carte(z).length;
   metti(el('h1', {}, m ? m.n : 'Tutte le schede'),
-    m && [el('div', { c: 'fila' }, conti(z).oggi > 0 && bott('Ripassa questo mazzo', () => vai('sessione', z), 'p'), bott('Tutti i mazzi', () => vai('mazzi'), 'testo')),
-      el('form', { c: 'foglio', onsubmit: e => { e.preventDefault(); if (!dom.value.trim() || !ris.value.trim()) return toast('Servono domanda e risposta.'); if (D.carte.length >= MAX_CARTE) return toast('Troppe schede.'); D.carte.push(nuova(z, dom.value.trim(), ris.value.trim())); salva(); dom.value = ris.value = ''; elenco(); dom.focus(); toast('Scheda aggiunta.'); } }, el('h2', {}, 'Nuova scheda'), campo('nd', 'Domanda', dom), campo('nr', 'Risposta', ris), el('div', { c: 'fila' }, el('button', { c: 'p' }, 'Aggiungi'))),
-      incolla(z, () => vai('mazzo', z))],
-    el('div', { c: 'foglio' }, el('h2', {}, 'Le schede'), campo('cer', 'Cerca', cerca), el('label', { c: 'riga' }, soloDure, 'Solo quelle da riscrivere'), conto, lista),
-    m && el('div', { c: 'fila' }, bott('Esporta in testo', () => { if (!carte(z).length) return toast('Il mazzo è vuoto.'); scarica(m.n.replace(/[^\p{L}\p{N} -]+/gu, '').trim() + '.md', esporta(z), 'text/markdown'); }),
+    m && [piene > 0 && [sceltaModo(), el('div', { c: 'fila' }, conti(z).oggi > 0 && bott('Ripassa questo mazzo', () => vai('sessione', z), 'p'), bott(conti(z).oggi ? 'Allenati su tutte' : 'Allenati', () => vai('sessione', { z, libero: true }), conti(z).oggi ? '' : 'p'), bott('Tutti i mazzi', () => vai('mazzi'), 'testo'))],
+      form, incolla(z), el('div', { c: 'fila' }, bott('Ricava schede dagli appunti', () => vai('appunti', z)))],
+    el('div', { c: 'foglio' }, el('h2', {}, 'Le schede'), piene ? [campo('cer', 'Cerca', cerca), el('label', { c: 'riga' }, soloDure, 'Solo quelle da riscrivere')] : el('p', {}, 'Qui ci sono le schede del mazzo. Una scheda è una domanda con la sua risposta, per esempio «Capitale della Francia» e «Parigi».'), conto, lista),
+    m && [piene > 0 && el('details', {}, el('summary', {}, 'Lingua della voce'), el('p', {}, 'Serve quando ti fai interrogare a voce, per esempio con le parole di inglese.'), el('div', { c: 'due' }, lingua('ld', 'Domande'), lingua('lr', 'Risposte'))),
+      el('div', { c: 'fila' }, bott('Manda a un amico', () => manda(m)), bott('Esporta in testo', () => { if (!carte(z).length) return toast('Il mazzo è vuoto.'); scarica(nomeFile(m) + '.md', esporta(z), 'text/markdown'); }),
       bott('Cambia nome', () => { const n = prompt('Nuovo nome del mazzo', m.n)?.trim(); if (!n) return; m.n = n.slice(0, 80); salva(); vai('mazzo', z); }),
-      bott('Togli il mazzo', () => { if (!confirm('Tolgo il mazzo «' + m.n + '» e tutte le sue schede? Non si recupera.')) return; D.mazzi = D.mazzi.filter(x => x !== m); D.carte = D.carte.filter(c => c.z !== z); salva(); vai('mazzi'); })));
+      bott('Togli il mazzo', () => { if (!confirm('Tolgo il mazzo «' + m.n + '» e tutte le sue schede? Non si recupera.')) return; D.mazzi = D.mazzi.filter(x => x !== m); D.carte = D.carte.filter(c => c.z !== z); salva(); vai('mazzi'); }))]);
   elenco();
+}
+/* ---- schede dagli appunti: solo regole scritte qui, niente internet ---- */
+const MESI = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre';
+const ERA = '\\s+[ad]\\.\\s?C\\.', DATE = new RegExp('(?:\\d{1,2}|1°)\\s+(?:' + MESI + ')(?:\\s+(?:del\\s+)?\\d{4})?(?!\\d)|(?:' + MESI + ')\\s+(?:del\\s+)?\\d{4}(?!\\d)|[IVX]+\\s+secolo(?:' + ERA + ')?|\\d{1,4}' + ERA + '|(?:1[0-9]|20)\\d\\d(?![\\d.,]\\d)', 'gi');
+const VAGHE = /^(quest[oaie]|quell[oaie]|ciò|egli|ella|ess[oaie]|lui|lei|loro|inoltre|infatti|quindi|poi|così|anche|ma|però|dunque|invece|tuttavia|perciò)(?=[\s,'’]|$)/i, NOSOGG = /^(c['’]|non|che|chi|ci|vi|si|e|o|se|quando|mentre|dove|come|perché|poiché|tra|fra|in|nel|nell['’]|nello|nella|nei|negli|nelle|a|ad|al|allo|alla|all['’]|ai|agli|alle|da|dal|dalla|dall['’]|per|con|su|sul|sulla|di|del|della|dell['’]|dopo|prima|oggi|esempio|nota)(?=[\s,'’]|$)/i;
+/* taglia in frasi senza farsi ingannare da «a.C.», «ecc.» e dalle iniziali */
+function frasiDi(t) {
+  const righe = []; for (const g of t.replace(/\r/g, '').split('\n')) { const r = g.trim(), p = righe[righe.length - 1]; if (p && r && !/[.!?:;]$/.test(p) && /^\p{Ll}/u.test(r)) righe[righe.length - 1] = p + ' ' + r; else righe.push(r); }
+  const out = []; for (const g of righe) {
+    const r = g.replace(/^(?:[-*+•–▪]|\d{1,3}[.)]|[a-z]\))\s+/, '').replace(/\s+/g, ' ').trim(); if (!r || /^#{1,6}\s|^---/.test(r)) continue; let da = 0; const re = /[.!?]+["»)]?\s+(?=[\p{Lu}«"\d])/gu; let x;
+    while ((x = re.exec(r))) { const prima = r.slice(da, x.index); if (r[x.index] === '.' && /(^|[\s(])([ad]\.\s?C|es|ecc|sig|sigg|dott|prof|art|n|pag|pp|cap|sec|vol|fig|ca|cfr|S|\p{Lu})$/iu.test(prima) && !/[ad]\.\s?C$/.test(prima)) continue; out.push(r.slice(da, x.index + x[0].trimEnd().length)); da = x.index + x[0].length; } out.push(r.slice(da));
+  }
+  return out.map(f => f.trim()).filter(Boolean);
+}
+const NUMART = /(art|artt|pag|pagg|pp|cap|n|vol|fig|comma|capitolo|pagina|articolo)\.?\s$/i; // numeri che non vale la pena chiedere
+const PEZZO = "\\p{Lu}[\\p{L}]+(?:['’]\\p{Lu}?\\p{L}+)?", NOMI = new RegExp("(?:^|[\\s(«\"'’])(" + PEZZO + "(?:\\s+(?:(?:di|de|del|dei|della|da|van|von)\\s+|d['’]\\s?)?" + PEZZO + ")*)", 'gu');
+function ricava(t, z) {
+  const frasi = frasiDi(t.slice(0, 30000)), out = [], viste = new Set(z ? carte(z).map(c => c.m.toLowerCase()) : []), conta = {};
+  for (const w of t.toLowerCase().match(/\p{L}{7,}/gu) || []) conta[w] = (conta[w] || 0) + 1;
+  const chiavi = Object.keys(conta).filter(w => conta[w] > 2 && !/(mente|ndo|vano|rono|essere|quando|perché|durante|attraverso|soprattutto)$/.test(w));
+  for (const grezza of frasi) {
+    const segnati = [...grezza.matchAll(/\*\*(.{2,60}?)\*\*|__(.{2,60}?)__|«([^»]{2,60})»|"([^"]{2,60})"|“([^”]{2,60})”/g)].map(x => x.slice(1).find(Boolean)), f = grezza.replace(/\*\*|__/g, ''), fine = f.replace(/[.;,\s]+$/, ''), vaga = VAGHE.test(f), mie = [];
+    const metti = (m, d, tipo) => { m = m.trim(); d = d.trim(); if (!m || !d || m.length > 300 || d.length > 400 || viste.has(m.toLowerCase()) || mie.length > 2 || out.length > 119) return; viste.add(m.toLowerCase()); const x = { m, d, tipo, tieni: !vaga }; mie.push(x); out.push(x); };
+    const buca = (d, i, tipo) => { if (f.length > 290 || f.length < d.length + 14 || mie.some(x => x.d === d)) return; const resto = f.slice(i + d.length).split(d).join(BUCO); metti(f.slice(0, i).split(d).join(BUCO) + BUCO + resto, d, tipo); };
+    let x; if ((x = /^([^:]{2,60}):\s+(.{3,})$/.exec(fine)) && x[1].split(' ').length < 7 && !NOSOGG.test(x[1]) && !vaga) { metti(x[1], x[2], 'definizione'); continue; }
+    if (f.split(' ').length < 4 || /\?$/.test(f)) continue;
+    if ((x = /^([^,;:]{2,70}?)\s+(è|sono|significa|indica|consiste|si chiama|si chiamano|serve a|servono a|si divide in|si dividono in)\s+(.{4,})$/.exec(fine)) && x[1].split(' ').length < 7 && !NOSOGG.test(x[1]) && !vaga && (!/^(è|sono)$/.test(x[2]) || /^((un|uno|una|il|lo|la|i|gli|le|quando|quell[oaie]|ciò)\s|(un|l)['’])/i.test(x[3]))) metti('Come continua? «' + x[1] + ' ' + x[2] + '…»', x[3], 'definizione');
+    const date = [...f.matchAll(DATE)].filter(d => !/[\d.,]/.test(f[d.index - 1] || ' ') && !/^\s?(metri|km|chilometri|euro|lire|persone|abitanti|uomini|soldati|anni|ore|giorni|volte|kg|grammi|quintali|tonnellate|litri|gradi|calorie|pagine|copie|posti|morti|casi)/.test(f.slice(d.index + d[0].length)) && !NUMART.test(f.slice(0, d.index)) && !/\p{L}/u.test(f[d.index - 1] || ' ')); date.slice(0, 2).forEach(d => buca(d[0], d.index, 'data'));
+    for (const s of segnati) { const i = f.indexOf(s); if (i >= 0 && s.length < f.length - 12) buca(s, i, 'termine'); }
+    if (mie.length < 2) { const n = [...f.matchAll(/(\d{1,3}(?:\s\d{3})+|\d+(?:[.,]\d+)*)(\s?%|\s(?:per cento|milioni|miliardi|mila))?(?=\s?[\p{L}%])/gu)].find(n => !date.some(d => n.index < d.index + d[0].length && n.index + n[0].length > d.index) && !/[\p{L}\d]/u.test(f[n.index - 1] || ' ') && !NUMART.test(f.slice(0, n.index))); if (n) buca(n[0], n.index, 'numero'); }
+    if (mie.length < 2) { const n = [...f.matchAll(NOMI)].map(n => [n[1], n.index + n[0].length - n[1].length]).filter(([w, i]) => (i > 0 ? !/[.!?«"]\s?$/.test(f.slice(0, i)) : w.includes(' ') && !/^(Il|Lo|La|I|Gli|Le|Un|Una|Nel|Nella|Dal|Dalla|Al|Alla|Con|Per)\s/.test(w)) && !/^[IVXLC]+$/.test(w) && !date.some(d => i < d.index + d[0].length && i + w.length > d.index)).sort((a, b) => b[0].length - a[0].length)[0]; if (n) buca(n[0], n[1], 'nome'); }
+    if (!mie.length) { const w = [...f.matchAll(/\p{L}{7,}/gu)].find(w => w.index > 0 && chiavi.includes(w[0].toLowerCase())); if (w) buca(w[0], w.index, 'termine'); }
+  }
+  return out;
+}
+let bozzaAppunti = '';
+const ESEMPIO = 'La fotosintesi è il processo con cui le piante producono zuccheri usando la luce del sole.\nCristoforo Colombo arrivò in America il 12 ottobre 1492.\nLo scheletro di un adulto ha 206 ossa.\nMitocondrio: la parte della cellula che produce energia.';
+function vAppunti(metti, z) {
+  if (z && !mazzo(z)) z = ''; const out = el('div'), t = el('textarea', { rows: 10, maxlength: 30000, value: bozzaAppunti, placeholder: 'Incolla qui una pagina di appunti', oninput: () => { bozzaAppunti = t.value; out.replaceChildren(); } });
+  const via = () => { if (t.value.trim().length < 20) { toast('Incolla almeno qualche frase.'); return t.focus(); } const l = ricava(t.value, z); out.replaceChildren(l.length ? revisione(l, { z, nome: 'Appunti del ' + oggi().split('-').reverse().slice(0, 2).join('/'), fatto: () => { bozzaAppunti = ''; } }) : el('div', { c: 'foglio' }, el('h2', {}, 'Non ho trovato niente da chiedere'), el('p', {}, 'Cerco frasi con una data, un numero, un nome o una definizione, come «La fotosintesi è il processo…» oppure «Mitocondrio: …». Se il testo è scritto in un altro modo, le schede le scrivi tu.'))); out.scrollIntoView({ block: 'start' }); };
+  metti(el('h1', {}, 'Dagli appunti alle schede'), el('p', {}, 'Incolla quello che devi studiare. Cerco le definizioni, le date, i numeri e i nomi, e al loro posto lascio un buco da riempire. Poi decidi tu quali schede tenere.' + (z ? ' Vanno nel mazzo «' + mazzo(z).n + '».' : '')),
+    el('div', { c: 'foglio' }, campo('app', 'I tuoi appunti', t), el('div', { c: 'fila' }, bott('Prepara le schede', via, 'p'), bott('Fammi vedere un esempio', () => { if (t.value.trim() && !confirm('Metto l\'esempio al posto dei tuoi appunti?')) return; t.value = bozzaAppunti = ESEMPIO; via(); }, 'testo')), el('p', { c: 'mut', style: 'margin:0' }, 'Il testo resta su questo dispositivo e funziona anche senza internet. Vado per regole e a volte prendo la parola sbagliata: guarda le schede prima di salvarle. Se nel testo metti una parola tra **due asterischi**, il buco lo faccio lì.')), out);
 }
 /* ---- spiegalo semplice ---- */
 const PAROLE_MAX = 20, LUNGA = 12;
@@ -224,5 +380,5 @@ function vSpiega(metti) {
       el('p', { c: 'mut' }, 'Preferisci parlare? Usa il microfono della tastiera del telefono, o i tasti Windows + H sul computer.'),
       el('div', { c: 'fila' }, bott('Controlla', controlla, 'p'), bott('Ricomincia', () => { if (t.value && !confirm('Cancello la spiegazione?')) return; D.spiega = { tema: '', t: '' }; salva(); vai('spiega'); }, 'testo'))), out);
 }
-lab({ nome: 'RipassoLab', chiave: 'ripassolab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['mazzi', 'Mazzi', vMazzi], ['spiega', 'Spiega', vSpiega], ['mazzo', '', vMazzo], ['sessione', '', vSessione]] });
+lab({ nome: 'RipassoLab', chiave: 'ripassolab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['mazzi', 'Mazzi', vMazzi], ['appunti', 'Appunti', vAppunti], ['spiega', 'Spiega', vSpiega], ['mazzo', '', vMazzo], ['sessione', '', vSessione]] });
 </script></body></html>

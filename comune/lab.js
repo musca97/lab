@@ -35,7 +35,7 @@ function tornaIndietro(leggi, rimetti) {
 }
 let segnaPasso;
 function vai(id, arg) { if (vistaOra && (vistaOra[0] !== id || vistaOra[1] !== arg)) segnaPasso(); mostraVista(id, arg); }
-function mostraVista(id, arg) { puliture.splice(0).forEach(f => { try { f(); } catch { } }); vistaOra = [id, arg]; disegna(); scrollTo(0, 0); $('m').focus({ preventScroll: true }); }
+function mostraVista(id, arg) { puliture.splice(0).forEach(f => { try { f(); } catch { } }); vistaOra = [id, arg]; disegna(); $('m').classList.remove('entra'); void $('m').offsetWidth; $('m').classList.add('entra'); scrollTo(0, 0); $('m').focus({ preventScroll: true }); }
 function disegna() {
   const m = $('m'), [id, arg] = vistaOra, metti = (...x) => m.append(...x.flat(4).filter(z => z !== null && z !== undefined && z !== false)); m.textContent = '';
   $('nav').replaceChildren(...APP.viste.filter(v => v[1]).concat([['altro', 'Altro']]).map(([k, t]) => bott(t, () => vai(k), k === id ? 'on' : '', { 'aria-current': k === id ? 'page' : null })));
@@ -45,11 +45,12 @@ function disegna() {
 function altro(metti) {
   metti(el('h1', {}, 'Altro')); if (APP.altro) APP.altro(metti);
   const f = el('input', { type: 'file', id: 'ric', accept: '.json,application/json', onchange: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; try { const j = JSON.parse(await x.text()); if (j.app !== APP.nome) throw 0; const n = APP.pulisci(j.dati); if (!confirm('Sostituisco i dati che ci sono adesso con quelli della copia?')) return; const p = D; D = n; if (!salva()) { D = p; return; } APP.rotti = false; toast('Copia ricaricata.'); vai(APP.viste[0][0]); } catch { toast('Questo file non è una copia di ' + APP.nome + ': non ho cambiato niente.'); } } });
-  metti(el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, 'I tuoi dati'), el('p', {}, 'Restano in questo browser e non vengono mandati a nessuno. Se cancelli i dati di navigazione li perdi, quindi ogni tanto scarica una copia.'),
+  const conto = typeof ContoLab === 'object' ? ContoLab : null, online = conto && conto.dentro();
+  metti(conto && conto.riquadro(), el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, online ? 'Copia sul dispositivo' : 'I tuoi dati'), el('p', {}, online ? 'I dati sono qui e nel tuo account. Una copia in un file ti serve se un giorno perdi la password.' : 'Restano in questo browser e non vengono mandati a nessuno. Se cancelli i dati di navigazione li perdi, quindi ogni tanto scarica una copia.'),
     el('div', { c: 'fila' }, bott('Scarica la copia', () => { scarica(APP.nome.toLowerCase() + '-' + oggi() + '.json', JSON.stringify({ app: APP.nome, dati: D })); toast('Copia scaricata.'); }, 'p')), el('label', { for: 'ric' }, 'Ricarica una copia'), f,
-    el('div', { c: 'fila' }, bott('Ricomincia da zero', () => { if (!confirm('Cancello tutto quello che c\'è in ' + APP.nome + '? Non si recupera.')) return; D = APP.pulisci({}); salva(); vai(APP.viste[0][0]); }, 'testo'))),
+    el('div', { c: 'fila' }, bott('Ricomincia da zero', () => { if (!confirm('Cancello tutto quello che c\'è in ' + APP.nome + '? Non si recupera.' + (conto ? conto.anche() : ''))) return; D = APP.pulisci({}); salva(); vai(APP.viste[0][0]); }, 'testo'))),
     typeof Piu === 'object' ? Piu.riquadro(APP.nome, () => vai('altro')) : null,
-    el('p', { c: 'mut' }, APP.nome + ' fa parte della ', el('a', { href: '../index.html' }, 'suite Lab'), '. Versione di prova.'));
+    el('p', { c: 'mut' }, APP.nome + ' fa parte della ', el('a', { href: '../index.html' }, 'suite Lab'), '.'));
 }
 /* ripasso a intervalli crescenti: 1, 3, 7, 16, 35 giorni; se sbagli si riparte */
 const INTERVALLI = [1, 3, 7, 16, 35, 90];
@@ -61,5 +62,7 @@ function lab(o) {
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('../service-worker.js').catch(() => { });
   segnaPasso = tornaIndietro(() => vistaOra, v => { try { mostraVista(...(v || [o.viste[0][0]])); } catch { mostraVista(o.viste[0][0]); } });
   vistaOra = [o.viste[0][0]]; disegna();
+  { const s = el('script', { src: '../comune/info.js' }); s.onload = () => { const f = typeof ContoLab === 'object' && ContoLab.faccia(); $('marchio').after(Info.tasto(o.nome), ...(f ? [f] : [])); Info.coda(o.nome, () => vistaOra[0] === o.viste[0][0]); }; document.head.append(s); } // consigli e messaggi
+  if (typeof ContoLab === 'object') ContoLab.segui(o.nome, o.chiave);
   if (typeof Piu === 'object') { Piu.cancello(o.nome, [o.chiave]); if (o.nome !== 'OggiLab') Diario.segui(o.nome); }
 }

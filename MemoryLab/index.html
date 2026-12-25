@@ -35,6 +35,6 @@
 <script src="giochi.js"></script>
 <script src="corsi.js"></script>
 <script src="app.js"></script>
-<script>/* prezzi e prova gratuita stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='MemoryLab';s.dataset.chiavi='tecnichememoria.v1';document.head.append(s)})</script>
+<script>/* prezzi, prova gratuita e account stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu','conto','conto-lab','info'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='MemoryLab';s.dataset.chiavi='tecnichememoria.v1';document.head.append(s)})</script>
 </body>
 </html>

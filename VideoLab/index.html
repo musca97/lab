@@ -23,6 +23,6 @@
 <script src="copertina.js"></script>
 <script src="passi.js"></script>
 <script src="app.js"></script>
-<script>/* prezzi e prova gratuita stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='VideoLab';s.dataset.chiavi='videolab.v1';document.head.append(s)})</script>
+<script>/* prezzi, prova gratuita e account stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu','conto','conto-lab','info'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='VideoLab';s.dataset.chiavi='videolab.v1';document.head.append(s)})</script>
 </body>
 </html>
