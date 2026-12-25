@@ -28,6 +28,7 @@ const PREZZI = {
     "CurriculumLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "NotizieLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "TruffaLab": { "tipo": "gratis", "prezzo": "", "link": "" },
-    "SoldiLab": { "tipo": "gratis", "prezzo": "", "link": "" }
+    "SoldiLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "SportLab": { "tipo": "gratis", "prezzo": "", "link": "" }
   }
 };

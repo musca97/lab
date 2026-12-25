@@ -28,6 +28,7 @@ const APP_LAB = [
   { n: 'NotizieLab', i: 'notizie', t: 'Un giornale fatto solo con i temi che scegli tu.', per: 'imparare', tipo: 'gratis', chiave: 'notizielab.v1', qui: 'NotizieLab/index.html' },
   { n: 'TruffaLab', i: 'truffa', t: 'Ti alleni a riconoscere le truffe prima che capitino davvero.', per: 'imparare', tipo: 'gratis', chiave: 'truffalab.v1', qui: 'TruffaLab/index.html' },
   { n: 'SoldiLab', i: 'soldi', t: 'Segni le spese e vedi fino a che giorno arrivi.', per: 'lavoro', tipo: 'gratis', chiave: 'soldilab.v1', qui: 'SoldiLab/index.html' },
+  { n: 'SportLab', i: 'sport', t: 'Guardi la figura e fai uguale, in casa e senza attrezzi.', per: 'bene', tipo: 'gratis', chiave: 'sportlab.v1', qui: 'SportLab/index.html' },
   { n: 'O vinci o smetti', i: 'vinci', t: 'Vedi quanto ti costa davvero il gioco d\'azzardo.', per: 'bene', tipo: 'gratis', chiave: 'contochiaro-aperto', chiave2: 'contochiaro', qui: '../O vinci o smetti/index.html', online: 'OVinciOSmetti/' },
   { n: 'Assistente WhatsApp', i: 'chat', t: 'Risponde ai clienti e prende gli appuntamenti.', per: 'lavoro', tipo: 'mese' }];
 /* gratis o a pagamento: decide «Cassa Lab», che scrive comune/prezzi.js */

@@ -38,7 +38,7 @@ const Metro = window.Metro = (() => {
     PercorsoLab: ['Impari gratis, senza cercare per ore', 'Ogni video ha il suo esercizio', 'Alla fine hai le prove di cosa sai fare'],
     MeccanicoLab: ['Capisci perché il computer o il telefono è lento', 'Prima i rimedi gratis, poi i pezzi', 'Sai se vale la pena ripararlo']
   };
-  const PRONTI = ['CodiceLab', 'CurriculumLab', 'EnglishLab', 'LearnLab', 'MemoryLab', 'ParlaLab', 'PhoneLab', 'PianoLab', 'RimaLab', 'RipassoLab', 'RouterLab', 'TastieraLab', 'ViaggioLab']; // app con il video in comune/tutorial/
+  const PRONTI = ['CodiceLab', 'CurriculumLab', 'EnglishLab', 'LearnLab', 'MemoryLab', 'O vinci o smetti', 'ParlaLab', 'PhoneLab', 'PianoLab', 'RimaLab', 'RipassoLab', 'RouterLab', 'TastieraLab', 'ViaggioLab']; // app con il video in comune/tutorial/
   const QUI = (document.currentScript || {}).src || '', leggi = () => { try { const d = JSON.parse(localStorage.getItem(K)); return d && typeof d === 'object' ? d : {}; } catch { return {}; } }, salva = x => { try { localStorage.setItem(K, JSON.stringify({ ...leggi(), ...x })); } catch { } };
   const E = (t, a = {}, ...f) => { const n = document.createElement(t); for (const k in a) k.startsWith('on') ? n[k] = a[k] : a[k] === true ? n.setAttribute(k, '') : a[k] !== null && a[k] !== false && n.setAttribute(k, a[k]); n.append(...f.flat().filter(x => x !== null && x !== undefined && x !== false)); return n; };
   /* stato: ciao, parla, felice, indica */
@@ -90,7 +90,7 @@ const Metro = window.Metro = (() => {
     setInterval(() => {
       if (document.hidden) return; const n = ora(), x = n.app[app]; if (x.fatte < io.fatte) { p = n; io = x; return; } const nuove = x.fatte - io.fatte, soglia = app === 'MemoryLab' ? 100 : 1;
       if (nuove < soglia || occupato()) return; const su = n.livello > p.livello, piu = x.daFatte - io.daFatte; p = n; io = x; if (nuove > 40 && app !== 'MemoryLab') return; /* copia ricaricata o account */
-      if (!su && Date.now() - quando < 45000) return; quando = Date.now(); festa(); frase('felice', su ? 'Livello ' + n.livello + '! Hai ' + n.totale.toLocaleString('it-IT') + ' punti in tutto.' : BRAVO[Math.random() * BRAVO.length | 0], piu ? '+' + piu + (piu === 1 ? ' punto' : ' punti') : '');
+      if (leggi().zitto || !su && Date.now() - quando < 45000) return; quando = Date.now(); festa(); frase('felice', su ? 'Livello ' + n.livello + '! Hai ' + n.totale.toLocaleString('it-IT') + ' punti in tutto.' : BRAVO[Math.random() * BRAVO.length | 0], piu ? '+' + piu + (piu === 1 ? ' punto' : ' punti') : '');
     }, 2500);
   }
   function bentornato(app) {

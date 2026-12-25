@@ -27,6 +27,7 @@ const Punti = window.Punti = (() => {
     NotizieLab: ['notizielab.v1', 'notizia letta', 'notizie lette', 1, d => Math.min(400, L(d.lette).length)],
     TruffaLab: ['truffalab.v1', 'prova superata', 'prove superate', 4, d => Object.keys(O(d.scene)).length + Object.keys(O(d.vf)).length],
     SoldiLab: ['soldilab.v1', 'spesa segnata', 'spese segnate', 1, d => Math.min(500, L(d.mov).filter(x => !O(x).fissa).length)],
+    SportLab: ['sportlab.v1', 'allenamento finito', 'allenamenti finiti', 15, d => L(d.v).length],
     OggiLab: ['oggilab.v1', 'giorno con una cosa fatta', 'giorni con una cosa fatta', 10, d => V(d.giorni).filter(g => L(O(g).f).length || O(g).t).length]
   };
   const leggi = k => { try { return O(JSON.parse(localStorage.getItem(k))); } catch { return {}; } };
